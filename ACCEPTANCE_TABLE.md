@@ -23,6 +23,7 @@
 | B2 | 第二级 ERC/DRC | 非结构性 DRC 违规 = 0 | `skill/agent/09_drc.js` | report.json `physicalViolationCount=0`（`Import Changes` 结构性差异单列） | PASS |
 | B3 | 第三级 几何自检 | 分区/隔离带/keepout 违规 0、焊盘不粘连、强弱电 ≥3mm | `skill/agent/10_geom_check.js` | report.json `issueCount=0`、`minClearanceMm=0.244`、`isolationClearanceMm=12.44` | PASS |
 | B4 | 任一失败即停 | 失败时不产生制造文件 | run.ps1（断言在前、导出在后） | 日志（导出阶段位于全部断言之后） | PASS |
+| B5 | 原理图排版合规 | 30 颗器件全在 A4 图框内、不压标题栏、彼此不重叠 | `skill/agent/01_place.js` / `03_place_passives.js` | `SCH_OUT_OF_FRAME` / `SCH_TITLE_BLOCK_COVERED` / `SCH_SYMBOL_OVERLAP` 三条自检全过；可视证据 `manufacture/schematic.png` | PASS |
 
 ## 三、测试与断言
 
@@ -58,3 +59,4 @@
 | 2026-12-24 | case01 stage-1 端到端跑通（建工程→13 器件→引脚表→结构校验→断言）：B1/C1(stage-1)/D2/D4 转 PASS |
 | 2026-12-24 | 网络标签法打通连通性：C2c/C2d/A3 转 PASS |
 | 2026-12-24 | PCB 摆件 30/30、100×70mm 板框 + 4mm 隔离开槽、天线 keepout：B2/B3/A4/C3/C5 转 PASS，D1 制造文件四件落盘 |
+| 2026-12-24 | 原理图改为图框内分区布局（左区 AC/电源、右区整体高于标题栏），新增 B5 三条排版自检；补 schematic.png 可视证据 |
