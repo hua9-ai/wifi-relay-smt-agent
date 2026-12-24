@@ -1,0 +1,27 @@
+[2026-12-24 21:08:12.712] spec 锁定项=8 禁止项=5
+[2026-12-24 21:08:14.312] CLI> doctor  => ok=True
+[2026-12-24 21:08:16.677] CLI> open  => ok=True
+[2026-12-24 21:08:16.685] session=ae469ff5-2742-4f91-92da-b35cfea098b5
+[2026-12-24 21:08:29.493] CLI> invoke --session ae469ff5-2742-4f91-92da-b35cfea098b5 --code-file D:\wifi-relay-smt-agent\skill\agent\00_bootstrap.js --timeout 180000 --args {"project_name":"wifi-relay-smt-case03"}  => ok=True
+[2026-12-24 21:08:38.688] CLI> invoke --session ae469ff5-2742-4f91-92da-b35cfea098b5 --code-file D:\wifi-relay-smt-agent\skill\agent\20_place_parts.js --timeout 180000 --args {"parts":[{"d":"U1","code":"C5125085","x":350,"y":430},{"d":"R1","code":"C5879572","x":100,"y":340},{"d":"R2","code":"C5879572","x":100,"y":430},{"d":"R4","code":"C705897","x":100,"y":250},{"d":"C1","code":"C15849","x":100,"y":530},{"d":"C2","code":"C14663","x":100,"y":630},{"d":"C3","code":"C14663","x":260,"y":630},{"d":"LED1","code":"C9900020303","x":100,"y":160}]}  => ok=True
+[2026-12-24 21:08:40.077] CLI> invoke --session ae469ff5-2742-4f91-92da-b35cfea098b5 --code-file D:\wifi-relay-smt-agent\skill\agent\02_pinmap.js --timeout 180000 --args {"project_name":"wifi-relay-smt-case03","expect_components":8}  => ok=True
+[2026-12-24 21:08:48.931] CLI> invoke --session ae469ff5-2742-4f91-92da-b35cfea098b5 --code-file D:\wifi-relay-smt-agent\skill\agent\23_connect_nets.js --timeout 180000 --args {"isolation":[["VDD_3V3","GND"]],"nets":{"VCC_5V":["U1-8","U1-4","R1-1","C3-1"],"GND":["U1-1","C1-2","C2-2","C3-2","LED1-1"],"OUT_555":["U1-3","R4-1"],"TIMING":["U1-2","U1-6","R2-2","C1-1"],"DISCH":["U1-7","R1-2","R2-1"],"CONT":["U1-5","C2-1"],"LED_A":["R4-2","LED1-2"]}}  => ok=True
+[2026-12-24 21:08:51.261] CLI> invoke --session ae469ff5-2742-4f91-92da-b35cfea098b5 --code-file D:\wifi-relay-smt-agent\skill\agent\13_lock_check.js --timeout 180000 --args {"strict":true,"clause_map":{"U1":"CL-01"},"project_label":"wifi-relay-smt-case03","locked":{"U1":"C5125085"}}  => ok=True
+[2026-12-24 21:08:57.338] CLI> invoke --session ae469ff5-2742-4f91-92da-b35cfea098b5 --code-file D:\wifi-relay-smt-agent\skill\agent\06_pcb_init.js --timeout 180000 --args {}  => ok=True
+[2026-12-24 21:09:05.448] CLI> invoke --session ae469ff5-2742-4f91-92da-b35cfea098b5 --code-file D:\wifi-relay-smt-agent\skill\agent\24_pcb_board.js --timeout 180000 --args {"board":{"h":40,"w":40},"parts":[{"d":"U1","code":"C5125085","x":20,"y":22},{"d":"R1","code":"C5879572","x":8,"y":9},{"d":"R2","code":"C5879572","x":8,"y":14},{"d":"R4","code":"C705897","x":30,"y":30},{"d":"C1","code":"C15849","x":14,"y":9},{"d":"C2","code":"C14663","x":14,"y":36},{"d":"C3","code":"C14663","x":20,"y":36},{"d":"LED1","code":"C9900020303","x":34,"y":20}],"marginMm":0.5}  => ok=True
+[2026-12-24 21:09:07.364] CLI> invoke --session ae469ff5-2742-4f91-92da-b35cfea098b5 --code-file D:\wifi-relay-smt-agent\skill\agent\09_drc.js --timeout 180000 --args {}  => ok=True
+[2026-12-24 21:09:08.968] CLI> invoke --session ae469ff5-2742-4f91-92da-b35cfea098b5 --code-file D:\wifi-relay-smt-agent\skill\agent\10_geom_check.js --timeout 180000 --args {"zones":{"acParts":[],"dcParts":[],"acMaxX":null,"bandMin":null,"bandMax":null,"dcMinX":null,"antennaKeepoutMinX":null}}  => ok=True
+[2026-12-24 21:09:11.804] CLI> invoke --session ae469ff5-2742-4f91-92da-b35cfea098b5 --code-file D:\wifi-relay-smt-agent\skill\agent\11_export.js --timeout 180000 --args {"out_dir":"D:\\wifi-relay-smt-agent\\outputs\\case03-555-breath-led\\manufacture"}  => ok=True
+[2026-12-24 21:09:14.351] CLI> invoke --session ae469ff5-2742-4f91-92da-b35cfea098b5 --code-file D:\wifi-relay-smt-agent\skill\agent\12_sch_png.js --timeout 180000 --args {"out_dir":"D:\\wifi-relay-smt-agent\\outputs\\case03-555-breath-led\\manufacture"}  => ok=True
+[2026-12-24 21:09:14.417] assert componentCount: expected=8 actual=8 => PASS
+[2026-12-24 21:09:14.418] assert padCount: expected=22 actual=22 => PASS
+[2026-12-24 21:09:14.420] assert netCount: expected=7 actual=7 => PASS
+[2026-12-24 21:09:14.422] assert labelCount: expected=22 actual=22 => PASS
+[2026-12-24 21:09:14.424] assert drcPhysicalViolations: expected=0 actual=0 => PASS
+[2026-12-24 21:09:14.426] assert geomIssueCount: expected=0 actual=0 => PASS
+[2026-12-24 21:09:14.429] assert minPadClearanceMm: expected=3.657 actual=3.657 => PASS
+[2026-12-24 21:09:14.432] assert lockCheckPass: expected=True actual=True => PASS
+[2026-12-24 21:09:14.434] assert boardWidthMm: expected=40 actual=40 => PASS
+[2026-12-24 21:09:14.436] assert boardHeightMm: expected=40 actual=40 => PASS
+[2026-12-24 21:09:14.437] assert manufactureFiles: expected=gerber.zip,pick-and-place.xlsx,bom.xlsx,netlist.net,schematic.png actual=bom.xlsx,gerber.zip,netlist.net,pick-and-place.xlsx,schematic.png => PASS
+[2026-12-24 21:09:14.472] report.json / report.md -> D:\wifi-relay-smt-agent\outputs\case03-555-breath-led
