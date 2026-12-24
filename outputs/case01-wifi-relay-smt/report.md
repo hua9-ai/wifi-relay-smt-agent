@@ -1,9 +1,9 @@
 # case01 运行报告
 
 - 结论：**PASS**
-- 开始：20261224_181104
-- 结束：2026-12-24 18:12:15
-- 终端日志：`logs\case01-wifi-relay-smt-20261224_181104.log`
+- 开始：20261224_192947
+- 结束：2026-12-24 19:33:22
+- 终端日志：`logs\case01-wifi-relay-smt-20261224_192947.log`
 
 ## 步骤
 
@@ -14,7 +14,16 @@
 - 02_pinmap.js — PASS
 - 04_netlist.js — PASS
 - 05_connect.js — PASS
+- 06_pcb_init.js — PASS
+- 07_pcb_place.js — PASS
+- 08_pcb_outline.js — PASS
+- 09_drc.js — PASS
+- 10_geom_check.js — PASS
+- 11_export.js — PASS
 - format-validate — PASS
 - assert — PASS
 - assert-netlist — PASS
 - assert-connect — PASS
+- assert-drc — PASS
+- assert-geom — PASS
+- assert-export — PASS
