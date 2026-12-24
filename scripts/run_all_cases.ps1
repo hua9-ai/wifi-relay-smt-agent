@@ -50,11 +50,11 @@ foreach ($dir in Get-ChildItem -LiteralPath $casesDir -Directory) {
 
 if ($IncludeNegative) {
   Say '[run ] case01 负面测试（锁破坏 + 几何短路）'
-  $neg = Join-Path $casesDir 'case01-wifi-relay-smt\run_negative.ps1'
+  $neg = Join-Path $casesDir 'case01-wifi-relay-smt\run-negative.ps1'
   $stdout = Join-Path $LogDir ('case01-negative-stdout-' + $stamp + '.log')
   & pwsh -NoProfile -File $neg *> $stdout
   $code = $LASTEXITCODE
-  $rp = Join-Path $RepoRoot 'outputs\case01-wifi-relay-smt\negative-report.json'
+  $rp = Join-Path $RepoRoot 'outputs\case01-wifi-relay-smt\negatives\negative-report.json'
   $negRep = if (Test-Path -LiteralPath $rp) { Get-Content -LiteralPath $rp -Raw -Encoding utf8 | ConvertFrom-Json } else { $null }
   $status = if ($negRep) { $negRep.verdict } else { "FAIL($code)" }
   Say "  -> $status (stdout=$((Split-Path -Leaf $stdout)))"
