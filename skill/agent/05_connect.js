@@ -107,6 +107,9 @@ for (const [pg, list] of Object.entries(byPage)) {
   const t = await eda.dmt_EditorControl.openDocument(pg).catch(() => null);   // 标签必须打在器件所在图页上
   if (!t) { failed.push({ page: pg, err: 'openDocument failed' }); continue; }
   await eda.dmt_EditorControl.waitForDocumentReady(t, 20000).catch(() => {});
+  // 必须激活该页：未激活时 createNetLabel 也会无异常返回，但标签落在别处，网表里一条网络都抽不出来
+  const act = await eda.dmt_EditorControl.activateDocument(t).catch(() => false);
+  if (!act) { failed.push({ page: pg, err: 'activateDocument failed' }); continue; }
   for (const w of list) {
     try {
       const lbl = await eda.sch_PrimitiveAttribute.createNetLabel(w.x, w.y, w.net);
@@ -143,18 +146,26 @@ const parseNets = (text) => {
 const firstPage = Object.values(byPage)[0] && Object.values(byPage)[0][0].page;
 if (firstPage) {
   const t = await eda.dmt_EditorControl.openDocument(firstPage).catch(() => null);
-  if (t) await eda.dmt_EditorControl.waitForDocumentReady(t, 20000).catch(() => {});
+  if (t) {
+    await eda.dmt_EditorControl.waitForDocumentReady(t, 20000).catch(() => {});
+    await eda.dmt_EditorControl.activateDocument(t).catch(() => false);   // 网表导出要求目标文档处于激活态
+  }
 }
 let raw = '';
 let readNets = {};
 let tries = 0;
-for (let i = 0; i < 8; i++) {
+for (let i = 0; i < 15; i++) {
   tries = i + 1;
   await new Promise((r) => setTimeout(r, 1000));
-  raw = await eda.sch_Netlist.getNetlist('Protel2').catch(() => '');
+  raw = (await eda.sch_Netlist.getNetlist('Protel2').catch(() => '')) || '';
   readNets = parseNets(raw);
   const n = Object.keys(readNets).filter((k) => readNets[k].length).length;
   if (n >= Object.keys(NETS).length) break;
+  // 读到的是「不含网络段的旧快照」：重新打开+激活再试（空串与有长度但零网络都算）
+  if (firstPage && (i % 2 === 1)) {
+    const t = await eda.dmt_EditorControl.openDocument(firstPage).catch(() => null);
+    if (t) { await eda.dmt_EditorControl.waitForDocumentReady(t, 20000).catch(() => {}); await eda.dmt_EditorControl.activateDocument(t).catch(() => false); }
+  }
 }
 
 // ---- 4 断言：每条网络都在，且引脚集合与设计一致 ----
@@ -167,7 +178,7 @@ for (const [net, refs] of Object.entries(NETS)) {
   const extra = got.filter((r) => !want.includes(r));
   if (miss.length || extra.length) diffs.push({ net, miss, extra });
 }
-if (diffs.length) throw new Error('ASSERT_FAIL NET_PIN_MISMATCH ' + JSON.stringify({ diffs: diffs.slice(0, 8), created, failed: failed.slice(0, 4), readNames: Object.keys(readNets).slice(0, 30), readLen: (raw || '').length }));
+if (diffs.length) throw new Error('ASSERT_FAIL NET_PIN_MISMATCH ' + JSON.stringify({ diffs: diffs.slice(0, 8), created, failed: failed.slice(0, 4), readNames: Object.keys(readNets).slice(0, 30), readLen: (raw || '').length, rawHead: (raw || '').slice(0, 240), rawTail: (raw || '').slice(-300) }));
 
 // ---- 5 隔离约束用 EDA 抽取结果复核（不只看我们自己的表）----
 const netOfPin = {};

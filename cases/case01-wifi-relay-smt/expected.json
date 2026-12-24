@@ -1,6 +1,6 @@
 {
   "case_id": "case01-wifi-relay-smt",
-  "说明": "机器量化断言。stage1 在 run.ps1 当场比对（跑通即 PASS）；stage2 待网表与 PCB 阶段启用。",
+  "说明": "机器量化断言。stage1/stage2 全部在 run.ps1 当场比对，任一项不等即 FAIL。",
   "stage1": {
     "componentsWithPins": 30,
     "placedPrimaryParts": 13,
@@ -10,11 +10,22 @@
     "componentCount": 30,
     "netCount": 27,
     "connect": {
-      "labelPlanned": 88
+      "labelPlanned": 88,
+      "readbackNets": 27,
+      "isolationCl15": "PASS",
+      "isolationNg09": "PASS"
     },
-    "drcErrors": 0,
-    "ratlines": 0,
-    "minClearanceMm": 3.0,
+    "drcPhysicalViolations": 0,
+    "drcStructuralNote": "Import Changes 为已知结构性差异（PCB 器件由 API 直接创建），不计入电气违规",
+    "geomIssueCount": 0,
+    "minPadClearanceMm": 0.2,
+    "isolationClearanceMm": 3.0,
+    "manufactureFiles": [
+      "gerber.zip",
+      "pick-and-place.xlsx",
+      "bom.xlsx",
+      "netlist.net"
+    ],
     "thtCount": 5,
     "smtCount": 25,
     "lockCheckPass": true
@@ -22,6 +33,7 @@
   "tolerance": {
     "componentCount": 0,
     "netCount": 0,
-    "drcErrors": 0
+    "drcPhysicalViolations": 0,
+    "geomIssueCount": 0
   }
 }

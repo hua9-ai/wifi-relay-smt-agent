@@ -35,7 +35,8 @@ function Run-Lceda([string[]]$CliArgs) {
   $res = $null
   if ($jsonLine) { try { $res = $jsonLine | ConvertFrom-Json } catch { $res = $null } }
   Log ('CLI> lceda-pro ' + ($CliArgs -join ' '))
-  Log ('OUT> ' + (($raw -replace "`r`n", ' | ').Trim()))
+  Log ('OUT> ' + ((($raw -replace "`r`n", ' | ').Trim()) -replace '(?s)^(.{0,600}).*$', '$1'))
+  # 信封里可能夹着 28KB 网表原文，日志只留前 600 字符，完整内容在 outputs\*.txt / report.json
   if (-not $res) { throw "CLI 未返回 JSON 信封: $raw" }
   return [pscustomobject]@{ raw = $raw; json = $res; ok = ($res.ok -eq $true) }
 }
@@ -65,7 +66,7 @@ try {
   $report.steps += [ordered]@{ stage = 'open'; ok = $true; session = "$sid" }
 
   # ---- 2 阶段脚本（先落 13 颗主器件，再补 17 颗无源件，最后统一导出引脚表）----
-  $stages = @('00_bootstrap.js', '01_place.js', '03_place_passives.js', '02_pinmap.js', '04_netlist.js', '05_connect.js')
+  $stages = @('00_bootstrap.js', '01_place.js', '03_place_passives.js', '02_pinmap.js', '04_netlist.js', '05_connect.js', '06_pcb_init.js', '07_pcb_place.js', '08_pcb_outline.js', '09_drc.js', '10_geom_check.js', '11_export.js')
   $pinmap = $null
   $netlist = $null
   foreach ($s in $stages) {
@@ -206,6 +207,58 @@ try {
       if (-not $okC) { throw "断言失败: $k" }
     }
     $report.steps += [ordered]@{ stage = 'assert-connect'; ok = $true; items = $cAssert }
+  }
+  # 第二级校验：EDA 原生 DRC（只把非结构性违规计入判定，Import Changes 结构性差异原样记录）
+  $drc = ($report.steps | Where-Object { $_.stage -eq '09_drc.js' }).value
+  if ($drc) {
+    $dAssert = @()
+    $dRules = [ordered]@{ drcPhysicalViolations = 0 }
+    $dGot = [ordered]@{ drcPhysicalViolations = $drc.physicalViolationCount }
+    foreach ($k in $dRules.Keys) {
+      $okD = ($dGot[$k] -eq $dRules[$k])
+      $dAssert += [ordered]@{ metric = $k; expected = $dRules[$k]; actual = $dGot[$k]; pass = $okD; note = $drc.structuralNote }
+      Log ("assert {0}: expected={1} actual={2} => {3}" -f $k, $dRules[$k], $dGot[$k], $(if ($okD) { 'PASS' } else { 'FAIL' }))
+      if (-not $okD) { throw "断言失败: $k" }
+    }
+    $report.steps += [ordered]@{ stage = 'assert-drc'; ok = $true; items = $dAssert }
+  }
+  # 第三级校验：独立几何自检
+  $geom = ($report.steps | Where-Object { $_.stage -eq '10_geom_check.js' }).value
+  if ($geom) {
+    $gAssert = @()
+    $gRules = [ordered]@{
+      geomIssueCount          = 0
+      minPadClearanceMmAtLeast = 0.2
+      isolationClearanceMmAtLeast = 3.0
+    }
+    $gGot = [ordered]@{
+      geomIssueCount          = $geom.issueCount
+      minPadClearanceMmAtLeast = $geom.minClearanceMm
+      isolationClearanceMmAtLeast = $geom.isolationClearanceMm
+    }
+    foreach ($k in $gRules.Keys) {
+      $okG = if ($k -like '*AtLeast') { $gGot[$k] -ge $gRules[$k] } else { $gGot[$k] -eq $gRules[$k] }
+      $gAssert += [ordered]@{ metric = $k; expected = $gRules[$k]; actual = $gGot[$k]; pass = $okG }
+      Log ("assert {0}: expected={1} actual={2} => {3}" -f $k, $gRules[$k], $gGot[$k], $(if ($okG) { 'PASS' } else { 'FAIL' }))
+      if (-not $okG) { throw "断言失败: $k" }
+    }
+    $report.steps += [ordered]@{ stage = 'assert-geom'; ok = $true; items = $gAssert }
+  }
+  # 制造文件导出（Gerber / 坐标 / BOM / 网表）
+  $export = ($report.steps | Where-Object { $_.stage -eq '11_export.js' }).value
+  if ($export) {
+    $mDir = Join-Path $OutDir 'manufacture'
+    $eAssert = @()
+    foreach ($f in @('gerber.zip', 'pick-and-place.xlsx', 'bom.xlsx', 'netlist.net')) {
+      $p = Join-Path $mDir $f
+      $exists = Test-Path -LiteralPath $p
+      $size = if ($exists) { (Get-Item -LiteralPath $p).Length } else { 0 }
+      $okE = $exists -and $size -gt 0
+      $eAssert += [ordered]@{ metric = "file:$f"; expected = '>0 bytes'; actual = "$size bytes"; pass = $okE }
+      Log ("assert file {0}: {1} bytes => {2}" -f $f, $size, $(if ($okE) { 'PASS' } else { 'FAIL' }))
+      if (-not $okE) { throw "断言失败: 制造文件缺失 $f" }
+    }
+    $report.steps += [ordered]@{ stage = 'assert-export'; ok = $true; items = $eAssert }
   }
   $report.verdict = 'PASS'
   $exit = 0
