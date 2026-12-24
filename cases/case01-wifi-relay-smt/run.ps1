@@ -269,6 +269,7 @@ try {
     }
     $report.steps += [ordered]@{ stage = 'assert-export'; ok = $true; items = $eAssert }
   }
+  $report.assertions = @($report.steps | Where-Object { $_.items } | ForEach-Object { $_.items })
   $report.verdict = 'PASS'
   $exit = 0
 }
