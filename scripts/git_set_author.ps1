@@ -2,7 +2,7 @@
 <#
   拿到真实 GitHub 账号后，一条命令做三件事：
     1) 写入真实身份（user.name / user.email）
-    2) 把 README / REPRODUCE 里的 <你的账号> 换成真账号，并单独提交
+    2) 把 README / REPRODUCE 里的 hua9-ai 换成真账号，并单独提交
     3) 把已有 9 条提交的作者统一改写为真实身份（本地仓库无 remote 历史，安全）
   用法：pwsh -File .\scripts\git_set_author.ps1 -User <账号> [-Email <邮箱>]
 #>
@@ -28,7 +28,7 @@ $existing = (& $git remote 2>&1 | Out-String)
 if ($existing -match 'origin') { & $git remote set-url origin $remoteUrl } else { & $git remote add origin $remoteUrl }
 Write-Host "remote origin = $remoteUrl"
 
-$placeholder = '<你的账号>'
+$placeholder = 'hua9-ai'
 $changed = @()
 Get-ChildItem -LiteralPath $RepoRoot -Recurse -File -Include *.md, *.json, *.ps1, *.js |
   Where-Object { $_.FullName -notlike '*\.git\*' } |

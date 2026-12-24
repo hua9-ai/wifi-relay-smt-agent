@@ -33,7 +33,7 @@ if (-not (Test-Path -LiteralPath (Join-Path $RepoRoot '.git'))) { & $git init -b
 & $git config --get user.email | ForEach-Object { Write-Host "user.email = $_" }
 
 # 1) 占位符全局替换（-SkipPlaceholder 时跳过，留待拿到真实账号后单独提交）
-$placeholder = '<你的账号>'
+$placeholder = 'hua9-ai'
 if ($SkipPlaceholder) {
   Write-Host "跳过占位符替换（-SkipPlaceholder）"
 } else {
