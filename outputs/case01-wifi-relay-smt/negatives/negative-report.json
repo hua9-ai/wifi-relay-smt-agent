@@ -1,0 +1,46 @@
+{
+  "case": "case01-wifi-relay-smt",
+  "startedAt": "2026-12-24 21:42:44",
+  "scenarios": [
+    {
+      "id": "NEG-1",
+      "name": "约束锁破坏拦截",
+      "ok": true,
+      "blocked": true,
+      "code": "EXECUTION_ERROR",
+      "violations": [
+        {
+          "designator": "U1",
+          "expected": "C82891",
+          "actual": "C8734",
+          "name": "={Manufacturer Part}",
+          "problem": "PART_CODE_MISMATCH",
+          "clause": "CL-01/CL-19"
+        }
+      ],
+      "noManufactureFiles": true,
+      "report": "D:\\wifi-relay-smt-agent\\outputs\\case01-wifi-relay-smt\\negatives\\lock-broken-report.md",
+      "log": "D:\\wifi-relay-smt-agent\\logs\\case01-broken-lock-20261224_214244.log"
+    },
+    {
+      "id": "NEG-2",
+      "name": "几何短路拦截",
+      "ok": true,
+      "caught": true,
+      "issueCount": 5,
+      "rules": [
+        "G1",
+        "G1",
+        "G1",
+        "G1",
+        "G4"
+      ],
+      "minClearanceMm": -0.864,
+      "report": "D:\\wifi-relay-smt-agent\\outputs\\case01-wifi-relay-smt\\negatives\\geom-short-report.md",
+      "log": "D:\\wifi-relay-smt-agent\\logs\\case01-broken-geom-20261224_214244.log"
+    }
+  ],
+  "verdict": "PASS",
+  "endedAt": "2026-12-24 21:43:23",
+  "failures": []
+}

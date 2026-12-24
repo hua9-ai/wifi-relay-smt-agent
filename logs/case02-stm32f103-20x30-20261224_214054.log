@@ -1,0 +1,29 @@
+[2026-12-24 21:40:54.630] spec 锁定项=9 禁止项=5
+[2026-12-24 21:40:56.280] CLI> doctor  => ok=True
+[2026-12-24 21:40:58.552] CLI> open  => ok=True
+[2026-12-24 21:40:58.560] session=5adceba0-6bdc-4e07-a598-bd1982dc8270
+[2026-12-24 21:41:08.152] CLI> invoke --session 5adceba0-6bdc-4e07-a598-bd1982dc8270 --code-file D:\wifi-relay-smt-agent\skill\agent\00_bootstrap.js --timeout 180000 --args {"project_name":"wifi-relay-smt-case02"}  => ok=True
+[2026-12-24 21:41:17.010] CLI> invoke --session 5adceba0-6bdc-4e07-a598-bd1982dc8270 --code-file D:\wifi-relay-smt-agent\skill\agent\20_place_parts.js --timeout 180000 --args {"parts":[{"code":"C8734","y":430,"d":"U1","x":330},{"code":"C669219","y":430,"d":"Y1","x":90},{"code":"C180408","y":600,"d":"C1","x":90},{"code":"C180408","y":600,"d":"C2","x":180},{"code":"C14663","y":250,"d":"C3","x":560},{"code":"C15849","y":330,"d":"C4","x":560},{"code":"C5879572","y":430,"d":"R1","x":560},{"code":"C5879572","y":520,"d":"R2","x":560}]}  => ok=True
+[2026-12-24 21:41:18.287] CLI> invoke --session 5adceba0-6bdc-4e07-a598-bd1982dc8270 --code-file D:\wifi-relay-smt-agent\skill\agent\02_pinmap.js --timeout 180000 --args {"expect_components":8,"project_name":"wifi-relay-smt-case02"}  => ok=True
+[2026-12-24 21:41:26.050] CLI> invoke --session 5adceba0-6bdc-4e07-a598-bd1982dc8270 --code-file D:\wifi-relay-smt-agent\skill\agent\23_connect_nets.js --timeout 180000 --args {"nets":{"VDD_3V3":["U1-1","U1-9","U1-24","U1-36","U1-48","C3-1","C4-1","R1-1"],"GND":["U1-8","U1-23","U1-35","U1-47","C1-2","C2-2","C3-2","C4-2","R2-2"],"NRST":["U1-7","R1-2"],"BOOT0":["U1-44","R2-1"],"OSC_IN":["U1-5","Y1-1","C1-1"],"OSC_OUT":["U1-6","Y1-2","C2-1"]},"isolation":[["VDD_3V3","GND"]]}  => ok=True
+[2026-12-24 21:41:27.952] CLI> invoke --session 5adceba0-6bdc-4e07-a598-bd1982dc8270 --code-file D:\wifi-relay-smt-agent\skill\agent\13_lock_check.js --timeout 180000 --args {"clause_map":{"U1":"CL-01","Y1":"CL-02"},"locked":{"U1":"C8734","Y1":"C669219"},"project_label":"wifi-relay-smt-case02","strict":true}  => ok=True
+[2026-12-24 21:41:32.535] CLI> invoke --session 5adceba0-6bdc-4e07-a598-bd1982dc8270 --code-file D:\wifi-relay-smt-agent\skill\agent\06_pcb_init.js --timeout 180000 --args {}  => ok=True
+[2026-12-24 21:41:39.133] CLI> invoke --session 5adceba0-6bdc-4e07-a598-bd1982dc8270 --code-file D:\wifi-relay-smt-agent\skill\agent\24_pcb_board.js --timeout 180000 --args {"marginMm":0.5,"parts":[{"code":"C8734","y":17,"d":"U1","x":12},{"code":"C669219","y":5.5,"d":"Y1","x":5},{"code":"C180408","y":10.5,"d":"C1","x":4.5},{"code":"C180408","y":10.5,"d":"C2","x":7.5},{"code":"C14663","y":5.5,"d":"C3","x":17.2},{"code":"C15849","y":8.5,"d":"C4","x":17.2},{"code":"C5879572","y":12,"d":"R1","x":17.2},{"code":"C5879572","y":26,"d":"R2","x":5}],"board":{"w":20,"h":30}}  => ok=True
+[2026-12-24 21:41:40.873] CLI> invoke --session 5adceba0-6bdc-4e07-a598-bd1982dc8270 --code-file D:\wifi-relay-smt-agent\skill\agent\09_drc.js --timeout 180000 --args {}  => ok=True
+[2026-12-24 21:41:42.153] CLI> invoke --session 5adceba0-6bdc-4e07-a598-bd1982dc8270 --code-file D:\wifi-relay-smt-agent\skill\agent\10_geom_check.js --timeout 180000 --args {"zones":{"acParts":[],"dcParts":[],"acMaxX":null,"bandMin":null,"bandMax":null,"dcMinX":null,"antennaKeepoutMinX":null}}  => ok=True
+[2026-12-24 21:41:44.615] CLI> invoke --session 5adceba0-6bdc-4e07-a598-bd1982dc8270 --code-file D:\wifi-relay-smt-agent\skill\agent\11_export.js --timeout 180000 --args {"out_dir":"D:\\wifi-relay-smt-agent\\outputs\\case02-stm32f103-20x30\\manufacture"}  => ok=True
+[2026-12-24 21:41:46.755] CLI> invoke --session 5adceba0-6bdc-4e07-a598-bd1982dc8270 --code-file D:\wifi-relay-smt-agent\skill\agent\12_sch_png.js --timeout 180000 --args {"out_dir":"D:\\wifi-relay-smt-agent\\outputs\\case02-stm32f103-20x30\\manufacture"}  => ok=True
+[2026-12-24 21:41:46.797] assert componentCount: expected=8 actual=8 => PASS
+[2026-12-24 21:41:46.799] assert padCount: expected=62 actual=62 => PASS
+[2026-12-24 21:41:46.801] assert netCount: expected=6 actual=6 => PASS
+[2026-12-24 21:41:46.804] assert labelCount: expected=27 actual=27 => PASS
+[2026-12-24 21:41:46.805] assert drcPhysicalViolations: expected=0 actual=0 => PASS
+[2026-12-24 21:41:46.808] assert geomIssueCount: expected=0 actual=0 => PASS
+[2026-12-24 21:41:46.811] assert minPadClearanceMm: expected=0.678 actual=0.678 => PASS
+[2026-12-24 21:41:46.812] assert lockCheckPass: expected=True actual=True => PASS
+[2026-12-24 21:41:46.813] assert boardWidthMm: expected=20 actual=20 => PASS
+[2026-12-24 21:41:46.816] assert boardHeightMm: expected=30 actual=30 => PASS
+[2026-12-24 21:41:46.817] assert manufactureFiles: expected=gerber.zip,pick-and-place.xlsx,bom.xlsx,netlist.net,schematic.png actual=bom.xlsx,gerber.zip,netlist.net,pick-and-place.xlsx,schematic.png => PASS
+[2026-12-24 21:41:46.849] report.json / report.md -> D:\wifi-relay-smt-agent\outputs\case02-stm32f103-20x30
+[2026-12-24 21:41:48.378] CLI> session close --session 5adceba0-6bdc-4e07-a598-bd1982dc8270 --destroy true  => ok=True
+[2026-12-24 21:41:48.381] session closed (destroy): 5adceba0-6bdc-4e07-a598-bd1982dc8270
