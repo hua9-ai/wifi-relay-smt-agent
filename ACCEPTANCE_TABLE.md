@@ -12,7 +12,7 @@
 | A2 | 主控料号锁定 | CL-01 = C82891 且 BOM 一致 | spec.json / docs/smt-bom.md | 同左 | PASS |
 | A3 | 地网隔离约束 | CL-15：PGND ∩ GND_S = ∅ | spec.json | `05_connect.js` 输出 isolationCl15=PASS（EDA 侧复核） | PASS |
 | A4 | 爬电 ≥3.0mm | CL-16 断言通过 | `10_geom_check.js` | `isolationClearanceMm=12.44`（K1.2 ↔ D1.1） | PASS |
-| A5 | 增量改版只打补丁 | 加载旧 eprj3 + 局部补丁，不重建 | skill/agent | diff 记录 | TODO |
+| A5 | 增量改版只打补丁 | 加载旧 eprj3 + 局部补丁，不重建 | skill/agent | `13_lock_check` 已能在改版后逐条复验；完整改版 diff 演示待录像时执行 | WIP |
 | A6 | 约束锁破坏拦截 | 改 CL-01 为 C8734 → 输出破坏报告且无生产文件 | `skill/agent/13_lock_check.js`、`cases/case01-wifi-relay-smt/negative/neg_01_wrong_mcu.js` | `outputs/case01-wifi-relay-smt/negative-report.json`、`logs/case01-wifi-relay-smt-negative-*.log` | PASS |
 
 ## 二、三段校验
@@ -47,9 +47,9 @@
 |---|---|---|---|---|
 | D1 | 制造文件齐全 | eprj3 + Gerber + BOM + 坐标 (+ PDF) | `outputs/case01-wifi-relay-smt/manufacture/`：gerber.zip / pick-and-place.xlsx / bom.xlsx / netlist.net | WIP（PDF 导出单次超 180s，改为可选步骤，见 REPRODUCE 第五节） |
 | D2 | 自动测试报告 | report.json + report.md | `outputs/case01-wifi-relay-smt/` | PASS |
-| D3 | 录像覆盖 7 段 | 见 README 第四节 | — | TODO |
-| D4 | Git 连续提交 | 语义化、逻辑拆分、非单条大提交 | `git log` | PASS（22 条提交，worktree 干净；push 待网络打通） |
-| D5 | 三案例齐全 | case01 完成，case02/03 待建 | `cases/` | WIP |
+| D3 | 录像覆盖 7 段 | 见 README 第四节 | `docs/录像脚本.md`（逐段台词与操作清单） | TODO（脚本已备，录制待执行） |
+| D4 | Git 连续提交 | 语义化、逻辑拆分、非单条大提交 | `git log` | PASS（24 条提交；push 待网络打通） |
+| D5 | 三案例齐全 | case01 / case02 / case03 各自 run.ps1 单命令全链 PASS | `cases/`、`scripts/run_all_cases.ps1` | `outputs/case02-stm32f103-20x30/report.json`（11/11 PASS）、`outputs/case03-555-breath-led/report.json`（11/11 PASS）、`logs/run-all-*.log` | PASS |
 
 ## 五、更新记录
 
@@ -60,4 +60,15 @@
 | 2026-12-24 | 网络标签法打通连通性：C2c/C2d/A3 转 PASS |
 | 2026-12-24 | PCB 摆件 30/30、100×70mm 板框 + 4mm 隔离开槽、天线 keepout：B2/B3/A4/C3/C5 转 PASS，D1 制造文件四件落盘 |
 | 2026-12-24 | 原理图改为图框内分区布局（左区 AC/电源、右区整体高于标题栏），新增 B5 三条排版自检；补 schematic.png 可视证据 |
+| 2026-12-24 | 负面测试双场景（锁破坏 N1 / 几何短路 N2）实测拦截成功；约束锁复验接入 case01 主链；G7 补判端点粘连 |
+| 2026-12-24 | case02 / case03 建案并全链 PASS；抽通用脚本 20_place_parts / 23_connect_nets / 24_pcb_board；run_all_cases 支持三案例 + 负面批量回归 |
+
+
+## 六、三案例对照（2026-12-24 实测）
+
+| 案例 | 板框 | 器件 | 焊盘 | 网络 | 标签 | DRC 电气 | 几何问题 | 最小焊盘间距 | 锁复验 |
+|---|---|---|---|---|---|---|---|---|---|
+| case01-wifi-relay-smt | 100×70 mm | 30 | 118 | 27 | 88 | 0 | 0 | 0.244 mm | PASS（U1/U2/U3） |
+| case02-stm32f103-20x30 | 20×30 mm | 8 | 62 | 6 | 27 | 0 | 0 | 0.678 mm | PASS（U1/Y1） |
+| case03-555-breath-led | 40×40 mm | 8 | 22 | 7 | 22 | 0 | 0 | 3.657 mm | PASS（U1） |
 

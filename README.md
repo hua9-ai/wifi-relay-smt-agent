@@ -23,12 +23,16 @@ wifi-relay-smt-agent/
 ├─ docs/                      立项稿、提示词合集、SMT 物料表、安全说明
 ├─ skill/agent/               约束锁与三段校验的 CLI 阶段脚本
 │   ├─ 00_bootstrap.js        建工程 + 建原理图，回读落地路径
-│   ├─ 01_place.js            按立创料号放置 13 颗主器件
+│   ├─ 01_place.js            case01 主器件放置（含图框/标题栏/重叠自检）
+│   ├─ 20_place_parts.js      通用放件（case02/03 复用）
+│   ├─ 23_connect_nets.js     通用网络标签连通性（case02/03 复用）
+│   ├─ 24_pcb_board.js        通用 PCB 落地 + 板框 + 板内自检
+│   ├─ 13_lock_check.js       约束锁复验（锁破坏即 LOCK_VIOLATION 终止）
 │   └─ 02_pinmap.js           导出真实引脚表（网表生成的唯一依据）
 ├─ cases/
 │   ├─ case01-wifi-relay-smt/ 样板工程：spec.json / expected.json / run.ps1
-│   ├─ case02-stm32f103-20x30/（规划中）
-│   └─ case03-555-breath-led/ （规划中）
+│   ├─ case02-stm32f103-20x30/ STM32F103C8T6 最小系统（20×30mm），已跑通
+│   └─ case03-555-breath-led/  555 呼吸灯（40×40mm，上限 50×50），已跑通
 ├─ scripts/run_all_cases.ps1  批量回归
 ├─ logs/                      每次运行的带时间戳终端日志
 └─ outputs/                   eprj3、Gerber、BOM、坐标、PDF、report.json / report.md
@@ -80,18 +84,19 @@ flowchart TD
 
 ## 四、演示视频说明
 
-建议录屏分 6 段，一段一条命令，全程可见终端：
+录屏 7 段，一段一条命令，全程可见终端；逐镜台词与操作清单见 [`docs/录像脚本.md`](docs/录像脚本.md)。
 
-1. **仓库展示**：`ls` 目录树，打开 `README.md` 与 `ACCEPTANCE_TABLE.md`
-2. **需求交互**：把自然语言需求发给 Agent，得到立项稿要点与 constraint-lock
-3. **约束锁与脚本**：打开 `spec.json`，指出 locked=true 条目与修订记录
-4. **PowerShell 执行**：`lceda-pro doctor` → `open` → 三次 `invoke`，可见 `ASSERT_` 断言输出
-5. **校验与断言**：`format validate --file ...`，`report.json` 里 verdict=PASS
-6. **异常拦截**：手工把 `spec.json` 里 CL-01 改回 C8734，重跑，演示【约束锁破坏报告】并确认没有导出任何生产文件
-7. **Git 提交**：逐条 `git add` + `git commit`，`git log --oneline` 展示连续记录
+1. **仓库目录 + 赛事信息**：展开 7 个固定目录，打开 `README.md`、`ACCEPTANCE_TABLE.md`、`REPRODUCE.md`
+2. **豆包 Agent 需求交互**：展示需求原文 → 立项稿要点 → constraint-lock → 料号 BOM → 脚本指令的固定输出顺序
+3. **约束锁与脚本输出**：打开 `spec.json`（locked 条目与修订记录）与 `13_lock_check.js`（LOCK_VIOLATION 抛错处）
+4. **正常流程执行**：`pwsh -File .\cases\case01-wifi-relay-smt\run.ps1`，14 个阶段全绿，`verdict=PASS`
+5. **锁破坏异常拦截**：`run_negative.ps1` 的 N1，U1 被换成 C8734 → `LOCK_VIOLATION` 终止，`negative-report.json` 可查
+6. **三段校验 + 几何短路拦截 + 断言比对**：N2 在 42–50mm 隔离带拉线交叉 → G6/G7 拦截；对照 `report.json` 三级校验与断言表
+7. **产物 + 三案例回归 + Git 提交推送**：打开 `outputs/.../manufacture` 与 `schematic.png`，跑 `scripts/run_all_cases.ps1 -IncludeNegative`，`git log` 后 `git push`
 
-视频文件名建议 `docs/demo-2027xxxx.mp4`，发布到 B 站/YouTube 后把链接写回本 README 的“演示视频”一节。
+视频文件名建议 `docs/demo-2027xxxx.mp4`，发布到 B 站/YouTube 后把链接补到本节末尾的“演示视频链接”处。
 
+**演示视频链接**：（待录制后填写）
 ## 五、赛事时间节点
 
 | 节点 | 日期 | 状态 |
@@ -109,4 +114,11 @@ flowchart TD
 - [x] 三段校验第 2/3 级：原生 DRC（非结构性违规 0）+ 独立几何自检（0 问题、焊盘间距 0.244mm、强弱电 12.44mm）
 - [x] 制造文件导出：Gerber / 坐标 / BOM / 网表四件落盘（PDF 因单次 >180s 列为可选）
 - [ ] PCB 布线（本版只落封装与板框，无铜走线）
-- [ ] case02 / case03、负面测试、录像与 Git 推送
+- [x] 负面测试双场景：锁破坏（C8734）→ LOCK_VIOLATION 拦截、几何短路 → G6/G7 拦截，均不产出制造文件
+- [x] case02 STM32F103C8T6 最小系统（20×30mm）：8 器件 / 62 焊盘 / 6 网络 / 11 断言全 PASS
+- [x] case03 555 呼吸灯（40×40mm，上限 50×50）：8 器件 / 22 焊盘 / 7 网络 / 11 断言全 PASS
+- [x] 通用脚本与三案例批量回归 scripts/run_all_cases.ps1 -IncludeNegative`r
+- [ ] 录像（脚本见 docs/录像脚本.md）与 Git push
+
+
+

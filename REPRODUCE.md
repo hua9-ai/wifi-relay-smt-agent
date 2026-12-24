@@ -19,19 +19,22 @@
 # 1) 进入仓库
 cd D:\wifi-relay-smt-agent
 
-# 2) 环境自检（应返回 ok:true 与端点身份）
+# 2) 环境自检（应返回 ok:true 与端点身份、bridgeVersion=4.1.128）
 lceda-pro doctor
 
-# 3) 端到端跑 case01（可见窗口，便于录像）
-pwsh -NoProfile -File .\cases\case01-wifi-relay-smt\run.ps1
+# 3) 单案例端到端（每个案例一条命令，互相独立）
+pwsh -NoProfile -File .\cases\case01-wifi-relay-smt\run.ps1          # WiFi 灯控板 100×70mm，30 器件 / 27 网络
+pwsh -NoProfile -File .\cases\case02-stm32f103-20x30\run.ps1         # STM32 最小系统 20×30mm，8 器件 / 6 网络
+pwsh -NoProfile -File .\cases\case03-555-breath-led\run.ps1          # 555 呼吸灯 40×40mm，8 器件 / 7 网络
 
-# 4) 无窗口跑（CI 用）
-pwsh -NoProfile -File .\cases\case01-wifi-relay-smt\run.ps1 -Headless
+# 4) 负面测试（锁破坏 + 几何短路，期望两段都被拦截）
+pwsh -NoProfile -File .\cases\case01-wifi-relay-smt\run_negative.ps1
 
-# 5) 批量回归（当前只有 case01 有 run.ps1）
-pwsh -NoProfile -File .\scripts\run_all_cases.ps1
+# 5) 批量回归（三案例 + 负面测试，产出 logs\run-all-<时间戳>.log 与 run-all-summary-<时间戳>.json）
+pwsh -NoProfile -File .\scripts\run_all_cases.ps1 -IncludeNegative
 ```
 
+每个案例退出码 0 表示 `report.json` 的 `verdict=PASS`（全部断言命中 expected.json）；负面测试退出码 0 表示两个破坏场景都被拦住（`negative-report.json` 的 `verdict=PASS`）。
 ## 三、逐步复现（想看清楚每一步时用）
 
 ```powershell
@@ -107,4 +110,5 @@ lceda-pro format validate --file <工程目录>\xxx.esch2 --fail-on-problem
 ## 七、本机工程残留说明
 
 每次运行都会在 `D:\lceda-pro\projects\` 下新建一个以「友好名 + 时间戳」命名的工程（当前基名被占用，脚本自动加后缀）。若要清理历史工程，可在编辑器里删除，或让 `dmt_Project` 删；评审只需关注最新一次运行对应的目录（`report.json` 的 `steps[0].value.projectNameUsed` 与 `friendlyNameUsed` 即本次工程名）。
+
 
