@@ -1,7 +1,7 @@
 {
   "case": "case01-wifi-relay-smt",
   "kind": "negative",
-  "startedAt": "20261224_210915",
+  "startedAt": "20261224_212708",
   "scenarios": [
     {
       "id": "N1-lock-violation",
@@ -83,7 +83,7 @@
         "issues": [
           {
             "rule": "G6",
-            "trackId": "7914decb31d7f09e",
+            "trackId": "85b32f916273dbdd",
             "xRange": [
               39.751000000000005,
               55.245
@@ -92,7 +92,7 @@
           },
           {
             "rule": "G6",
-            "trackId": "71ecf80f8ebfe1c4",
+            "trackId": "a87ddf982f02e67f",
             "xRange": [
               47.244,
               47.751999999999995
@@ -103,8 +103,8 @@
             "rule": "G7",
             "kind": "CROSS",
             "pair": [
-              "7914decb31d7f09e",
-              "71ecf80f8ebfe1c4"
+              "85b32f916273dbdd",
+              "a87ddf982f02e67f"
             ],
             "nets": [
               "AC_L_F",
@@ -125,5 +125,5 @@
     "versionMatch": true,
     "resultChannel": true
   },
-  "endedAt": "2026-12-24 21:11:12"
+  "endedAt": "2026-12-24 21:28:46"
 }
