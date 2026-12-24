@@ -9,6 +9,9 @@
   "stage2": {
     "componentCount": 30,
     "netCount": 27,
+    "connect": {
+      "labelPlanned": 88
+    },
     "drcErrors": 0,
     "ratlines": 0,
     "minClearanceMm": 3.0,

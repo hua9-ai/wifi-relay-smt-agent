@@ -30,7 +30,7 @@
 | C1 | 器件数 | 30（SMT 25 / 后焊 5） | expected.json | `report.json`（componentsWithPins=30、placedPrimaryParts=13、passivePlaced=17） | PASS |
 | C2 | 网络数 | 27（设计级网表） | expected.json stage2.netCount | `report.json` assert netCount=27 | PASS（网表写回见 C2b） |
 | C2b | 网表写回画布 | importApplied=true | eport.json steps.04_netlist.importStatus | REJECTED_BY_CLIENT（客户端拒绝写回，网表落盘 outputs\netlist-Protel2.txt） | WIP |
-| C3 | DRC 报错数 | 0 | expected.json | report.json | TODO |
+| C2c | EDA 网表回读网络数 | 27 | expected.json stage2.netCount | `05_connect.js` 标签 88 个 → 回读 27 条网络 | PASS |`n| C2d | 隔离约束复核（EDA 侧） | PGND 与 GND_S 无交集 / VBUS 与 V5_ISO 分离 | `05_connect.js` | isolationCl15 / isolationNg09 | PASS |`n| C3 | DRC 报错数 | 0 | expected.json | report.json | TODO |
 | C4 | 飞线数 | 0 | expected.json | report.json | TODO |
 | C5 | 最小安全间距 | ≥3.0mm | expected.json | report.json | TODO |
 | C6 | 锁校验标记 | lockCheckPass = true | expected.json | report.json | TODO |

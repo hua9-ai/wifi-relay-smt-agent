@@ -56,7 +56,9 @@ lceda-pro format validate --file <工程目录>\xxx.esch2 --fail-on-problem
 1. **不导出任何生产文件**。当前跑到网表阶段，Gerber/BOM/坐标/PDF 属后续阶段，避免未过三段校验就产出制造文件。
 2. `expected.json` 的 stage1 断言 `componentsWithPins=30`、`placedPrimaryParts=13`、`passivePlaced=17`；stage2 已启用第一项 `netCount=27`（`04_netlist.js` 自动比对），`drcErrors=0`、`ratlines=0`、`minClearanceMm=3.0` 待 PCB 阶段启用。
 3. `RV1`、`J2/J3`、`U5`、`K1` 为插件料，SMT 不贴，需后焊；BOM 中已标 `hand-solder`。
-4. **网表写回被 EDA 客户端拒绝**（实测 `sch_Netlist.setNetlist` 对任何文本都返回 `false`，含「原样写回当前网表」；`Documents\LCEDA-Pro\logs\warn` 同时报 `SQLITE_CANTOPEN`）。因此网表以 `outputs\case01-wifi-relay-smt\netlist-Protel2.txt` 作为设计事实来源，隔离约束（CL-15 / NG-09）在脚本内先算断言；飞线与走线留下一步，`report.json` 里 `importStatus=REJECTED_BY_CLIENT` 如实记录，**不冒充 PASS**。
+4. **网表写回被 EDA 客户端拒绝，改用网络标签建连通性**（实测 `sch_Netlist.setNetlist` 对任何文本 4ms 就返回 `false`，连「2 颗电阻 + 原样写回」也 false，属客户端硬限制）。替代方案：`05_connect.js` 在每条网络的每个引脚端点用 `SCH_PrimitiveAttribute.createNetLabel(x, y, net)` 打同名网络标签，标签法同样被 EDA 自带网表提取器识别，回读 `getNetlist('Protel2')` 就能拿到真实网络归属（实测 88 个标签 → 27 条网络全部抽回）。注意 `createNetLabel` 返回 `false` 但仍会创建图元，别拿返回值当成功判据。
+5. **`getNetlist` 有快照延迟**：刚打完标签或刚切换图页就读，会拿到不含任何网络段的旧快照（曾出现 20 字节 / 28KB 但网络段计数 0）。`05_connect.js` 采用「切回器件所在图页 + 1s 轮询最多 8 次」直到网络条数达标的做法。
+6. **多图页陷阱**：新建工程默认不止一张图页（本工程 `pageCount=2`），标签必须打在器件实际所在的那张页上，否则回读一条网络都抽不出来。`05_connect.js` 会遍历所有图页建索引、按图页分组落标签。
 5. **Git 装在 `D:\Git`**（MinGit，免管理员权限）：本会话内直接调 `D:\Git\cmd\git.exe`；已追加到用户 PATH，**新开的终端才会生效**。若 `git` 命令找不到，用完整路径或重开终端。GitHub 域名在本机网络下不可达（超时），故 git 本体从 npmmirror 镜像获取；将来 `git push` 若同样卡住，需配置代理或用镜像源。
 
 ### 实测得到的 CLI 行为约束（复现必读）

@@ -65,7 +65,7 @@ try {
   $report.steps += [ordered]@{ stage = 'open'; ok = $true; session = "$sid" }
 
   # ---- 2 阶段脚本（先落 13 颗主器件，再补 17 颗无源件，最后统一导出引脚表）----
-  $stages = @('00_bootstrap.js', '01_place.js', '03_place_passives.js', '02_pinmap.js', '04_netlist.js')
+  $stages = @('00_bootstrap.js', '01_place.js', '03_place_passives.js', '02_pinmap.js', '04_netlist.js', '05_connect.js')
   $pinmap = $null
   $netlist = $null
   foreach ($s in $stages) {
@@ -96,7 +96,14 @@ try {
       }
       Log ("netlist: netCount={0} 灌入状态={1} 回读网络数={2}" -f $netlist.netCount, $netlist.importStatus, $netlist.readbackNetCount)
       if (-not $netlist.importApplied) {
-        Log '【WIP】网表未写入原理图画布：EDA 客户端拒绝写回（见报告 importStatus），网表以 outputs\netlist-Protel2.txt 作为设计事实来源，飞线与走线待后续阶段补齐'
+        Log '【WIP】网表未写入原理图画布：EDA 客户端拒绝写回（见报告 importStatus），改由 05_connect 用网络标签建立连通性'
+      }
+    }
+    if ($s -eq '05_connect.js') {
+      $connect = $r.json.value
+      Log ("connect: 标签计划={0} 已创建={1} 回读网络数={2}" -f $connect.labelPlanned, $connect.labelCreated, $connect.readbackNetCount)
+      if ($netlist -and $connect.netNames -and (($connect.netNames -join '|') -ne ($netlist.netNames -join '|'))) {
+        throw 'ASSERT_FAIL NET_TABLE_DRIFT 04 与 05 的网络表不一致'
       }
     }
   }
@@ -175,6 +182,30 @@ try {
     }
     $report.steps += [ordered]@{ stage = 'assert-netlist'; ok = ($nAssert | Where-Object { -not $_.pass }).Count -eq 0; items = $nAssert; importStatus = $netlist.importStatus; importApplied = $netlist.importApplied }
     if (-not $okN) { throw "断言失败: netCount" }
+  }
+  # 连通性断言（EDA 自己的网表回读结果）
+  $connect = ($report.steps | Where-Object { $_.stage -eq '05_connect.js' }).value
+  if ($connect) {
+    $cAssert = @()
+    $rules = [ordered]@{
+      labelPlanned   = $exp.stage2.connect.labelPlanned
+      readbackNets   = $exp.stage2.netCount
+      isolationCl15  = 'PASS'
+      isolationNg09  = 'PASS'
+    }
+    $gotMap = [ordered]@{
+      labelPlanned  = $connect.labelPlanned
+      readbackNets  = $connect.readbackNetCount
+      isolationCl15 = $connect.isolation.cl15
+      isolationNg09 = $connect.isolation.ng09
+    }
+    foreach ($k in $rules.Keys) {
+      $okC = ($gotMap[$k] -eq $rules[$k])
+      $cAssert += [ordered]@{ metric = $k; expected = $rules[$k]; actual = $gotMap[$k]; pass = $okC }
+      Log ("assert {0}: expected={1} actual={2} => {3}" -f $k, $rules[$k], $gotMap[$k], $(if ($okC) { 'PASS' } else { 'FAIL' }))
+      if (-not $okC) { throw "断言失败: $k" }
+    }
+    $report.steps += [ordered]@{ stage = 'assert-connect'; ok = $true; items = $cAssert }
   }
   $report.verdict = 'PASS'
   $exit = 0
