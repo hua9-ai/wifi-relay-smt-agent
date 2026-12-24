@@ -27,8 +27,9 @@
 
 | # | 验收项 | 判定标准 | 落地文件 | 证据 | 状态 |
 |---|---|---|---|---|---|
-| C1 | 器件数 | stage-1：13 颗主器件落位；stage-2：30（SMT 25 / 后焊 5） | expected.json | `report.json`（componentsWithPins=13、placedPrimaryParts=13） | PASS（stage-1） |
-| C2 | 网络数 | 16 | expected.json | report.json | TODO |
+| C1 | 器件数 | 30（SMT 25 / 后焊 5） | expected.json | `report.json`（componentsWithPins=30、placedPrimaryParts=13、passivePlaced=17） | PASS |
+| C2 | 网络数 | 27（设计级网表） | expected.json stage2.netCount | `report.json` assert netCount=27 | PASS（网表写回见 C2b） |
+| C2b | 网表写回画布 | importApplied=true | eport.json steps.04_netlist.importStatus | REJECTED_BY_CLIENT（客户端拒绝写回，网表落盘 outputs\netlist-Protel2.txt） | WIP |
 | C3 | DRC 报错数 | 0 | expected.json | report.json | TODO |
 | C4 | 飞线数 | 0 | expected.json | report.json | TODO |
 | C5 | 最小安全间距 | ≥3.0mm | expected.json | report.json | TODO |

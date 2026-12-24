@@ -1,11 +1,11 @@
 {
   "stage": "pinmap",
   "ok": true,
-  "componentCount": 14,
-  "componentsWithPins": 13,
+  "componentCount": 31,
+  "componentsWithPins": 30,
   "anomalies": [
     {
-      "primitiveId": "999856a23872e7ea",
+      "primitiveId": "c23bc801342236ff",
       "designator": "",
       "name": "",
       "reason": "pinCount=0"
@@ -13,9 +13,9 @@
   ],
   "pinmap": [
     {
-      "designator": "U?",
+      "designator": "U1",
       "name": "={Value}",
-      "primitiveId": "e61394526e82c9f7",
+      "primitiveId": "1a8705bbe7316177",
       "pinCount": 22,
       "pins": [
         {
@@ -131,9 +131,9 @@
       ]
     },
     {
-      "designator": "U?",
+      "designator": "U2",
       "name": "={Manufacturer Part}",
-      "primitiveId": "8e6a6f3768d29e4c",
+      "primitiveId": "1b647d72f86e2f44",
       "pinCount": 16,
       "pins": [
         {
@@ -219,9 +219,9 @@
       ]
     },
     {
-      "designator": "U?",
+      "designator": "U3",
       "name": "={Manufacturer Part}",
-      "primitiveId": "cf752a178c446cbf",
+      "primitiveId": "65c30e154f7058a8",
       "pinCount": 4,
       "pins": [
         {
@@ -247,9 +247,9 @@
       ]
     },
     {
-      "designator": "U?",
+      "designator": "U4",
       "name": "={Manufacturer Part}",
-      "primitiveId": "8f4ad5694e8f89d5",
+      "primitiveId": "6174075e8541ba99",
       "pinCount": 4,
       "pins": [
         {
@@ -275,9 +275,9 @@
       ]
     },
     {
-      "designator": "U?",
+      "designator": "U5",
       "name": "={Manufacturer Part}",
-      "primitiveId": "a415fe773e991720",
+      "primitiveId": "e6cea6f4b35c321e",
       "pinCount": 4,
       "pins": [
         {
@@ -303,9 +303,9 @@
       ]
     },
     {
-      "designator": "RLY?",
+      "designator": "K1",
       "name": "={Manufacturer Part}",
-      "primitiveId": "27f7a1a27205b3ba",
+      "primitiveId": "5eda29ef101e7387",
       "pinCount": 5,
       "pins": [
         {
@@ -336,9 +336,9 @@
       ]
     },
     {
-      "designator": "Q?",
+      "designator": "Q1",
       "name": "={Manufacturer Part}",
-      "primitiveId": "c56bc2c0c5042e7f",
+      "primitiveId": "16c7a639f8882ac0",
       "pinCount": 3,
       "pins": [
         {
@@ -359,9 +359,9 @@
       ]
     },
     {
-      "designator": "USB?",
+      "designator": "J1",
       "name": "={Manufacturer Part}",
-      "primitiveId": "ad6837da44027020",
+      "primitiveId": "792d518e4c9227e3",
       "pinCount": 16,
       "pins": [
         {
@@ -447,9 +447,9 @@
       ]
     },
     {
-      "designator": "U?",
+      "designator": "J2",
       "name": "={Manufacturer Part}",
-      "primitiveId": "1ea4d0103dc76e8c",
+      "primitiveId": "1fedce384d57e628",
       "pinCount": 2,
       "pins": [
         {
@@ -465,9 +465,9 @@
       ]
     },
     {
-      "designator": "U?",
+      "designator": "J3",
       "name": "={Manufacturer Part}",
-      "primitiveId": "cc03a30fdb19d0df",
+      "primitiveId": "5e1bbcb9178e25f3",
       "pinCount": 2,
       "pins": [
         {
@@ -483,9 +483,9 @@
       ]
     },
     {
-      "designator": "D?",
+      "designator": "D1",
       "name": "={Manufacturer Part}",
-      "primitiveId": "52a6b31279ade874",
+      "primitiveId": "89d38b1756bc429e",
       "pinCount": 2,
       "pins": [
         {
@@ -501,9 +501,9 @@
       ]
     },
     {
-      "designator": "U?",
+      "designator": "F1",
       "name": "={Manufacturer Part}",
-      "primitiveId": "037976a317b651b5",
+      "primitiveId": "c795c7b4138c8284",
       "pinCount": 2,
       "pins": [
         {
@@ -519,9 +519,9 @@
       ]
     },
     {
-      "designator": "R?",
+      "designator": "RV1",
       "name": "={Value}",
-      "primitiveId": "be98bb6d424f30a2",
+      "primitiveId": "b8e0b0c5f5c7e4ff",
       "pinCount": 2,
       "pins": [
         {
@@ -532,6 +532,312 @@
         {
           "number": "2",
           "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "C1",
+      "name": "={Value}",
+      "primitiveId": "4dd168289179f2c7",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "C2",
+      "name": "={Value}",
+      "primitiveId": "8d29bfdb9ab9ba80",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "C3",
+      "name": "={Value}",
+      "primitiveId": "4c6a184b6d5f9ad5",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "C4",
+      "name": "={Value}",
+      "primitiveId": "c504976ff73de616",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "C5",
+      "name": "={Value}",
+      "primitiveId": "8aa268e1ac21873a",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "C6",
+      "name": "={Value}",
+      "primitiveId": "104322974e250781",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R1",
+      "name": "={Value}",
+      "primitiveId": "128a8361edb67344",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R2",
+      "name": "={Value}",
+      "primitiveId": "0dccb11590b63164",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R3",
+      "name": "={Value}",
+      "primitiveId": "92e353c9a4f14433",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R4",
+      "name": "={Value}",
+      "primitiveId": "e25ab5d6414be9d4",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R5",
+      "name": "={Value}",
+      "primitiveId": "691e9e64633f6594",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R6",
+      "name": "={Value}",
+      "primitiveId": "77ccbdfdbc1f14fa",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R7",
+      "name": "={Value}",
+      "primitiveId": "790d10c3222e1676",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R8",
+      "name": "={Value}",
+      "primitiveId": "2402f9ddbf366c86",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R9",
+      "name": "={Value}",
+      "primitiveId": "f8d50a9ef4784f48",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "LED1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "668e3e61ec9ae10b",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "A",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "K",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "LED2",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "e9ab814f29796d9c",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "-",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "+",
           "type": "Undefined"
         }
       ]

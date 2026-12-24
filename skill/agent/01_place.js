@@ -74,6 +74,10 @@ for (const p of PARTS) {
   const comp = await eda.sch_PrimitiveComponent.create(hit, x, y, undefined, 0, false, true, true);
   if (!comp) { missing.push({ d: p.d, code: p.code, ref: p.ref, via: resolved.via, reason: 'create returned undefined' }); continue; }
 
+  // 位号必须落成目标值：网表按「位号-脚号」引用，位号是 U? 就根本连不起来
+  if (comp.setState_Designator) { comp.setState_Designator(p.d); if (comp.done) await comp.done(); }
+  const designatorAfter = comp.getState_Designator ? comp.getState_Designator() : undefined;
+
   placed.push({
     d: p.d, code: p.code, ref: p.ref, x, y,
     matchedSupplierId: propsCode(hit),
@@ -81,7 +85,8 @@ for (const p of PARTS) {
     matchedFootprint: hit.footprintName,
     via: resolved.via,
     primitiveId: comp.getState_PrimitiveId ? comp.getState_PrimitiveId() : undefined,
-    designator: comp.getState_Designator ? comp.getState_Designator() : undefined,
+    designatorBefore: comp.getState_Designator ? undefined : undefined,
+    designatorAfter,
   });
 }
 
@@ -92,5 +97,7 @@ if (wrongCode.length) throw new Error('ASSERT_FAIL PART_CODE_MISMATCH ' + JSON.s
 if (placed.length !== PARTS.length) {
   throw new Error('ASSERT_FAIL PLACE_COUNT expected=' + PARTS.length + ' actual=' + placed.length);
 }
+const wrongDes = placed.filter((x) => x.designatorAfter !== x.d);
+if (wrongDes.length) throw new Error('ASSERT_FAIL DESIGNATOR_NOT_APPLIED ' + JSON.stringify(wrongDes.map((x) => ({ d: x.d, got: x.designatorAfter }))));
 
 return { stage: 'place', ok: true, expected: PARTS.length, placedCount: placed.length, placed };

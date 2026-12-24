@@ -51,12 +51,13 @@ lceda-pro format validate --file <工程目录>\xxx.esch2 --fail-on-problem
 | `pinmap.json` | 同上 | 13 颗器件的真实引脚表（号/名/网络） |
 | 终端日志 | `logs\case01-<时间戳>.log` | 带毫秒时间戳，含 CLI 原始输出 |
 
-## 五、已知限制（当前 stage-1）
+## 五、已知限制（当前 stage-1 + 网表设计级断言）
 
-1. **不导出任何生产文件**。首版只跑第一级结构校验，Gerber/BOM/坐标/PDF 属 stage-2，避免未过三段校验就产出制造文件。
-2. `expected.json` 的 stage1 只断言 `componentsWithPins=13`、`placedPrimaryParts=13`（13 颗主器件）；`netCount=16`、`drcErrors=0`、`ratlines=0`、`minClearanceMm=3.0` 等指标放在 stage2，网表未灌入前不参与判定，首跑不会被卡住。
+1. **不导出任何生产文件**。当前跑到网表阶段，Gerber/BOM/坐标/PDF 属后续阶段，避免未过三段校验就产出制造文件。
+2. `expected.json` 的 stage1 断言 `componentsWithPins=30`、`placedPrimaryParts=13`、`passivePlaced=17`；stage2 已启用第一项 `netCount=27`（`04_netlist.js` 自动比对），`drcErrors=0`、`ratlines=0`、`minClearanceMm=3.0` 待 PCB 阶段启用。
 3. `RV1`、`J2/J3`、`U5`、`K1` 为插件料，SMT 不贴，需后焊；BOM 中已标 `hand-solder`。
-4. **Git 装在 `D:\Git`**（MinGit，免管理员权限）：本会话内直接调 `D:\Git\cmd\git.exe`；已追加到用户 PATH，**新开的终端才会生效**。若 `git` 命令找不到，用完整路径或重开终端。GitHub 域名在本机网络下不可达（超时），故 git 本体从 npmmirror 镜像获取；将来 `git push` 若同样卡住，需配置代理或用镜像源。
+4. **网表写回被 EDA 客户端拒绝**（实测 `sch_Netlist.setNetlist` 对任何文本都返回 `false`，含「原样写回当前网表」；`Documents\LCEDA-Pro\logs\warn` 同时报 `SQLITE_CANTOPEN`）。因此网表以 `outputs\case01-wifi-relay-smt\netlist-Protel2.txt` 作为设计事实来源，隔离约束（CL-15 / NG-09）在脚本内先算断言；飞线与走线留下一步，`report.json` 里 `importStatus=REJECTED_BY_CLIENT` 如实记录，**不冒充 PASS**。
+5. **Git 装在 `D:\Git`**（MinGit，免管理员权限）：本会话内直接调 `D:\Git\cmd\git.exe`；已追加到用户 PATH，**新开的终端才会生效**。若 `git` 命令找不到，用完整路径或重开终端。GitHub 域名在本机网络下不可达（超时），故 git 本体从 npmmirror 镜像获取；将来 `git push` 若同样卡住，需配置代理或用镜像源。
 
 ### 实测得到的 CLI 行为约束（复现必读）
 
@@ -69,6 +70,7 @@ lceda-pro format validate --file <工程目录>\xxx.esch2 --fail-on-problem
 | 无头会话建工程会挂死 | `open --headless true` 后 `createProject` 120s 超时 | `run.ps1` 默认走**可见窗口**会话 |
 | 引脚是纯数据对象 | 无 `net` 字段 | 引脚号/名在 stage-1 取，网络归属留到网表灌入后用 `sch_Netlist.getNetlist` 取 |
 | 工程落盘位置 | 工程目录按**友好名**命名 | `D:\lceda-pro\projects\<友好名>\`（`sch\Schematic1\P1.esch2`、`pcb\PCB1.epcb2`），编辑器保存即落盘 |
+| 网表写回被拒 | `sch_Netlist.setNetlist` 恒返回 `false`（连原样写回也 false），`warn` 日志报 `SQLITE_CANTOPEN` | 网表落盘为 `outputs\...\netlist-Protel2.txt`，`importStatus` 记 `REJECTED_BY_CLIENT`；隔离约束改为脚本内先算 |
 
 ## 六、故障排查
 

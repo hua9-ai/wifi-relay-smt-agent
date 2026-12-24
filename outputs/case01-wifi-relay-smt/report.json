@@ -1,6 +1,6 @@
 {
   "case": "case01-wifi-relay-smt",
-  "startedAt": "20261224_170314",
+  "startedAt": "20261224_172815",
   "cli": {
     "endpoint": "JLCEDAPro81c78dfb",
     "connected": true,
@@ -12,7 +12,7 @@
     {
       "stage": "open",
       "ok": true,
-      "session": "9e3fde30-f96b-4174-b190-67e278a44449"
+      "session": "5f20d2f4-b5e9-4c4f-92d2-d2f792e173da"
     },
     {
       "stage": "00_bootstrap.js",
@@ -20,16 +20,16 @@
       "value": {
         "stage": "bootstrap",
         "ok": true,
-        "projectUuid": "6427d34dd81b7e22a1413adeb242d5a1c919db5638fe8b7bba7cd230165fd278",
-        "projectNameUsed": "wifi-relay-smt-case01-20261224170320",
-        "friendlyNameUsed": "WiFi远程控制灯开关设置_SMT版 20261224170320",
-        "projectFriendlyName": "WiFi远程控制灯开关设置_SMT版 20261224170320",
+        "projectUuid": "c188650bb2faaa1c99d935b55011704cfe099e6f52973f5bd4f7c6904440c242",
+        "projectNameUsed": "wifi-relay-smt-case01-20261224172824",
+        "friendlyNameUsed": "WiFi远程控制灯开关设置_SMT版 20261224172824",
+        "projectFriendlyName": "WiFi远程控制灯开关设置_SMT版 20261224172824",
         "fileFormat": "eprj3",
-        "schematicUuid": "3b7cd84fdacee99f",
+        "schematicUuid": "53a283216725174b",
         "schematicName": "Schematic1",
-        "pageUuid": "9232f1ff5136aef8",
+        "pageUuid": "d0190c7ef8a3fa17",
         "pageName": "P1",
-        "tabId": "9232f1ff5136aef8@6427d34dd81b7e22a1413adeb242d5a1c919db5638fe8b7bba7cd230165fd278",
+        "tabId": "d0190c7ef8a3fa17@c188650bb2faaa1c99d935b55011704cfe099e6f52973f5bd4f7c6904440c242",
         "docReady": true,
         "projectPaths": [
           "D:\\LCEDA-Pro\\projects",
@@ -55,8 +55,8 @@
             "matchedSupplierId": "C82891",
             "matchedName": "ESP-12F(ESP8266MOD)",
             "via": "getByLcscIds",
-            "primitiveId": "e61394526e82c9f7",
-            "designator": "U?"
+            "primitiveId": "1a8705bbe7316177",
+            "designatorAfter": "U1"
           },
           {
             "d": "U2",
@@ -67,8 +67,8 @@
             "matchedSupplierId": "C84681",
             "matchedName": "CH340C",
             "via": "getByLcscIds",
-            "primitiveId": "8e6a6f3768d29e4c",
-            "designator": "U?"
+            "primitiveId": "1b647d72f86e2f44",
+            "designatorAfter": "U2"
           },
           {
             "d": "U3",
@@ -79,8 +79,8 @@
             "matchedSupplierId": "C3025164",
             "matchedName": "PC817C_C3025164",
             "via": "getByLcscIds",
-            "primitiveId": "cf752a178c446cbf",
-            "designator": "U?"
+            "primitiveId": "65c30e154f7058a8",
+            "designatorAfter": "U3"
           },
           {
             "d": "U4",
@@ -91,8 +91,8 @@
             "matchedSupplierId": "C6186",
             "matchedName": "AMS1117-3.3_C6186",
             "via": "getByLcscIds",
-            "primitiveId": "8f4ad5694e8f89d5",
-            "designator": "U?"
+            "primitiveId": "6174075e8541ba99",
+            "designatorAfter": "U4"
           },
           {
             "d": "U5",
@@ -103,8 +103,8 @@
             "matchedSupplierId": "C55020127",
             "matchedName": "HAW6-220S05B2",
             "via": "getByLcscIds",
-            "primitiveId": "a415fe773e991720",
-            "designator": "U?"
+            "primitiveId": "e6cea6f4b35c321e",
+            "designatorAfter": "U5"
           },
           {
             "d": "K1",
@@ -115,8 +115,8 @@
             "matchedSupplierId": "C35449",
             "matchedName": "SRD-05VDC-SL-C",
             "via": "getByLcscIds",
-            "primitiveId": "27f7a1a27205b3ba",
-            "designator": "RLY?"
+            "primitiveId": "5eda29ef101e7387",
+            "designatorAfter": "K1"
           },
           {
             "d": "Q1",
@@ -127,8 +127,8 @@
             "matchedSupplierId": "C2150",
             "matchedName": "SS8050(RANGE:200-350)_C2150",
             "via": "getByLcscIds",
-            "primitiveId": "c56bc2c0c5042e7f",
-            "designator": "Q?"
+            "primitiveId": "16c7a639f8882ac0",
+            "designatorAfter": "Q1"
           },
           {
             "d": "J1",
@@ -139,8 +139,8 @@
             "matchedSupplierId": "C9900216560",
             "matchedName": "Type-C-16P",
             "via": "getByLcscIds",
-            "primitiveId": "ad6837da44027020",
-            "designator": "USB?"
+            "primitiveId": "792d518e4c9227e3",
+            "designatorAfter": "J1"
           },
           {
             "d": "J2",
@@ -151,8 +151,8 @@
             "matchedSupplierId": "C430594",
             "matchedName": "DB129V-5.08-2P-GN-S",
             "via": "getByLcscIds",
-            "primitiveId": "1ea4d0103dc76e8c",
-            "designator": "U?"
+            "primitiveId": "1fedce384d57e628",
+            "designatorAfter": "J2"
           },
           {
             "d": "J3",
@@ -163,8 +163,8 @@
             "matchedSupplierId": "C430594",
             "matchedName": "DB129V-5.08-2P-GN-S",
             "via": "getByLcscIds",
-            "primitiveId": "cc03a30fdb19d0df",
-            "designator": "U?"
+            "primitiveId": "5e1bbcb9178e25f3",
+            "designatorAfter": "J3"
           },
           {
             "d": "D1",
@@ -175,8 +175,8 @@
             "matchedSupplierId": "C3014005",
             "matchedName": "SS14_C3014005",
             "via": "getByLcscIds",
-            "primitiveId": "52a6b31279ade874",
-            "designator": "D?"
+            "primitiveId": "89d38b1756bc429e",
+            "designatorAfter": "D1"
           },
           {
             "d": "F1",
@@ -187,8 +187,8 @@
             "matchedSupplierId": "C19712546",
             "matchedName": "SCT6125T1A250V",
             "via": "getByLcscIds",
-            "primitiveId": "037976a317b651b5",
-            "designator": "U?"
+            "primitiveId": "c795c7b4138c8284",
+            "designatorAfter": "F1"
           },
           {
             "d": "RV1",
@@ -199,8 +199,259 @@
             "matchedSupplierId": "C49072860",
             "matchedName": "07D471K_C49072860",
             "via": "getByLcscIds",
-            "primitiveId": "be98bb6d424f30a2",
-            "designator": "R?"
+            "primitiveId": "b8e0b0c5f5c7e4ff",
+            "designatorAfter": "RV1"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "03_place_passives.js",
+      "ok": true,
+      "value": {
+        "stage": "passives",
+        "ok": true,
+        "expected": 17,
+        "placedCount": 17,
+        "dupDesignators": [],
+        "placed": [
+          {
+            "d": "C1",
+            "desc": "CH340 V3 去耦",
+            "q": "100nF 0603",
+            "x": 400,
+            "y": 1060,
+            "matchedSupplierId": "C41398818",
+            "matchedName": "DT063X7R104KNTD",
+            "matchedFootprint": "C0603",
+            "class": "-",
+            "designatorBefore": "C?",
+            "designatorAfter": "C1",
+            "primitiveId": "4dd168289179f2c7"
+          },
+          {
+            "d": "C2",
+            "desc": "5V 储能",
+            "q": "10uF 0805",
+            "x": 560,
+            "y": 1060,
+            "matchedSupplierId": "C396737",
+            "matchedName": "0805X106K100CT_C396737",
+            "matchedFootprint": "C0805",
+            "class": "Extended Part",
+            "designatorBefore": "C?",
+            "designatorAfter": "C2",
+            "primitiveId": "8d29bfdb9ab9ba80"
+          },
+          {
+            "d": "C3",
+            "desc": "3.3V 储能",
+            "q": "22uF 0805",
+            "x": 720,
+            "y": 1060,
+            "matchedSupplierId": "C19704",
+            "matchedName": "22uF ±20% 10V",
+            "matchedFootprint": "C0805",
+            "class": "Extended Part",
+            "designatorBefore": "C?",
+            "designatorAfter": "C3",
+            "primitiveId": "4c6a184b6d5f9ad5"
+          },
+          {
+            "d": "C4",
+            "desc": "ESP 去耦",
+            "q": "100nF 0603",
+            "x": 880,
+            "y": 1060,
+            "matchedSupplierId": "C2918557",
+            "matchedName": "ST18B104K500CT",
+            "matchedFootprint": "C0603",
+            "class": "Extended Part",
+            "designatorBefore": "C?",
+            "designatorAfter": "C4",
+            "primitiveId": "c504976ff73de616"
+          },
+          {
+            "d": "C5",
+            "desc": "ESP 储能",
+            "q": "10uF 0805",
+            "x": 1040,
+            "y": 1060,
+            "matchedSupplierId": "C48543691",
+            "matchedName": "TCC0805X7R106K6R3FTM",
+            "matchedFootprint": "C0805",
+            "class": "Extended Part",
+            "designatorBefore": "C?",
+            "designatorAfter": "C5",
+            "primitiveId": "8aa268e1ac21873a"
+          },
+          {
+            "d": "C6",
+            "desc": "LDO 输出",
+            "q": "100nF 0603",
+            "x": 400,
+            "y": 1280,
+            "matchedSupplierId": "C342974",
+            "matchedName": "CGA3E2X8R1E104KT0Y0H",
+            "matchedFootprint": "C0603",
+            "class": "Extended Part",
+            "designatorBefore": "C?",
+            "designatorAfter": "C6",
+            "primitiveId": "104322974e250781"
+          },
+          {
+            "d": "R1",
+            "desc": "光耦 LED 限流",
+            "q": "1k 0603",
+            "x": 560,
+            "y": 1280,
+            "matchedSupplierId": "C705897",
+            "matchedName": "RT0603CRD071KL",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R1",
+            "primitiveId": "128a8361edb67344"
+          },
+          {
+            "d": "R2",
+            "desc": "基极限流",
+            "q": "1k 0603",
+            "x": 720,
+            "y": 1280,
+            "matchedSupplierId": "C2913953",
+            "matchedName": "SY0603BD1KP",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R2",
+            "primitiveId": "0dccb11590b63164"
+          },
+          {
+            "d": "R3",
+            "desc": "基极下拉",
+            "q": "10k 0603",
+            "x": 880,
+            "y": 1280,
+            "matchedSupplierId": "C2073738",
+            "matchedName": "TNPU060310K0AZEN00",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R3",
+            "primitiveId": "92e353c9a4f14433"
+          },
+          {
+            "d": "R4",
+            "desc": "EN 上拉",
+            "q": "10k 0603",
+            "x": 1040,
+            "y": 1280,
+            "matchedSupplierId": "C2073738",
+            "matchedName": "TNPU060310K0AZEN00",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R4",
+            "primitiveId": "e25ab5d6414be9d4"
+          },
+          {
+            "d": "R5",
+            "desc": "GPIO0 上拉",
+            "q": "10k 0603",
+            "x": 400,
+            "y": 1500,
+            "matchedSupplierId": "C2073738",
+            "matchedName": "TNPU060310K0AZEN00",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R5",
+            "primitiveId": "691e9e64633f6594"
+          },
+          {
+            "d": "R6",
+            "desc": "LED1 限流",
+            "q": "1k 0603",
+            "x": 560,
+            "y": 1500,
+            "matchedSupplierId": "C705897",
+            "matchedName": "RT0603CRD071KL",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R6",
+            "primitiveId": "77ccbdfdbc1f14fa"
+          },
+          {
+            "d": "R7",
+            "desc": "LED2 限流",
+            "q": "1k 0603",
+            "x": 720,
+            "y": 1500,
+            "matchedSupplierId": "C705897",
+            "matchedName": "RT0603CRD071KL",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R7",
+            "primitiveId": "790d10c3222e1676"
+          },
+          {
+            "d": "R8",
+            "desc": "CC1 下拉",
+            "q": "5.1k 0603",
+            "x": 880,
+            "y": 1500,
+            "matchedSupplierId": "C269696",
+            "matchedName": "RMC06035.1K5%N",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R8",
+            "primitiveId": "2402f9ddbf366c86"
+          },
+          {
+            "d": "R9",
+            "desc": "CC2 下拉",
+            "q": "5.1k 0603",
+            "x": 1040,
+            "y": 1500,
+            "matchedSupplierId": "C269716",
+            "matchedName": "RMC06035.1K1%N",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R9",
+            "primitiveId": "f8d50a9ef4784f48"
+          },
+          {
+            "d": "LED1",
+            "desc": "电源指示",
+            "q": "red LED 0805",
+            "x": 400,
+            "y": 1720,
+            "matchedSupplierId": "C9900020303",
+            "matchedName": "0805 SF-Red",
+            "matchedFootprint": "LED0805-RD_RED",
+            "class": "Extended Part",
+            "designatorBefore": "U?",
+            "designatorAfter": "LED1",
+            "primitiveId": "668e3e61ec9ae10b"
+          },
+          {
+            "d": "LED2",
+            "desc": "继电器状态",
+            "q": "green LED 0805",
+            "x": 560,
+            "y": 1720,
+            "matchedSupplierId": "C9900003727",
+            "matchedName": "0805-LED[绿]",
+            "matchedFootprint": "LED0805-RD_GREEN",
+            "class": "Extended Part",
+            "designatorBefore": "LED?",
+            "designatorAfter": "LED2",
+            "primitiveId": "e9ab814f29796d9c"
           }
         ]
       }
@@ -211,11 +462,11 @@
       "value": {
         "stage": "pinmap",
         "ok": true,
-        "componentCount": 14,
-        "componentsWithPins": 13,
+        "componentCount": 31,
+        "componentsWithPins": 30,
         "anomalies": [
           {
-            "primitiveId": "999856a23872e7ea",
+            "primitiveId": "c23bc801342236ff",
             "designator": "",
             "name": "",
             "reason": "pinCount=0"
@@ -223,9 +474,9 @@
         ],
         "pinmap": [
           {
-            "designator": "U?",
+            "designator": "U1",
             "name": "={Value}",
-            "primitiveId": "e61394526e82c9f7",
+            "primitiveId": "1a8705bbe7316177",
             "pinCount": 22,
             "pins": [
               {
@@ -341,9 +592,9 @@
             ]
           },
           {
-            "designator": "U?",
+            "designator": "U2",
             "name": "={Manufacturer Part}",
-            "primitiveId": "8e6a6f3768d29e4c",
+            "primitiveId": "1b647d72f86e2f44",
             "pinCount": 16,
             "pins": [
               {
@@ -429,9 +680,9 @@
             ]
           },
           {
-            "designator": "U?",
+            "designator": "U3",
             "name": "={Manufacturer Part}",
-            "primitiveId": "cf752a178c446cbf",
+            "primitiveId": "65c30e154f7058a8",
             "pinCount": 4,
             "pins": [
               {
@@ -457,9 +708,9 @@
             ]
           },
           {
-            "designator": "U?",
+            "designator": "U4",
             "name": "={Manufacturer Part}",
-            "primitiveId": "8f4ad5694e8f89d5",
+            "primitiveId": "6174075e8541ba99",
             "pinCount": 4,
             "pins": [
               {
@@ -485,9 +736,9 @@
             ]
           },
           {
-            "designator": "U?",
+            "designator": "U5",
             "name": "={Manufacturer Part}",
-            "primitiveId": "a415fe773e991720",
+            "primitiveId": "e6cea6f4b35c321e",
             "pinCount": 4,
             "pins": [
               {
@@ -513,9 +764,9 @@
             ]
           },
           {
-            "designator": "RLY?",
+            "designator": "K1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "27f7a1a27205b3ba",
+            "primitiveId": "5eda29ef101e7387",
             "pinCount": 5,
             "pins": [
               {
@@ -546,9 +797,9 @@
             ]
           },
           {
-            "designator": "Q?",
+            "designator": "Q1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "c56bc2c0c5042e7f",
+            "primitiveId": "16c7a639f8882ac0",
             "pinCount": 3,
             "pins": [
               {
@@ -569,9 +820,9 @@
             ]
           },
           {
-            "designator": "USB?",
+            "designator": "J1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "ad6837da44027020",
+            "primitiveId": "792d518e4c9227e3",
             "pinCount": 16,
             "pins": [
               {
@@ -657,9 +908,9 @@
             ]
           },
           {
-            "designator": "U?",
+            "designator": "J2",
             "name": "={Manufacturer Part}",
-            "primitiveId": "1ea4d0103dc76e8c",
+            "primitiveId": "1fedce384d57e628",
             "pinCount": 2,
             "pins": [
               {
@@ -675,9 +926,9 @@
             ]
           },
           {
-            "designator": "U?",
+            "designator": "J3",
             "name": "={Manufacturer Part}",
-            "primitiveId": "cc03a30fdb19d0df",
+            "primitiveId": "5e1bbcb9178e25f3",
             "pinCount": 2,
             "pins": [
               {
@@ -693,9 +944,9 @@
             ]
           },
           {
-            "designator": "D?",
+            "designator": "D1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "52a6b31279ade874",
+            "primitiveId": "89d38b1756bc429e",
             "pinCount": 2,
             "pins": [
               {
@@ -711,9 +962,9 @@
             ]
           },
           {
-            "designator": "U?",
+            "designator": "F1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "037976a317b651b5",
+            "primitiveId": "c795c7b4138c8284",
             "pinCount": 2,
             "pins": [
               {
@@ -729,9 +980,9 @@
             ]
           },
           {
-            "designator": "R?",
+            "designator": "RV1",
             "name": "={Value}",
-            "primitiveId": "be98bb6d424f30a2",
+            "primitiveId": "b8e0b0c5f5c7e4ff",
             "pinCount": 2,
             "pins": [
               {
@@ -745,8 +996,365 @@
                 "type": "Undefined"
               }
             ]
+          },
+          {
+            "designator": "C1",
+            "name": "={Value}",
+            "primitiveId": "4dd168289179f2c7",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "C2",
+            "name": "={Value}",
+            "primitiveId": "8d29bfdb9ab9ba80",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "C3",
+            "name": "={Value}",
+            "primitiveId": "4c6a184b6d5f9ad5",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "C4",
+            "name": "={Value}",
+            "primitiveId": "c504976ff73de616",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "C5",
+            "name": "={Value}",
+            "primitiveId": "8aa268e1ac21873a",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "C6",
+            "name": "={Value}",
+            "primitiveId": "104322974e250781",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R1",
+            "name": "={Value}",
+            "primitiveId": "128a8361edb67344",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R2",
+            "name": "={Value}",
+            "primitiveId": "0dccb11590b63164",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R3",
+            "name": "={Value}",
+            "primitiveId": "92e353c9a4f14433",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R4",
+            "name": "={Value}",
+            "primitiveId": "e25ab5d6414be9d4",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R5",
+            "name": "={Value}",
+            "primitiveId": "691e9e64633f6594",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R6",
+            "name": "={Value}",
+            "primitiveId": "77ccbdfdbc1f14fa",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R7",
+            "name": "={Value}",
+            "primitiveId": "790d10c3222e1676",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R8",
+            "name": "={Value}",
+            "primitiveId": "2402f9ddbf366c86",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R9",
+            "name": "={Value}",
+            "primitiveId": "f8d50a9ef4784f48",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "LED1",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "668e3e61ec9ae10b",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "A",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "K",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "LED2",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "e9ab814f29796d9c",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "-",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "+",
+                "type": "Undefined"
+              }
+            ]
           }
         ]
+      }
+    },
+    {
+      "stage": "04_netlist.js",
+      "ok": true,
+      "value": {
+        "stage": "netlist",
+        "ok": true,
+        "netCount": 27,
+        "pinRefCount": 88,
+        "netNames": [
+          "AC_L_IN",
+          "AC_L_F",
+          "PGND",
+          "LAMP_L",
+          "LAMP_SW",
+          "NC_SPARE",
+          "V5_ISO",
+          "GND_S",
+          "V3_3",
+          "CH340_V3",
+          "VBUS",
+          "USB_DP",
+          "USB_DN",
+          "CC1",
+          "CC2",
+          "ESP_RX",
+          "ESP_TX",
+          "EN_NET",
+          "BOOT_NET",
+          "RELAY_CTRL",
+          "OPTO_LED",
+          "Q1_BASE",
+          "Q1_B",
+          "COIL_L",
+          "LED1_PWR",
+          "RELAY_LED",
+          "LED2_A"
+        ],
+        "isolation": {
+          "pgndPins": 3,
+          "gndSPins": 18,
+          "intersection": 0,
+          "cl15": "PASS",
+          "ng09": "PASS"
+        },
+        "importApplied": false,
+        "importStatus": "REJECTED_BY_CLIENT",
+        "importDetail": null,
+        "readbackNetCount": 0,
+        "componentSectionBytes": 28086
       }
     },
     {
@@ -755,7 +1363,7 @@
       "fileCount": 3,
       "files": [
         {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261224170320\\pcb\\PCB1.epcb2",
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261224172824\\pcb\\PCB1.epcb2",
           "ok": true,
           "problems": [
             {
@@ -764,17 +1372,17 @@
               "message": "PCB 文档段缺少 CANVAS",
               "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
               "docIndex": 0,
-              "docUuid": "b000a4a7d2d069ac",
+              "docUuid": "9e0ddb345f70ba6a",
               "docType": "PCB"
             },
             {
               "severity": "info",
               "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"e9fe0abec2178da2\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "message": "META.board=\"304e5140418d0102\" 指向工程内另一份文档；本文件不含该文档，无法校验",
               "field": "board",
-              "value": "e9fe0abec2178da2",
+              "value": "304e5140418d0102",
               "docIndex": 0,
-              "docUuid": "b000a4a7d2d069ac",
+              "docUuid": "9e0ddb345f70ba6a",
               "docType": "PCB",
               "recordIndex": 1,
               "fileLine": 2,
@@ -785,7 +1393,7 @@
           ]
         },
         {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261224170320\\sch\\Schematic1\\P1.esch2",
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261224172824\\sch\\Schematic1\\P1.esch2",
           "ok": true,
           "problems": [
             {
@@ -793,29 +1401,29 @@
               "code": "COMPANION_MISSING",
               "message": "SCH_PAGE 文档段缺少 CANVAS",
               "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 3,
-              "docUuid": "9232f1ff5136aef8",
+              "docIndex": 70,
+              "docUuid": "d0190c7ef8a3fa17",
               "docType": "SCH_PAGE"
             },
             {
               "severity": "info",
               "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"3b7cd84fdacee99f\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "message": "META.schematic=\"53a283216725174b\" 指向工程内另一份文档；本文件不含该文档，无法校验",
               "field": "schematic",
-              "value": "3b7cd84fdacee99f",
-              "docIndex": 3,
-              "docUuid": "9232f1ff5136aef8",
+              "value": "53a283216725174b",
+              "docIndex": 70,
+              "docUuid": "d0190c7ef8a3fa17",
               "docType": "SCH_PAGE",
-              "recordIndex": 56,
-              "fileLine": 57,
-              "offset": 65705,
+              "recordIndex": 2010,
+              "fileLine": 2011,
+              "offset": 624712,
               "type": "META",
               "id": "META"
             }
           ]
         },
         {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261224170320\\sch\\Schematic1_1\\P1.esch2",
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261224172824\\sch\\Schematic1_1\\P1.esch2",
           "ok": true,
           "problems": [
             {
@@ -824,17 +1432,17 @@
               "message": "SCH_PAGE 文档段缺少 CANVAS",
               "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
               "docIndex": 3,
-              "docUuid": "78411aa957803e9e",
+              "docUuid": "ae3c598b1a3e74e2",
               "docType": "SCH_PAGE"
             },
             {
               "severity": "info",
               "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"27e271228ff1e724\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "message": "META.schematic=\"a3154aa581d9c8bf\" 指向工程内另一份文档；本文件不含该文档，无法校验",
               "field": "schematic",
-              "value": "27e271228ff1e724",
+              "value": "a3154aa581d9c8bf",
               "docIndex": 3,
-              "docUuid": "78411aa957803e9e",
+              "docUuid": "ae3c598b1a3e74e2",
               "docType": "SCH_PAGE",
               "recordIndex": 56,
               "fileLine": 57,
@@ -852,8 +1460,8 @@
       "items": [
         {
           "metric": "componentsWithPins",
-          "expected": 13,
-          "actual": 13,
+          "expected": 30,
+          "actual": 30,
           "pass": true
         },
         {
@@ -861,10 +1469,42 @@
           "expected": 13,
           "actual": 13,
           "pass": true
+        },
+        {
+          "metric": "passivePlaced",
+          "expected": 17,
+          "actual": 17,
+          "pass": true
         }
       ]
+    },
+    {
+      "stage": "assert-netlist",
+      "ok": true,
+      "items": [
+        {
+          "metric": "netCount",
+          "expected": 27,
+          "actual": 27,
+          "pass": true
+        },
+        {
+          "metric": "isolation.cl15",
+          "expected": "PASS",
+          "actual": "PASS",
+          "pass": true
+        },
+        {
+          "metric": "isolation.ng09",
+          "expected": "PASS",
+          "actual": "PASS",
+          "pass": true
+        }
+      ],
+      "importStatus": "REJECTED_BY_CLIENT",
+      "importApplied": false
     }
   ],
   "verdict": "PASS",
-  "endedAt": "2026-12-24 17:03:52"
+  "endedAt": "2026-12-24 17:29:49"
 }

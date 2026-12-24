@@ -64,20 +64,40 @@ try {
   Log "session=$sid"
   $report.steps += [ordered]@{ stage = 'open'; ok = $true; session = "$sid" }
 
-  # ---- 2 三阶段脚本 --------------------------------------------------------
-  $stages = @('00_bootstrap.js', '01_place.js', '02_pinmap.js')
+  # ---- 2 阶段脚本（先落 13 颗主器件，再补 17 颗无源件，最后统一导出引脚表）----
+  $stages = @('00_bootstrap.js', '01_place.js', '03_place_passives.js', '02_pinmap.js', '04_netlist.js')
   $pinmap = $null
+  $netlist = $null
   foreach ($s in $stages) {
     $codeFile = Join-Path $RepoRoot ('skill\agent\' + $s)
     if (-not (Test-Path -LiteralPath $codeFile)) { throw "缺少脚本: $codeFile" }
+    $stageArgs = if ($s -eq '02_pinmap.js') { '{"project_name":"wifi-relay-smt-case01","expect_components":30}' }
+                 else { '{"project_name":"wifi-relay-smt-case01"}' }
     $r = Run-Lceda @('invoke', '--session', "$sid", '--code-file', $codeFile, '--timeout', '180000',
-                     '--args', '{"project_name":"wifi-relay-smt-case01"}')
+                     '--args', $stageArgs)
     if (-not $r.ok) { throw "stage $s 失败: $($r.json.error.message)" }
-    $report.steps += [ordered]@{ stage = $s; ok = $true; value = $r.json.value }
+    $stepValue = $r.json.value
+    if ($s -eq '04_netlist.js' -and $stepValue.netlistText) {
+      # 网表原文已单独落盘到 outputs，报告里只留摘要，避免 report.json 被 28KB 网表撑爆
+      $trimmed = $stepValue.PSObject.Copy()
+      $trimmed.PSObject.Properties.Remove('netlistText')
+      $stepValue = $trimmed
+    }
+    $report.steps += [ordered]@{ stage = $s; ok = $true; value = $stepValue }
     if ($s -eq '02_pinmap.js') {
       $pinmap = $r.json.value
       $pinmap | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath (Join-Path $OutDir 'pinmap.json') -Encoding utf8
       Log "pinmap.json 已写入，器件数=$($pinmap.componentCount)"
+    }
+    if ($s -eq '04_netlist.js') {
+      $netlist = $r.json.value
+      if ($netlist.netlistText) {
+        Set-Content -LiteralPath (Join-Path $OutDir 'netlist-Protel2.txt') -Value $netlist.netlistText -Encoding utf8 -NoNewline
+      }
+      Log ("netlist: netCount={0} 灌入状态={1} 回读网络数={2}" -f $netlist.netCount, $netlist.importStatus, $netlist.readbackNetCount)
+      if (-not $netlist.importApplied) {
+        Log '【WIP】网表未写入原理图画布：EDA 客户端拒绝写回（见报告 importStatus），网表以 outputs\netlist-Protel2.txt 作为设计事实来源，飞线与走线待后续阶段补齐'
+      }
     }
   }
 
@@ -119,10 +139,12 @@ try {
   $expectedPath = Join-Path $PSScriptRoot 'expected.json'
   $exp = Get-Content -LiteralPath $expectedPath -Raw -Encoding utf8 | ConvertFrom-Json
   $placeStep = ($report.steps | Where-Object { $_.stage -eq '01_place.js' }).value
+  $passiveStep = ($report.steps | Where-Object { $_.stage -eq '03_place_passives.js' }).value
   $actual = [ordered]@{
     componentCount     = $pinmap.componentCount
     componentsWithPins = $pinmap.componentsWithPins
     placedPrimaryParts = $placeStep.placedCount
+    passivePlaced      = $passiveStep.placedCount
     netCount           = ($pinmap.pinmap | ForEach-Object { $_.pins } | Where-Object { $_.net } |
                           Select-Object -ExpandProperty net -Unique).Count
   }
@@ -138,6 +160,22 @@ try {
     if (-not $ok) { throw "断言失败: $k" }
   }
   $report.steps += [ordered]@{ stage = 'assert'; ok = $true; items = $assert }
+  # 网表设计级断言（stage-2 第一批：网络数与隔离约束）
+  if ($netlist) {
+    $nAssert = @()
+    $want = $exp.stage2.netCount
+    $okN = ($netlist.netCount -eq $want)
+    $nAssert += [ordered]@{ metric = 'netCount'; expected = $want; actual = $netlist.netCount; pass = $okN }
+    Log ("assert netCount: expected={0} actual={1} => {2}" -f $want, $netlist.netCount, $(if ($okN) { 'PASS' } else { 'FAIL' }))
+    foreach ($k in @('cl15', 'ng09')) {
+      $got = $netlist.isolation.PSObject.Properties[$k].Value
+      $okL = ($got -eq 'PASS')
+      $nAssert += [ordered]@{ metric = ('isolation.' + $k); expected = 'PASS'; actual = $got; pass = $okL }
+      Log ("assert isolation.{0}: expected=PASS actual={1} => {2}" -f $k, $got, $(if ($okL) { 'PASS' } else { 'FAIL' }))
+    }
+    $report.steps += [ordered]@{ stage = 'assert-netlist'; ok = ($nAssert | Where-Object { -not $_.pass }).Count -eq 0; items = $nAssert; importStatus = $netlist.importStatus; importApplied = $netlist.importApplied }
+    if (-not $okN) { throw "断言失败: netCount" }
+  }
   $report.verdict = 'PASS'
   $exit = 0
 }
