@@ -28,14 +28,18 @@ $existing = (& $git remote 2>&1 | Out-String)
 if ($existing -match 'origin') { & $git remote set-url origin $remoteUrl } else { & $git remote add origin $remoteUrl }
 Write-Host "remote origin = $remoteUrl"
 
-$placeholder = 'hua9-ai'
+$placeholder = '<' + '你的账号' + '>'
+$urlAccount  = '(?<=github\.com/)[^/\s`]+(?=/wifi-relay-smt-agent)'
 $changed = @()
 Get-ChildItem -LiteralPath $RepoRoot -Recurse -File -Include *.md, *.json, *.ps1, *.js |
   Where-Object { $_.FullName -notlike '*\.git\*' } |
   ForEach-Object {
     $t = Get-Content -LiteralPath $_.FullName -Raw -Encoding utf8
-    if ($t -and $t.Contains($placeholder)) {
-      Set-Content -LiteralPath $_.FullName -Value ($t -replace [regex]::Escape($placeholder), $User) -Encoding utf8 -NoNewline
+    if (-not $t) { return }
+    if ($t.Contains($placeholder) -or $t -match $urlAccount) {
+      $new = $t -replace [regex]::Escape($placeholder), $User
+      $new = $new -replace $urlAccount, $User
+      Set-Content -LiteralPath $_.FullName -Value $new -Encoding utf8 -NoNewline
       $changed += $_.FullName
       Write-Host "替换: $($_.Name)"
     }

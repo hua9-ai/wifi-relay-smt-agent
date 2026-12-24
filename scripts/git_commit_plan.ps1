@@ -33,7 +33,8 @@ if (-not (Test-Path -LiteralPath (Join-Path $RepoRoot '.git'))) { & $git init -b
 & $git config --get user.email | ForEach-Object { Write-Host "user.email = $_" }
 
 # 1) 占位符全局替换（-SkipPlaceholder 时跳过，留待拿到真实账号后单独提交）
-$placeholder = 'hua9-ai'
+$placeholder = '<' + '你的账号' + '>'
+$urlAccount  = '(?<=github\.com/)[^/\s`]+(?=/wifi-relay-smt-agent)'
 if ($SkipPlaceholder) {
   Write-Host "跳过占位符替换（-SkipPlaceholder）"
 } else {
@@ -41,8 +42,11 @@ if ($SkipPlaceholder) {
     Where-Object { $_.FullName -notlike '*\.git\*' } |
     ForEach-Object {
       $t = Get-Content -LiteralPath $_.FullName -Raw -Encoding utf8
-      if ($t -and $t.Contains($placeholder)) {
-        Set-Content -LiteralPath $_.FullName -Value ($t -replace [regex]::Escape($placeholder), $User) -Encoding utf8 -NoNewline
+      if (-not $t) { return }
+      if ($t.Contains($placeholder) -or $t -match $urlAccount) {
+        $new = $t -replace [regex]::Escape($placeholder), $User
+        $new = $new -replace $urlAccount, $User
+        Set-Content -LiteralPath $_.FullName -Value $new -Encoding utf8 -NoNewline
         Write-Host "替换占位符: $($_.Name) -> $User"
       }
     }

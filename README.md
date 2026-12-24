@@ -1,7 +1,7 @@
 # WiFi远程控制灯开关设置_SMT版 — lceda-pro CLI 硬件自动化工作流
 
 > 嘉立创 OSHWHub AI 硬件工具生态赛 · AI-Agent 赛道参赛仓库
-> 仓库地址（占位，拿到账号后全局替换）：`https://github.com/hua9-ai/wifi-relay-smt-agent`
+> 仓库地址：`https://github.com/hua9-ai/wifi-relay-smt-agent`
 
 ## 一、项目介绍
 
