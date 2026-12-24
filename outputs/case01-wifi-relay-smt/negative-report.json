@@ -1,0 +1,129 @@
+{
+  "case": "case01-wifi-relay-smt",
+  "kind": "negative",
+  "startedAt": "20261224_203931",
+  "scenarios": [
+    {
+      "id": "N1-lock-violation",
+      "project": "wifi-relay-smt-neg-lock",
+      "expect": "LOCK_VIOLATION",
+      "steps": [
+        {
+          "stage": "00_bootstrap",
+          "ok": true
+        },
+        {
+          "stage": "neg_01_wrong_mcu",
+          "ok": true,
+          "placed": "C8734",
+          "designator": "U1"
+        },
+        {
+          "stage": "13_lock_check",
+          "ok": false,
+          "expected": "LOCK_VIOLATION",
+          "got": "LOCK_VIOLATION"
+        }
+      ],
+      "intercepted": true,
+      "evidence": "LOCK_VIOLATION {\"project\":\"wifi-relay-smt-neg-lock\",\"violations\":[{\"designator\":\"U1\",\"expected\":\"C82891\",\"actual\":\"C8734\",\"name\":\"={Manufacturer Part}\",\"problem\":\"PART_CODE_MISMATCH\",\"clause\":\"CL-01/CL-19\"},{\"designator\":\"U2\",\"expected\":\"C84681\",\"actual\":null,\"problem\":\"MISSING_IN_DESIGN\",\"clause\":\"CL-06\"},{\"designator\":\"U3\",\"expected\":\"C3025164\",\"actual\":null,\"problem\":\"MISSING_IN_DESIGN\",\"clause\":\"CL-21\"}],\"checked\":3}",
+      "noManufactureOutput": true
+    },
+    {
+      "id": "N2-geometry-short",
+      "project": "wifi-relay-smt-neg-geom",
+      "expect": "G6/G7",
+      "steps": [
+        {
+          "stage": "00_bootstrap",
+          "ok": true
+        },
+        {
+          "stage": "01_place.js",
+          "ok": true
+        },
+        {
+          "stage": "03_place_passives.js",
+          "ok": true
+        },
+        {
+          "stage": "06_pcb_init.js",
+          "ok": true
+        },
+        {
+          "stage": "07_pcb_place.js",
+          "ok": true
+        },
+        {
+          "stage": "08_pcb_outline.js",
+          "ok": true
+        },
+        {
+          "stage": "neg_02_short_track",
+          "ok": true,
+          "tracks": 2
+        },
+        {
+          "stage": "10_geom_check",
+          "ok": false,
+          "expected": "G6(+G7)",
+          "got": "G6,G7"
+        }
+      ],
+      "intercepted": true,
+      "evidence": {
+        "issueCount": 3,
+        "rules": [
+          "G6",
+          "G7"
+        ],
+        "trackCount": 2,
+        "trackCrossCount": 1,
+        "trackTieCount": 0,
+        "issues": [
+          {
+            "rule": "G6",
+            "trackId": "aa3286f888a97c80",
+            "xRange": [
+              39.751000000000005,
+              55.245
+            ],
+            "why": "走线进入隔离带 42–50mm（CL-13/CL-17/NG-02）"
+          },
+          {
+            "rule": "G6",
+            "trackId": "838efd1e10862afc",
+            "xRange": [
+              47.244,
+              47.751999999999995
+            ],
+            "why": "走线进入隔离带 42–50mm（CL-13/CL-17/NG-02）"
+          },
+          {
+            "rule": "G7",
+            "kind": "CROSS",
+            "pair": [
+              "aa3286f888a97c80",
+              "838efd1e10862afc"
+            ],
+            "nets": [
+              "AC_L_F",
+              "GND_S"
+            ],
+            "layer": 1,
+            "why": "同层导体交叉（NG-04）"
+          }
+        ]
+      }
+    }
+  ],
+  "verdict": "PASS",
+  "cli": {
+    "endpoint": "JLCEDAPro81c78dfb",
+    "connected": true,
+    "bridgeVersion": "4.1.128.eafc08c8",
+    "versionMatch": true,
+    "resultChannel": true
+  },
+  "endedAt": "2026-12-24 20:41:38"
+}
