@@ -13,7 +13,7 @@
 | A3 | 地网隔离约束 | CL-15：PGND ∩ GND_S = ∅ | spec.json | `05_connect.js` 输出 isolationCl15=PASS（EDA 侧复核） | PASS |
 | A4 | 爬电 ≥3.0mm | CL-16 断言通过 | `10_geom_check.js` | `isolationClearanceMm=12.44`（K1.2 ↔ D1.1） | PASS |
 | A5 | 增量改版只打补丁 | 加载旧 eprj3 + 局部补丁，不重建 | skill/agent | diff 记录 | TODO |
-| A6 | 约束锁破坏拦截 | 改 CL-01 为 C8734 → 输出破坏报告且无生产文件 | 负面测试脚本 | `logs/case01-broken-*.log` | TODO |
+| A6 | 约束锁破坏拦截 | 改 CL-01 为 C8734 → 输出破坏报告且无生产文件 | `skill/agent/13_lock_check.js`、`cases/case01-wifi-relay-smt/negative/neg_01_wrong_mcu.js` | `outputs/case01-wifi-relay-smt/negative-report.json`、`logs/case01-wifi-relay-smt-negative-*.log` | PASS |
 
 ## 二、三段校验
 
@@ -37,9 +37,9 @@
 | C3 | DRC 报错数 | 非结构性违规 0 | expected.json stage2.drcPhysicalViolations | report.json assert-drc PASS | PASS |
 | C4 | 飞线数 | 0 | expected.json | 本版 PCB 未布线，飞线以网表连通性替代度量（见 C2c） | WIP |
 | C5 | 最小安全间距 | ≥3.0mm（强弱电）/ ≥0.2mm（焊盘间） | expected.json | report.json assert-geom PASS（12.44 / 0.244） | PASS |
-| C6 | 锁校验标记 | lockCheckPass = true | expected.json | report.json | TODO |
-| C7 | 负面测试：破坏约束锁 | 被拦截 | cases/case01 | 日志 | TODO |
-| C8 | 负面测试：几何短路 | 被拦截 | cases/case01 | 日志 | TODO |
+| C6 | 锁校验标记 | lockCheckPass = true | expected.json | report.json（stage `13_lock_check.js`，checked=3、violations=0） | PASS |
+| C7 | 负面测试：破坏约束锁 | 被拦截 | `run_negative.ps1` N1 | `negative-report.md` N1 段（LOCK_VIOLATION / PART_CODE_MISMATCH C8734） | PASS |
+| C8 | 负面测试：几何短路 | 被拦截 | `run_negative.ps1` N2 | `negative-report.md` N2 段（G6 隔离带跨线 + G7 同层交叉） | PASS |
 
 ## 四、交付与证据
 
@@ -60,3 +60,4 @@
 | 2026-12-24 | 网络标签法打通连通性：C2c/C2d/A3 转 PASS |
 | 2026-12-24 | PCB 摆件 30/30、100×70mm 板框 + 4mm 隔离开槽、天线 keepout：B2/B3/A4/C3/C5 转 PASS，D1 制造文件四件落盘 |
 | 2026-12-24 | 原理图改为图框内分区布局（左区 AC/电源、右区整体高于标题栏），新增 B5 三条排版自检；补 schematic.png 可视证据 |
+

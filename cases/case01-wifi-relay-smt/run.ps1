@@ -66,13 +66,18 @@ try {
   $report.steps += [ordered]@{ stage = 'open'; ok = $true; session = "$sid" }
 
   # ---- 2 阶段脚本（先落 13 颗主器件，再补 17 颗无源件，最后统一导出引脚表）----
-  $stages = @('00_bootstrap.js', '01_place.js', '03_place_passives.js', '02_pinmap.js', '04_netlist.js', '05_connect.js', '06_pcb_init.js', '07_pcb_place.js', '08_pcb_outline.js', '09_drc.js', '10_geom_check.js', '11_export.js', '12_sch_png.js')
+  # 13_lock_check.js 插在原理图完成之后、PCB 之前：约束锁复验不过就立刻终止，绝不进 PCB / 导出
+  $lockArgs = @{ locked = [ordered]@{ U1 = 'C82891'; U2 = 'C84681'; U3 = 'C3025164' };
+                 clause_map = @{ U1 = 'CL-01/CL-19'; U2 = 'CL-06'; U3 = 'CL-21' };
+                 project_label = 'wifi-relay-smt-case01'; strict = $true } | ConvertTo-Json -Depth 5 -Compress
+  $stages = @('00_bootstrap.js', '01_place.js', '03_place_passives.js', '02_pinmap.js', '04_netlist.js', '05_connect.js', '13_lock_check.js', '06_pcb_init.js', '07_pcb_place.js', '08_pcb_outline.js', '09_drc.js', '10_geom_check.js', '11_export.js', '12_sch_png.js')
   $pinmap = $null
   $netlist = $null
   foreach ($s in $stages) {
     $codeFile = Join-Path $RepoRoot ('skill\agent\' + $s)
     if (-not (Test-Path -LiteralPath $codeFile)) { throw "缺少脚本: $codeFile" }
     $stageArgs = if ($s -eq '02_pinmap.js') { '{"project_name":"wifi-relay-smt-case01","expect_components":30}' }
+                 elseif ($s -eq '13_lock_check.js') { $lockArgs }
                  else { '{"project_name":"wifi-relay-smt-case01"}' }
     $r = Run-Lceda @('invoke', '--session', "$sid", '--code-file', $codeFile, '--timeout', '180000',
                      '--args', $stageArgs)
@@ -99,6 +104,10 @@ try {
       if (-not $netlist.importApplied) {
         Log '【WIP】网表未写入原理图画布：EDA 客户端拒绝写回（见报告 importStatus），改由 05_connect 用网络标签建立连通性'
       }
+    }
+    if ($s -eq '13_lock_check.js') {
+      $lock = $r.json.value
+      Log ("lock-check: 锁定条目={0} 画布读到器件={1} 违规={2} => {3}" -f $lock.checkedCount, $lock.observedDesignators, @($lock.violations).Count, $(if ($lock.ok) { 'PASS' } else { 'FAIL' }))
     }
     if ($s -eq '05_connect.js') {
       $connect = $r.json.value
