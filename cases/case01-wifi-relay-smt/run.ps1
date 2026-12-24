@@ -26,11 +26,14 @@ function Log([string]$m) {
 
 function Run-Lceda([string[]]$CliArgs) {
   $raw = (& lceda-pro @CliArgs 2>&1 | Out-String)      # 管道是必须的
-  $i = $raw.IndexOf('{'); $j = $raw.LastIndexOf('}')
-  $res = $null
-  if ($i -ge 0 -and $j -gt $i) {
-    try { $res = $raw.Substring($i, $j - $i + 1) | ConvertFrom-Json } catch { $res = $null }
+  # 信封是单行 JSON（前面可能混有 crashpad 噪声，后面可能跟一份可读错误文本），按行取第一行 {"ok"...}
+  $jsonLine = $null
+  foreach ($line in ($raw -split "`n")) {
+    $t = $line.Trim()
+    if ($t.StartsWith('{"ok"')) { $jsonLine = $t; break }
   }
+  $res = $null
+  if ($jsonLine) { try { $res = $jsonLine | ConvertFrom-Json } catch { $res = $null } }
   Log ('CLI> lceda-pro ' + ($CliArgs -join ' '))
   Log ('OUT> ' + (($raw -replace "`r`n", ' | ').Trim()))
   if (-not $res) { throw "CLI 未返回 JSON 信封: $raw" }
@@ -49,9 +52,15 @@ try {
   # ---- 1 打开无工程编辑器拿 session ---------------------------------------
   $openArgs = @('open'); if ($Headless) { $openArgs += @('--headless', 'true') }
   $open = Run-Lceda $openArgs
-  $sid = if ($open.json.value -is [string]) { $open.json.value }
-         else { $open.json.value.sessionId; if (-not $sid) { $open.json.value.id } }
+  $sid = $null
+  if ($open.json.value -is [string]) { $sid = $open.json.value }
+  else {
+    if ($open.json.value.sessionId) { $sid = $open.json.value.sessionId }
+    elseif ($open.json.value.id) { $sid = $open.json.value.id }
+  }
   if (-not $sid) { throw '未能取得 session id' }
+  $sid = "$sid".Trim()   # 防止把 if 分支的多个输出拼成带空格的字符串
+  if (-not $sid) { throw 'session id 为空' }
   Log "session=$sid"
   $report.steps += [ordered]@{ stage = 'open'; ok = $true; session = "$sid" }
 
@@ -78,15 +87,23 @@ try {
   foreach ($p in @($bootstrap.projectPaths)) {
     $pathStr = if ($p -is [string]) { $p } elseif ($p.path) { $p.path } else { $null }
     if (-not $pathStr) { continue }
-    $full = if (Test-Path -LiteralPath $pathStr) { $pathStr } else { $null }
-    if ($full) {
-      $leaf = Split-Path -Leaf $full
-      if ($leaf -match 'wifi-relay|wifi|case01') { $candidates += $full }
-    }
+    if (Test-Path -LiteralPath $pathStr) { $candidates += $pathStr }   # 工程目录本身即候选（子目录按工程名匹配）
   }
   $files = @()
+  $nameKeys = @()
+  if ($bootstrap.projectNameUsed) { $nameKeys += [string]$bootstrap.projectNameUsed }
+  if ($bootstrap.friendlyNameUsed) { $nameKeys += [string]$bootstrap.friendlyNameUsed }
   foreach ($c in $candidates) {
-    $files += Get-ChildItem -LiteralPath $c -Recurse -Include *.esch2, *.epcb2 -ErrorAction SilentlyContinue
+    $dirs = @()   # 只收本次工程目录，不递归整个工程根目录（否则会扫到其它工程）
+    foreach ($d in (Get-ChildItem -LiteralPath $c -Directory -ErrorAction SilentlyContinue)) {
+      $hit = $false
+      foreach ($k in $nameKeys) { if ($k -and $d.Name -like "*$k*") { $hit = $true } }
+      if (-not $hit -and $d.Name -match 'case01') { $hit = $true }   # 只认本次工程名，避免误扫其它 WiFi 工程
+      if ($hit) { $dirs += $d.FullName }
+    }
+    foreach ($dir in $dirs) {
+      $files += Get-ChildItem -LiteralPath $dir -Recurse -Include *.esch2, *.epcb2 -ErrorAction SilentlyContinue
+    }
   }
 
   $fmt = @()
@@ -101,10 +118,16 @@ try {
   # ---- 4 机器量化断言比对（对 expected.json） ------------------------------
   $expectedPath = Join-Path $PSScriptRoot 'expected.json'
   $exp = Get-Content -LiteralPath $expectedPath -Raw -Encoding utf8 | ConvertFrom-Json
+  $placeStep = ($report.steps | Where-Object { $_.stage -eq '01_place.js' }).value
   $actual = [ordered]@{
-    componentCount = $pinmap.componentCount
-    netCount       = ($pinmap.pinmap | ForEach-Object { $_.pins } | Where-Object { $_.net } |
-                      Select-Object -ExpandProperty net -Unique).Count
+    componentCount     = $pinmap.componentCount
+    componentsWithPins = $pinmap.componentsWithPins
+    placedPrimaryParts = $placeStep.placedCount
+    netCount           = ($pinmap.pinmap | ForEach-Object { $_.pins } | Where-Object { $_.net } |
+                          Select-Object -ExpandProperty net -Unique).Count
+  }
+  if ($pinmap.anomalies -and $pinmap.anomalies.Count -gt 0) {
+    Log ("提示：工程内存在 {0} 个 0 引脚图元（Anomaly），已在 report 记录，不计入断言" -f $pinmap.anomalies.Count)
   }
   $assert = @()
   foreach ($p in $exp.stage1.PSObject.Properties) {
