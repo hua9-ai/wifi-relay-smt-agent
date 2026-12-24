@@ -18,7 +18,7 @@ const DC_PARTS = Z ? (Z.dcParts || []) : ['U4', 'C2', 'C3', 'C5', 'C6', 'C1', 'C
 const AC_MAX_X = Z ? Z.acMaxX : 42, BAND_MIN = Z ? Z.bandMin : 42, BAND_MAX = Z ? Z.bandMax : 50, DC_MIN_X = Z ? Z.dcMinX : 52, ANT_KEEP = Z ? Z.antennaKeepoutMinX : 94;
 const ISO_MIN = Z ? Z.isolationMinMm : 3.0;
 
-const comps = await eda.pcb_PrimitiveComponent.getAll();
+const comps = (await eda.pcb_PrimitiveComponent.getAll().catch(() => null)) || [];
 const pads = [];
 const issues = [];
 for (const c of comps) {
@@ -85,7 +85,7 @@ if (AC_PARTS.length && DC_PARTS.length) {
 // ---- G6/G7 铜走线自检（同层异网交叉、走线跨越隔离带）----
 // EDA 原生 DRC 会按规则报间距，但“一条线横穿隔离带把强弱电连起来”这种结构性错误，
 // 独立几何层必须能自己判出来，不能依赖 DRC 规则集是否覆盖。
-const trackObjs = await eda.pcb_PrimitiveLine.getAll().catch(() => []);
+const trackObjs = (await eda.pcb_PrimitiveLine.getAll().catch(() => null)) || [];
 const tracks = [];
 for (const o of trackObjs || []) {
   const get = (k) => (typeof o['getState_' + k] === 'function' ? o['getState_' + k]() : o[k]);
