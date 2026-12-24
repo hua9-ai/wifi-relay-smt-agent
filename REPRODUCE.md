@@ -86,6 +86,7 @@ lceda-pro format validate --file <工程目录>\xxx.esch2 --fail-on-problem
 
 | 约束 | 现象 | 处理方式（脚本已内置） |
 |---|---|---|
+| **每个 `open` 都会留一个编辑器窗口** | 不做收尾时 `lceda-pro` 进程会累积到 40+ 个，GPU/network service 崩溃，后续 `open` 直接 `SESSION_DEAD: session render died while waiting for readiness` | 四个脚本的 `finally` 已用 `lceda-pro session close --session <id> --destroy true` 销毁本次窗口；手工清理见第六节 |
 | 工程**友好名**与**工程名**都必须唯一 | 重名时 `createProject` **不报错、静默返回 `undefined`** | `00_bootstrap.js` 先试基线名，失败自动给两个名字加时间戳后缀 |
 | 新工程不会自动成为「当前工程」 | 不 `openProject` 就调 `dmt_Schematic.createSchematic()` → 静默失败 | 先 `openProject`，并以 `waitForReady` + 500ms 轮询至成功（最多 12 次） |
 | 工程树异步登记 | `createProject` 刚返回时 `openProject` 会短暂返回 `false` | 同上，轮询重试 |
@@ -105,7 +106,8 @@ lceda-pro format validate --file <工程目录>\xxx.esch2 --fail-on-problem
 | 器件落位但不是要的料 | `lib_Device.search` 是**模糊搜索**：`C35449` 首条命中是 70 脚排针（`C6069852`），不是继电器 | `01_place.js` 已改为 `getByLcscIds` 精确取件 + `supplierId` 逐件复核，错料直接 `ASSERT_FAIL PART_CODE_MISMATCH` |
 | `ASSERT_FAIL COMPONENT_COUNT` | 图页器件数不符 | 看 `report.json` 里 `anomalies`（0 引脚图元）后再判断 |
 | `format validate` 报行号 | 生成的源文件字段缺失 | 按 hint 修对应字段后重跑 |
-| `invoke` 返回 `ok:false` | 代码抛错 | 看 `logs\*.log` 里的 `ASSERT_FAIL` 码 |
+| `invoke` 返回 `ok:false` | 代码抛错 | 看 `logs\*.log` 里的 `ASSERT_FAIL`
+| `open` 报 `SESSION_DEAD … command-space-missing`，或日志里出现 `GPU process launch failed` / `Network service crashed` | 之前运行留下的编辑器窗口没关，renderer 累积把 EDA 拖垮 | 手工清理：`lceda-pro session list` 找到 `status=alive` 且 `origin=cli` 的会话，逐个 `lceda-pro session close --session <id> --destroy true`；脚本 `finally` 已自动收尾，正常不会再触发 | 码 |
 
 ## 七、本机工程残留说明
 
