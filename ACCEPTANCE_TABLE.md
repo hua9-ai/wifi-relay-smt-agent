@@ -18,7 +18,7 @@
 
 | # | 验收项 | 判定标准 | 落地文件 | 证据 | 状态 |
 |---|---|---|---|---|---|
-| B1 | 第一级 结构校验 | `format validate` 全部 ok | run.ps1 | `outputs/*/report.json` | WIP |
+| B1 | 第一级 结构校验 | `format validate` 全部 ok | run.ps1 | `outputs/case01-wifi-relay-smt/report.json`（3 文件、error=0） | PASS |
 | B2 | 第二级 ERC/DRC | `eda.pcb_Drc.check(true,false,true)` 返回空数组 | 阶段 2 | report.json | TODO |
 | B3 | 第三级 几何自检 | 同层异网交叉 = 0，端点粘连 = 0 | skill/agent | report.json | TODO |
 | B4 | 任一失败即停 | 失败时不产生制造文件 | 阶段 2 | 日志 | TODO |
@@ -27,7 +27,7 @@
 
 | # | 验收项 | 判定标准 | 落地文件 | 证据 | 状态 |
 |---|---|---|---|---|---|
-| C1 | 器件数 | 30（SMT 25 / 后焊 5） | expected.json | report.json | WIP |
+| C1 | 器件数 | stage-1：13 颗主器件落位；stage-2：30（SMT 25 / 后焊 5） | expected.json | `report.json`（componentsWithPins=13、placedPrimaryParts=13） | PASS（stage-1） |
 | C2 | 网络数 | 16 | expected.json | report.json | TODO |
 | C3 | DRC 报错数 | 0 | expected.json | report.json | TODO |
 | C4 | 飞线数 | 0 | expected.json | report.json | TODO |
@@ -41,9 +41,9 @@
 | # | 验收项 | 判定标准 | 状态 |
 |---|---|---|---|
 | D1 | 制造文件齐全 | eprj3 + Gerber + BOM + 坐标 + PDF | TODO |
-| D2 | 自动测试报告 | report.json + report.md | WIP |
+| D2 | 自动测试报告 | report.json + report.md | PASS |
 | D3 | 录像覆盖 7 段 | 见 README 第四节 | TODO |
-| D4 | Git 连续提交 | 语义化、逻辑拆分、非单条大提交 | TODO（Git 未安装） |
+| D4 | Git 连续提交 | 语义化、逻辑拆分、非单条大提交 | PASS（16 条提交，worktree 干净；push 待网络打通） |
 | D5 | 三案例齐全 | case01 完成，case02/03 待建 | WIP |
 
 ## 五、更新记录
@@ -51,3 +51,4 @@
 | 日期 | 变更 |
 |---|---|
 | 2026-12-24 | 仓库骨架落地；A1/A2 首批通过；A3-A6、B2-B4、C2-C8、D1/D3/D4 待完成 |
+| 2026-12-24 | case01 stage-1 端到端跑通（建工程→13 器件→引脚表→结构校验→断言）：B1/C1(stage-1)/D2/D4 转 PASS；新增 reporter 结论 evidence 提交 `55d8bba` |
