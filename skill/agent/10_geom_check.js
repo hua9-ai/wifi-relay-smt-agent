@@ -7,10 +7,16 @@
 const MIL = 39.3701;
 const toMm = (v) => Math.round((v / MIL) * 1000) / 1000;
 
-const AC_PARTS = ['J3', 'F1', 'RV1', 'U5', 'K1', 'J2'];
-const DC_PARTS = ['U4', 'C2', 'C3', 'C5', 'C6', 'C1', 'C4', 'J1', 'R8', 'R9', 'U2', 'R4', 'R5', 'U1', 'U3', 'R1', 'R2', 'R3', 'Q1', 'D1', 'R6', 'LED1', 'R7', 'LED2'];
+// 分区参数可由 --args 传入（多案例复用）：{ zones: { acParts, dcParts, acMaxX, bandMin, bandMax, dcMinX, antennaKeepoutMinX, isolationMinMm } }
+// 不传时按 case01（WiFi 灯控板）的默认分区执行，保持原行为。
+const ARGS = (typeof __CLI__ !== 'undefined' && __CLI__ && __CLI__.args) || {};
+const Z = ARGS.zones || null;
 
-const AC_MAX_X = 42, BAND_MIN = 42, BAND_MAX = 50, DC_MIN_X = 52, ANT_KEEP = 94;
+const AC_PARTS = Z ? (Z.acParts || []) : ['J3', 'F1', 'RV1', 'U5', 'K1', 'J2'];
+const DC_PARTS = Z ? (Z.dcParts || []) : ['U4', 'C2', 'C3', 'C5', 'C6', 'C1', 'C4', 'J1', 'R8', 'R9', 'U2', 'R4', 'R5', 'U1', 'U3', 'R1', 'R2', 'R3', 'Q1', 'D1', 'R6', 'LED1', 'R7', 'LED2'];
+
+const AC_MAX_X = Z ? Z.acMaxX : 42, BAND_MIN = Z ? Z.bandMin : 42, BAND_MAX = Z ? Z.bandMax : 50, DC_MIN_X = Z ? Z.dcMinX : 52, ANT_KEEP = Z ? Z.antennaKeepoutMinX : 94;
+const ISO_MIN = Z ? Z.isolationMinMm : 3.0;
 
 const comps = await eda.pcb_PrimitiveComponent.getAll();
 const pads = [];
@@ -30,18 +36,22 @@ for (const c of comps) {
 }
 if (!pads.length) throw new Error('ASSERT_FAIL GEOM_NO_PADS');
 
-// G1 分区
+// G1 分区（只有给了 AC/DC 分区名单才判）
 for (const p of pads) {
-  if (AC_PARTS.includes(p.d) && p.x + p.r > AC_MAX_X) issues.push({ rule: 'G1', part: p.d, pad: p.n, x: p.x, why: 'AC 器件越过 42mm 分区线' });
-  if (DC_PARTS.includes(p.d) && p.x - p.r < DC_MIN_X) issues.push({ rule: 'G1', part: p.d, pad: p.n, x: p.x, why: '弱电器件进入 52mm 以内' });
+  if (AC_MAX_X != null && AC_PARTS.includes(p.d) && p.x + p.r > AC_MAX_X) issues.push({ rule: 'G1', part: p.d, pad: p.n, x: p.x, why: 'AC 器件越过 42mm 分区线' });
+  if (DC_MIN_X != null && DC_PARTS.includes(p.d) && p.x - p.r < DC_MIN_X) issues.push({ rule: 'G1', part: p.d, pad: p.n, x: p.x, why: '弱电器件进入 52mm 以内' });
 }
-// G2 隔离带
-for (const p of pads) {
-  if (p.x + p.r > BAND_MIN && p.x - p.r < BAND_MAX) issues.push({ rule: 'G2', part: p.d, pad: p.n, x: p.x, why: '焊盘落在隔离槽带 42–50mm' });
+// G2 隔离带（bandMin/bandMax 为 null 时跳过，适用于无强弱电分区的板）
+if (BAND_MIN != null && BAND_MAX != null) {
+  for (const p of pads) {
+    if (p.x + p.r > BAND_MIN && p.x - p.r < BAND_MAX) issues.push({ rule: 'G2', part: p.d, pad: p.n, x: p.x, why: '焊盘落在隔离槽带 42–50mm' });
+  }
 }
 // G3 天线 keepout
-for (const p of pads) {
-  if (p.x + p.r >= ANT_KEEP) issues.push({ rule: 'G3', part: p.d, pad: p.n, x: p.x, why: '焊盘进入天线 keepout x≥94mm' });
+if (ANT_KEEP != null) {
+  for (const p of pads) {
+    if (p.x + p.r >= ANT_KEEP) issues.push({ rule: 'G3', part: p.d, pad: p.n, x: p.x, why: '焊盘进入天线 keepout x≥94mm' });
+  }
 }
 // G4 最小焊盘间距（不同器件之间）
 let minClear = Infinity, minPair = null;
@@ -56,17 +66,21 @@ for (let i = 0; i < pads.length; i++) {
 minClear = Math.round(minClear * 1000) / 1000;
 if (minClear <= 0) issues.push({ rule: 'G4', pair: minPair, clearanceMm: minClear, why: '焊盘重叠或粘连' });
 
-// G5 强弱电最小间距（爬电距离代理指标，CL 锁的是 ≥3mm）
+// G5 强弱电最小间距（爬电距离代理指标，case01 锁 ≥3mm；无 AC/DC 名单的板跳过）
 let isoClear = Infinity, isoPair = null;
-for (const a of pads) {
-  for (const b of pads) {
-    if (!(AC_PARTS.includes(a.d) && DC_PARTS.includes(b.d))) continue;
-    const dist = Math.hypot(a.x - b.x, a.y - b.y) - a.r - b.r;
-    if (dist < isoClear) { isoClear = dist; isoPair = [a.d + '.' + a.n, b.d + '.' + b.n]; }
+if (AC_PARTS.length && DC_PARTS.length) {
+  for (const a of pads) {
+    for (const b of pads) {
+      if (!(AC_PARTS.includes(a.d) && DC_PARTS.includes(b.d))) continue;
+      const dist = Math.hypot(a.x - b.x, a.y - b.y) - a.r - b.r;
+      if (dist < isoClear) { isoClear = dist; isoPair = [a.d + '.' + a.n, b.d + '.' + b.n]; }
+    }
   }
+  isoClear = Math.round(isoClear * 1000) / 1000;
+  if (isoClear < ISO_MIN) issues.push({ rule: 'G5', pair: isoPair, clearanceMm: isoClear, why: '强弱电间距 < ' + ISO_MIN + 'mm' });
+} else {
+  isoClear = null;
 }
-isoClear = Math.round(isoClear * 1000) / 1000;
-if (isoClear < 3.0) issues.push({ rule: 'G5', pair: isoPair, clearanceMm: isoClear, why: '强弱电间距 < 3mm' });
 
 // ---- G6/G7 铜走线自检（同层异网交叉、走线跨越隔离带）----
 // EDA 原生 DRC 会按规则报间距，但“一条线横穿隔离带把强弱电连起来”这种结构性错误，

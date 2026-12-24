@@ -1,7 +1,9 @@
 // stage-4 / 11：制造文件导出（Gerber / 坐标 / BOM / PDF）
 // CLI 会话不能用弹窗式 saveFile，改用 sys_FileSystem.saveFileToFileSystem 写绝对路径。
 // open 方式启动的会话不受路径白名单限制；本接口不创建目录，所以目录由 PowerShell 侧先建好。
-const OUT = 'D:\\wifi-relay-smt-agent\\outputs\\case01-wifi-relay-smt\\manufacture';
+// 输出目录可由 --args 指定（多案例复用）：{ out_dir: 'D:\\...\\manufacture' }
+const A = (typeof __CLI__ !== 'undefined' && __CLI__ && __CLI__.args) || {};
+const OUT = A.out_dir || 'D:\\wifi-relay-smt-agent\\outputs\\case01-wifi-relay-smt\\manufacture';
 const saved = [];
 const failed = [];
 

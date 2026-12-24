@@ -1,6 +1,7 @@
 // stage-4 / 12：导出原理图 PNG，作为「器件全部落在图框内、不压标题栏」的可视证据
 // 注意：工程可能不止一张图页，多图页会返回 ZIP 而不是 PNG（本工程实测两张页 → 落 zip 后由 PowerShell 侧甄别）
-const OUT = 'D:\\wifi-relay-smt-agent\\outputs\\case01-wifi-relay-smt\\manufacture';
+const A = (typeof __CLI__ !== 'undefined' && __CLI__ && __CLI__.args) || {};
+const OUT = A.out_dir || 'D:\\wifi-relay-smt-agent\\outputs\\case01-wifi-relay-smt\\manufacture';
 const pages = await eda.dmt_Schematic.getAllSchematicPagesInfo();
 const page = (pages || [])[0];
 if (!page) throw new Error('ASSERT_FAIL NO_PAGE_FOR_PNG');
