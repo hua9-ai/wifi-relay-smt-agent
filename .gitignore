@@ -1,0 +1,15 @@
+# 临时与系统文件
+.tmp-*
+*.tmp
+*.zip
+Thumbs.db
+desktop.ini
+.DS_Store
+
+# 编辑器 / 运行残留
+**/.idea/
+**/.vscode/
+**/__pycache__/
+**/node_modules/
+
+# 注意：logs/ 与 outputs/ 是评审证据，必须提交，不要写进忽略
