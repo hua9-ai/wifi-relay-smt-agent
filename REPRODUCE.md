@@ -54,16 +54,34 @@ lceda-pro format validate --file <工程目录>\xxx.esch2 --fail-on-problem
 ## 五、已知限制（当前 stage-1）
 
 1. **不导出任何生产文件**。首版只跑第一级结构校验，Gerber/BOM/坐标/PDF 属 stage-2，避免未过三段校验就产出制造文件。
-2. `expected.json` 的 stage1 只断言 `componentCount=30`；`netCount=16`、`drcErrors=0`、`ratlines=0`、`minClearanceMm=3.0` 等指标放在 stage2，网表未灌入前不参与判定，首跑不会被卡住。
+2. `expected.json` 的 stage1 只断言 `componentsWithPins=13`、`placedPrimaryParts=13`（13 颗主器件）；`netCount=16`、`drcErrors=0`、`ratlines=0`、`minClearanceMm=3.0` 等指标放在 stage2，网表未灌入前不参与判定，首跑不会被卡住。
 3. `RV1`、`J2/J3`、`U5`、`K1` 为插件料，SMT 不贴，需后焊；BOM 中已标 `hand-solder`。
 4. **Git 装在 `D:\Git`**（MinGit，免管理员权限）：本会话内直接调 `D:\Git\cmd\git.exe`；已追加到用户 PATH，**新开的终端才会生效**。若 `git` 命令找不到，用完整路径或重开终端。GitHub 域名在本机网络下不可达（超时），故 git 本体从 npmmirror 镜像获取；将来 `git push` 若同样卡住，需配置代理或用镜像源。
+
+### 实测得到的 CLI 行为约束（复现必读）
+
+| 约束 | 现象 | 处理方式（脚本已内置） |
+|---|---|---|
+| 工程**友好名**与**工程名**都必须唯一 | 重名时 `createProject` **不报错、静默返回 `undefined`** | `00_bootstrap.js` 先试基线名，失败自动给两个名字加时间戳后缀 |
+| 新工程不会自动成为「当前工程」 | 不 `openProject` 就调 `dmt_Schematic.createSchematic()` → 静默失败 | 先 `openProject`，并以 `waitForReady` + 500ms 轮询至成功（最多 12 次） |
+| 工程树异步登记 | `createProject` 刚返回时 `openProject` 会短暂返回 `false` | 同上，轮询重试 |
+| 画布 API 前置条件 | 未打开图页时引脚/网表/DRC 读到空数据 | `openDocument(pageUuid)` + `waitForDocumentReady` |
+| 无头会话建工程会挂死 | `open --headless true` 后 `createProject` 120s 超时 | `run.ps1` 默认走**可见窗口**会话 |
+| 引脚是纯数据对象 | 无 `net` 字段 | 引脚号/名在 stage-1 取，网络归属留到网表灌入后用 `sch_Netlist.getNetlist` 取 |
+| 工程落盘位置 | 工程目录按**友好名**命名 | `D:\lceda-pro\projects\<友好名>\`（`sch\Schematic1\P1.esch2`、`pcb\PCB1.epcb2`），编辑器保存即落盘 |
 
 ## 六、故障排查
 
 | 现象 | 原因 | 处理 |
 |---|---|---|
 | `CLI 未返回 JSON 信封` | 参数非法，或没走管道 | 检查命令拼写；确认 `\| Out-String` |
-| `ASSERT_FAIL LIB_NOT_FOUND` | 料号在库里搜不到 | 核对料号是否下架，改备选料号 |
-| `ASSERT_FAIL EMPTY_PIN_LIST` | 器件未绑定库或封装缺引脚 | 重新放置该器件 |
+| `ASSERT_FAIL CREATE_PROJECT_FAILED` | 友好名/工程名重名 | 换名，或让脚本自动加时间戳后缀 |
+| `ASSERT_FAIL LIB_NOT_FOUND` | 料号在库里搜不到 | 用 `lib_Device.search` 按器件名找同名器件，取其 `supplierId` 回填 BOM（如 Type-C 16P → `C9900216560`） |
+| `ASSERT_FAIL COMPONENT_COUNT` | 图页器件数不符 | 看 `report.json` 里 `anomalies`（0 引脚图元）后再判断 |
 | `format validate` 报行号 | 生成的源文件字段缺失 | 按 hint 修对应字段后重跑 |
 | `invoke` 返回 `ok:false` | 代码抛错 | 看 `logs\*.log` 里的 `ASSERT_FAIL` 码 |
+
+## 七、本机工程残留说明
+
+每次运行都会在 `D:\lceda-pro\projects\` 下新建一个以「友好名 + 时间戳」命名的工程（当前基名被占用，脚本自动加后缀）。若要清理历史工程，可在编辑器里删除，或让 `dmt_Project` 删；评审只需关注最新一次运行对应的目录（`report.json` 的 `steps[0].value.projectNameUsed` 与 `friendlyNameUsed` 即本次工程名）。
+
