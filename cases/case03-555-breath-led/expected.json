@@ -1,0 +1,24 @@
+{
+  "case_id": "case03-555-breath-led",
+  "source": "实测值（2026-12-24 首次全链运行）",
+  "board": { "widthMm": 40, "heightMm": 40, "maxAllowMm": 50 },
+  "componentCount": 8,
+  "padCount": 22,
+  "netCount": 7,
+  "netNames": ["VCC_5V", "GND", "OUT_555", "TIMING", "DISCH", "CONT", "LED_A"],
+  "labelCount": 22,
+  "drcPhysicalViolations": 0,
+  "drcStructuralErrors": ["Import Changes"],
+  "geomIssueCount": 0,
+  "minPadClearanceMm": 3.657,
+  "minPadClearancePair": ["R1.2", "C1.1"],
+  "lockCheckPass": true,
+  "locked": { "U1": "C5125085" },
+  "manufactureFiles": [
+    "gerber.zip",
+    "pick-and-place.xlsx",
+    "bom.xlsx",
+    "netlist.net",
+    "schematic.png"
+  ]
+}

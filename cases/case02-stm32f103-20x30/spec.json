@@ -1,0 +1,33 @@
+{
+  "case_id": "case02-stm32f103-20x30",
+  "project_name": "wifi-relay-smt-case02",
+  "title": "STM32F103C8T6 最小系统板（20×30 mm，全贴片）",
+  "requirement": "自然语言需求：做一块 STM32F103C8T6 最小系统板，板框 20×30 mm，只要电源/复位/BOOT/8MHz 晶振，全部贴片，能直接上 SMT。",
+  "design": {
+    "mcu": "STM32F103C8T6 (LQFP-48 7x7)",
+    "crystal": "NX5032GA-8MHz（负载电容 8pF）",
+    "supply": "3V3 外部输入 + VBAT/VDDA 同接 3V3，100nF + 1uF 就近去耦",
+    "reset": "10k 上拉到 3V3（SMT 板不放按键）",
+    "boot": "BOOT0 10k 下拉到 GND（默认从 Flash 启动）",
+    "load_caps": "10pF ×2（C0G 0603），配 8pF 负载晶振"
+  },
+  "constraint_lock": [
+    { "id": "CL-01", "item": "主控料号", "rule": "U1 必须是 C8734 (STM32F103C8T6)，料号不得替换", "locked": true, "check": "13_lock_check 回读画布 supplier part" },
+    { "id": "CL-02", "item": "晶振料号", "rule": "Y1 必须是 C669219 (8MHz 5032)，料号不得替换", "locked": true, "check": "13_lock_check 回读画布 supplier part" },
+    { "id": "CL-03", "item": "板框上限", "rule": "板框必须正好 20×30 mm，不得超出", "locked": true, "check": "24_pcb_board 板框回读 + 焊盘在板内自检" },
+    { "id": "CL-04", "item": "复位网络命名", "rule": "复位网络必须叫 NRST，且 U1 第 7 脚 + R1 下端", "locked": true, "check": "23_connect_nets 回读网表网络名" },
+    { "id": "CL-05", "item": "晶振网络命名", "rule": "晶振两端网络必须叫 OSC_IN / OSC_OUT", "locked": true, "check": "23_connect_nets 回读网表网络名" },
+    { "id": "CL-06", "item": "地网络唯一", "rule": "全板只允许一个地网络 GND（VSS/VSSA 全部并入）", "locked": true, "check": "23_connect_nets isolation + 09_drc" },
+    { "id": "CL-07", "item": "供电网络唯一", "rule": "全板只允许一个 3V3 网络 VDD_3V3（VDD/VBAT/VDDA 全部并入）", "locked": true, "check": "23_connect_nets 回读网表" },
+    { "id": "CL-08", "item": "封装工艺", "rule": "只允许贴片封装（0603 / LQFP / 5032），不得出现插件件", "locked": true, "check": "BOM 封装字段人工复核（SMT 报料前必检）" },
+    { "id": "CL-09", "item": "可改版项", "rule": "元件位置、丝印、测试点、是否加 SWD 排针属非锁定项，可在增量改版中调整", "locked": false }
+  ],
+  "forbidden": [
+    { "id": "NG-01", "rule": "禁止出现 5V 输入网络（本板只有 3V3）" },
+    { "id": "NG-02", "rule": "禁止 VDD/VSS 引脚悬空" },
+    { "id": "NG-03", "rule": "禁止板框超出 20×30 mm" },
+    { "id": "NG-04", "rule": "禁止同层异网走线交叉/端点粘连（10_geom_check G7）" },
+    { "id": "NG-05", "rule": "禁止焊盘越出板框（24_pcb_board 板内自检）" }
+  ],
+  "acceptance": { "mcu_lcsc": "C8734", "crystal_lcsc": "C669219", "load_cap_lcsc": "C180408", "decoupling_lcsc": "C14663", "bulk_lcsc": "C15849", "resistor_lcsc": "C5879572" }
+}

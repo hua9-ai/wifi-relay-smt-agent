@@ -1,0 +1,127 @@
+{
+  "case": "case02-stm32f103-20x30",
+  "startedAt": "20261224_210709",
+  "stages": [
+    {
+      "stage": "00_bootstrap",
+      "ok": true
+    },
+    {
+      "stage": "20_place_parts",
+      "ok": true
+    },
+    {
+      "stage": "02_pinmap",
+      "ok": true
+    },
+    {
+      "stage": "23_connect_nets",
+      "ok": true
+    },
+    {
+      "stage": "13_lock_check",
+      "ok": true
+    },
+    {
+      "stage": "06_pcb_init",
+      "ok": true
+    },
+    {
+      "stage": "24_pcb_board",
+      "ok": true
+    },
+    {
+      "stage": "09_drc",
+      "ok": true
+    },
+    {
+      "stage": "10_geom_check",
+      "ok": true
+    },
+    {
+      "stage": "11_export",
+      "ok": true
+    },
+    {
+      "stage": "12_sch_png",
+      "ok": true
+    }
+  ],
+  "assertions": [
+    {
+      "metric": "componentCount",
+      "expected": 8,
+      "actual": 8,
+      "pass": true
+    },
+    {
+      "metric": "padCount",
+      "expected": 62,
+      "actual": 62,
+      "pass": true
+    },
+    {
+      "metric": "netCount",
+      "expected": 6,
+      "actual": 6,
+      "pass": true
+    },
+    {
+      "metric": "labelCount",
+      "expected": 27,
+      "actual": 27,
+      "pass": true
+    },
+    {
+      "metric": "drcPhysicalViolations",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "metric": "geomIssueCount",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "metric": "minPadClearanceMm",
+      "expected": 0.678,
+      "actual": 0.678,
+      "pass": true
+    },
+    {
+      "metric": "lockCheckPass",
+      "expected": true,
+      "actual": true,
+      "pass": true
+    },
+    {
+      "metric": "boardWidthMm",
+      "expected": 20,
+      "actual": 20,
+      "pass": true
+    },
+    {
+      "metric": "boardHeightMm",
+      "expected": 30,
+      "actual": 30,
+      "pass": true
+    },
+    {
+      "metric": "manufactureFiles",
+      "expected": "gerber.zip,pick-and-place.xlsx,bom.xlsx,netlist.net,schematic.png",
+      "actual": "bom.xlsx,gerber.zip,netlist.net,pick-and-place.xlsx,schematic.png",
+      "pass": true
+    }
+  ],
+  "verdict": "PASS",
+  "cli": {
+    "endpoint": "JLCEDAPro81c78dfb",
+    "connected": true,
+    "bridgeVersion": "4.1.128.eafc08c8",
+    "versionMatch": true,
+    "resultChannel": true
+  },
+  "endedAt": "2026-12-24 21:08:11"
+}

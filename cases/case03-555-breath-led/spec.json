@@ -1,0 +1,30 @@
+{
+  "case_id": "case03-555-breath-led",
+  "project_name": "wifi-relay-smt-case03",
+  "title": "555 定时器呼吸灯（板框 ≤50×50 mm，全贴片）",
+  "requirement": "自然语言需求：做一块 555 定时器呼吸灯，板框不超过 50×50 mm，5V 供电，全贴片，LED 由 555 无稳态振荡驱动，能直接上 SMT。",
+  "design": {
+    "timer": "NE555 SOP-8 (IDCHIP, C5125085)",
+    "supply": "5V 单电源；CONT 脚 100nF 旁路、VCC 100nF 去耦",
+    "oscillation": "Ra=10k(接 VCC→DISCH)，Rb=10k(接 DISCH→TIMING)，Ct=1uF(接 TIMING→GND)，f≈1.44/((Ra+2Rb)Ct) ≈ 48Hz",
+    "output": "OUT 经 1k 限流接 LED 阳极，LED 阴极接 GND（周期亮度调制呈呼吸效果）"
+  },
+  "constraint_lock": [
+    { "id": "CL-01", "item": "定时器料号", "rule": "U1 必须是 C5125085 (NE555, SOP-8)，料号不得替换", "locked": true, "check": "13_lock_check 回读画布 supplier part" },
+    { "id": "CL-02", "item": "板框上限", "rule": "板框必须 ≤50×50 mm，本版固定 40×40 mm", "locked": true, "check": "24_pcb_board 板框回读 + 焊盘在板内自检" },
+    { "id": "CL-03", "item": "RC 定时网络命名", "rule": "定时网络必须叫 TIMING（TRIG+THRES+Ct），放电网络必须叫 DISCH", "locked": true, "check": "23_connect_nets 回读网表网络名" },
+    { "id": "CL-04", "item": "复位脚接法", "rule": "RESET(4) 必须接 VCC_5V，禁止悬空", "locked": true, "check": "23_connect_nets 引脚归属断言" },
+    { "id": "CL-05", "item": "CONT 旁路", "rule": "CONT(5) 必须经 100nF 到 GND，禁止悬空", "locked": true, "check": "23_connect_nets 引脚归属断言" },
+    { "id": "CL-06", "item": "地网络唯一", "rule": "全板只允许一个地网络 GND", "locked": true, "check": "23_connect_nets isolation + 09_drc" },
+    { "id": "CL-07", "item": "封装工艺", "rule": "只允许贴片封装（0603 / SOP-8 / 0805 LED），不得出现插件件", "locked": true, "check": "BOM 封装字段人工复核（SMT 报料前必检）" },
+    { "id": "CL-08", "item": "可改版项", "rule": "Ra/Rb/Ct 数值、LED 颜色与位置属非锁定项，可在增量改版中调整", "locked": false }
+  ],
+  "forbidden": [
+    { "id": "NG-01", "rule": "禁止出现 220V/强电网络（本板仅 5V 弱电）" },
+    { "id": "NG-02", "rule": "禁止 RESET/CONT 悬空" },
+    { "id": "NG-03", "rule": "禁止板框超过 50×50 mm" },
+    { "id": "NG-04", "rule": "禁止同层异网走线交叉/端点粘连（10_geom_check G7）" },
+    { "id": "NG-05", "rule": "禁止焊盘越出板框（24_pcb_board 板内自检）" }
+  ],
+  "acceptance": { "timer_lcsc": "C5125085", "resistor_10k_lcsc": "C5879572", "resistor_1k_lcsc": "C705897", "cap_1uF_lcsc": "C15849", "cap_100nF_lcsc": "C14663", "led_lcsc": "C9900020303" }
+}

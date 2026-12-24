@@ -1,0 +1,529 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+U1
+FOOTPRINT
+LQFP-48_L7.0-W7.0-P0.50-LS9.0-BL
+PARTTYPE
+STM32F103C8T6
+DESCRIPTION
+CPU内核:ARM Cortex-M3;CPU最大主频:72MHz;CPU位数:32 Bit;
+Component Kind
+Standard
+Name
+STM32F103C8T6
+Designator
+U1
+Footprint
+LQFP-48_L7.0-W7.0-P0.50-LS9.0-BL
+LCSC Part Name
+主流增强型ARM Cortex-M3 MCU，具有64 KB Flash、72 MHz CPU、电机控制、USB和CAN
+Supplier Part
+C8734
+Manufacturer
+ST(意法半导体)
+Manufacturer Part
+STM32F103C8T6
+Supplier Footprint
+LQFP-48(7x7)
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/STM32F103C8T6/9243.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+LQFP-48_L7.0-W7.0-H1.4-LS9.0-P0.50
+CPU Core
+ARM Cortex-M3
+CPU Maximum Speed
+72MHz
+Core Size
+32 Bit
+Program Storage Size
+64KB
+Program Memory Type
+FLASH
+RAM Size
+20KB
+EEPROM
+-
+Number of I/O
+37
+ADC (Bit)
+12bit
+Oscillator Type
+内置
+Voltage - Supply
+2V~3.6V
+Operating Temperature
+-40℃~+85℃
+Description
+CPU内核:ARM Cortex-M3;CPU最大主频:72MHz;CPU位数:32 Bit;
+Unique ID
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Device
+STM32F103C8T6
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+Y1
+FOOTPRINT
+CRYSTAL-SMD_L5.0-W3.2
+PARTTYPE
+NX5032GA-8MHZ/STD-CSU-1
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+CRYSTAL-SMD_L5.0-W3.2
+Designator
+Y1
+LCSC Part Name
+5032封装、8M、负载8PF、-40到125度
+Supplier Part
+C669219
+Manufacturer
+
+Manufacturer Part
+NX5032GA-8MHZ/STD-CSU-1
+Supplier Footprint
+-
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+CRYSTAL-SMD_L5.0-W3.2
+Name
+NX5032GA-8MHZ/STD-CSU-1
+Description
+
+Unique ID
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Device
+NX5032GA-8MHZ/STD-CSU-1
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C1
+FOOTPRINT
+C0603
+PARTTYPE
+0603CG100G500NT
+DESCRIPTION
+容值:10pF;精度:±2%;额定电压:50V;温度系数:C0G;
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C1
+LCSC Part Name
+10pF ±2% 50V
+Supplier Part
+C180408
+Manufacturer
+FH(风华)
+Manufacturer Part
+0603CG100G500NT
+Supplier Footprint
+0603
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/0603CG100G500NT/191803.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+C0603_L1.6-W0.8-H0.8
+Value
+10pF
+Tolerance
+±2%
+Voltage Rating
+50V
+Temperature Coefficient
+C0G
+Name
+10pF
+Description
+容值:10pF;精度:±2%;额定电压:50V;温度系数:C0G;
+Unique ID
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Device
+0603CG100G500NT
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C2
+FOOTPRINT
+C0603
+PARTTYPE
+0603CG100G500NT
+DESCRIPTION
+容值:10pF;精度:±2%;额定电压:50V;温度系数:C0G;
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C2
+LCSC Part Name
+10pF ±2% 50V
+Supplier Part
+C180408
+Manufacturer
+FH(风华)
+Manufacturer Part
+0603CG100G500NT
+Supplier Footprint
+0603
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/0603CG100G500NT/191803.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+C0603_L1.6-W0.8-H0.8
+Value
+10pF
+Tolerance
+±2%
+Voltage Rating
+50V
+Temperature Coefficient
+C0G
+Name
+10pF
+Description
+容值:10pF;精度:±2%;额定电压:50V;温度系数:C0G;
+Unique ID
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Device
+0603CG100G500NT
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C3
+FOOTPRINT
+C0603
+PARTTYPE
+CC0603KRX7R9BB104
+DESCRIPTION
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C3
+LCSC Part Name
+100nF ±10% 50V
+Supplier Part
+C14663
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+CC0603KRX7R9BB104
+Supplier Footprint
+0603
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+C0603_L1.6-W0.8-H0.8
+Value
+100nF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Name
+100nF
+Description
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Unique ID
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Device
+CC0603KRX7R9BB104
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C4
+FOOTPRINT
+C0603
+PARTTYPE
+CL10A105KB8NNNC
+DESCRIPTION
+容值:1uF;精度:±10%;额定电压:50V;温度系数:X5R;
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C4
+LCSC Part Name
+1uF ±10% 50V
+Supplier Part
+C15849
+Manufacturer
+SAMSUNG(三星)
+Manufacturer Part
+CL10A105KB8NNNC
+Supplier Footprint
+0603
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/CL10A105KB8NNNC/16531.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+C0603_L1.6-W0.8-H0.8
+Value
+1uF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X5R
+Name
+1uF
+Description
+容值:1uF;精度:±10%;额定电压:50V;温度系数:X5R;
+Unique ID
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Device
+CL10A105KB8NNNC
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+R0603
+PARTTYPE
+RT0603WRA0710KL
+DESCRIPTION
+电阻类型:薄膜电阻;阻值:10kΩ;精度:±0.05%;功率:100mW;温度系数:±5ppm/℃;
+Component Kind
+Standard
+Footprint
+R0603
+Designator
+R1
+LCSC Part Name
+薄膜电阻 10kΩ ±0.05% 100mW
+Supplier Part
+C5879572
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+RT0603WRA0710KL
+Supplier Footprint
+0603
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RT0603WRA0710KL/6813662.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+R0603
+Type
+薄膜电阻
+Value
+10kΩ
+Tolerance
+±0.05%
+Power(Watts)
+100mW
+Temperature Coefficient
+±5ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+10kΩ
+Description
+电阻类型:薄膜电阻;阻值:10kΩ;精度:±0.05%;功率:100mW;温度系数:±5ppm/℃;
+Unique ID
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Device
+RT0603WRA0710KL
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R2
+FOOTPRINT
+R0603
+PARTTYPE
+RT0603WRA0710KL
+DESCRIPTION
+电阻类型:薄膜电阻;阻值:10kΩ;精度:±0.05%;功率:100mW;温度系数:±5ppm/℃;
+Component Kind
+Standard
+Footprint
+R0603
+Designator
+R2
+LCSC Part Name
+薄膜电阻 10kΩ ±0.05% 100mW
+Supplier Part
+C5879572
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+RT0603WRA0710KL
+Supplier Footprint
+0603
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RT0603WRA0710KL/6813662.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+R0603
+Type
+薄膜电阻
+Value
+10kΩ
+Tolerance
+±0.05%
+Power(Watts)
+100mW
+Temperature Coefficient
+±5ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+10kΩ
+Description
+电阻类型:薄膜电阻;阻值:10kΩ;精度:±0.05%;功率:100mW;温度系数:±5ppm/℃;
+Unique ID
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Device
+RT0603WRA0710KL
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]

@@ -1,0 +1,523 @@
+PROTEL NETLIST 2.0
+[
+DESIGNATOR
+U1
+FOOTPRINT
+SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL
+PARTTYPE
+NE555_C5125085
+DESCRIPTION
+工作电压(V) 4.5-15 静态电流(mA) 3 最大输出电流(mA) ±220 功耗(mW) 400 精度 0.03 功能描述 NE555 是一款能产生高精度定时脉冲的双极性集成电路NE555 is a bipolar integrated circuit which can generate high precision timing pulse 应用领域 交通灯控制、门禁控制Traffic light control, access control
+Component Kind
+Standard
+Name
+NE555
+Designator
+U1
+Footprint
+SOIC-8_L4.9-W3.9-P1.27-LS6.0-BL
+LCSC Part Name
+单块定时电路，可产生精确时间延迟或振荡
+Supplier Part
+C5125085
+Manufacturer
+IDCHIP(英锐芯)
+Manufacturer Part
+NE555
+Supplier Footprint
+SOP-8
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/NE555/5722226.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+SOIC-8_L4.9-W3.9-H1.7-LS6.0-P1.27
+Timer Number
+1
+Voltage - Supply
+4.5V~16V
+Output Current
+200mA
+Supply Current
+2mA
+Operating Temperature
+-
+Features
+占空比可调振荡；复位功能
+Description
+工作电压(V) 4.5-15 静态电流(mA) 3 最大输出电流(mA) ±220 功耗(mW) 400 精度 0.03 功能描述 NE555 是一款能产生高精度定时脉冲的双极性集成电路NE555 is a bipolar integrated circuit which can generate high precision timing pulse 应用领域 交通灯控制、门禁控制Traffic light control, access control
+Unique ID
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Device
+NE555_C5125085
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R1
+FOOTPRINT
+R0603
+PARTTYPE
+RT0603WRA0710KL
+DESCRIPTION
+电阻类型:薄膜电阻;阻值:10kΩ;精度:±0.05%;功率:100mW;温度系数:±5ppm/℃;
+Component Kind
+Standard
+Footprint
+R0603
+Designator
+R1
+LCSC Part Name
+薄膜电阻 10kΩ ±0.05% 100mW
+Supplier Part
+C5879572
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+RT0603WRA0710KL
+Supplier Footprint
+0603
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RT0603WRA0710KL/6813662.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+R0603
+Type
+薄膜电阻
+Value
+10kΩ
+Tolerance
+±0.05%
+Power(Watts)
+100mW
+Temperature Coefficient
+±5ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+10kΩ
+Description
+电阻类型:薄膜电阻;阻值:10kΩ;精度:±0.05%;功率:100mW;温度系数:±5ppm/℃;
+Unique ID
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Device
+RT0603WRA0710KL
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R2
+FOOTPRINT
+R0603
+PARTTYPE
+RT0603WRA0710KL
+DESCRIPTION
+电阻类型:薄膜电阻;阻值:10kΩ;精度:±0.05%;功率:100mW;温度系数:±5ppm/℃;
+Component Kind
+Standard
+Footprint
+R0603
+Designator
+R2
+LCSC Part Name
+薄膜电阻 10kΩ ±0.05% 100mW
+Supplier Part
+C5879572
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+RT0603WRA0710KL
+Supplier Footprint
+0603
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RT0603WRA0710KL/6813662.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+R0603
+Type
+薄膜电阻
+Value
+10kΩ
+Tolerance
+±0.05%
+Power(Watts)
+100mW
+Temperature Coefficient
+±5ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+10kΩ
+Description
+电阻类型:薄膜电阻;阻值:10kΩ;精度:±0.05%;功率:100mW;温度系数:±5ppm/℃;
+Unique ID
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Device
+RT0603WRA0710KL
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+R4
+FOOTPRINT
+R0603
+PARTTYPE
+RT0603CRD071KL
+DESCRIPTION
+电阻类型:薄膜电阻;阻值:1kΩ;精度:±0.25%;功率:100mW;工作电压:75V;温度系数:±25ppm/℃;
+Component Kind
+Standard
+Footprint
+R0603
+Designator
+R4
+LCSC Part Name
+薄膜电阻 1kΩ ±0.25% 100mW
+Supplier Part
+C705897
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+RT0603CRD071KL
+Supplier Footprint
+0603
+JLCPCB Part Class
+Extended Part
+Datasheet
+https://item.szlcsc.com/datasheet/RT0603CRD071KL/742417.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+R0603
+Type
+薄膜电阻
+Value
+1kΩ
+Tolerance
+±0.25%
+Power(Watts)
+100mW
+Voltage-Supply(Max)
+75V
+Temperature Coefficient
+±25ppm/℃
+Operating Temperature
+-55℃~+155℃
+Name
+1kΩ
+Description
+电阻类型:薄膜电阻;阻值:1kΩ;精度:±0.25%;功率:100mW;工作电压:75V;温度系数:±25ppm/℃;
+Unique ID
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Device
+RT0603CRD071KL
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C1
+FOOTPRINT
+C0603
+PARTTYPE
+CL10A105KB8NNNC
+DESCRIPTION
+容值:1uF;精度:±10%;额定电压:50V;温度系数:X5R;
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C1
+LCSC Part Name
+1uF ±10% 50V
+Supplier Part
+C15849
+Manufacturer
+SAMSUNG(三星)
+Manufacturer Part
+CL10A105KB8NNNC
+Supplier Footprint
+0603
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/CL10A105KB8NNNC/16531.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+C0603_L1.6-W0.8-H0.8
+Value
+1uF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X5R
+Name
+1uF
+Description
+容值:1uF;精度:±10%;额定电压:50V;温度系数:X5R;
+Unique ID
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Device
+CL10A105KB8NNNC
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C2
+FOOTPRINT
+C0603
+PARTTYPE
+CC0603KRX7R9BB104
+DESCRIPTION
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C2
+LCSC Part Name
+100nF ±10% 50V
+Supplier Part
+C14663
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+CC0603KRX7R9BB104
+Supplier Footprint
+0603
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+C0603_L1.6-W0.8-H0.8
+Value
+100nF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Name
+100nF
+Description
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Unique ID
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Device
+CC0603KRX7R9BB104
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+C3
+FOOTPRINT
+C0603
+PARTTYPE
+CC0603KRX7R9BB104
+DESCRIPTION
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Component Kind
+Standard
+Footprint
+C0603
+Designator
+C3
+LCSC Part Name
+100nF ±10% 50V
+Supplier Part
+C14663
+Manufacturer
+YAGEO(国巨)
+Manufacturer Part
+CC0603KRX7R9BB104
+Supplier Footprint
+0603
+JLCPCB Part Class
+Basic Part
+Datasheet
+https://item.szlcsc.com/datasheet/CC0603KRX7R9BB104/15331.html
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+C0603_L1.6-W0.8-H0.8
+Value
+100nF
+Tolerance
+±10%
+Voltage Rating
+50V
+Temperature Coefficient
+X7R
+Name
+100nF
+Description
+容值:100nF;精度:±10%;额定电压:50V;温度系数:X7R;
+Unique ID
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Device
+CC0603KRX7R9BB104
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
+[
+DESIGNATOR
+LED1
+FOOTPRINT
+LED0805-RD_RED
+PARTTYPE
+0805 SF-Red
+DESCRIPTION
+
+Component Kind
+Standard
+Footprint
+LED0805-RD_RED
+Designator
+LED1
+LCSC Part Name
+0805 SF-Red
+Supplier Part
+C9900020303
+Manufacturer
+
+Manufacturer Part
+0805 SF-Red
+Supplier Footprint
+LED0805RD_RED
+JLCPCB Part Class
+Extended Part
+Datasheet
+
+Supplier
+LCSC
+Add into BOM
+yes
+3D Model Title
+LED0805-RD_RED
+Name
+0805 SF-Red
+Description
+
+Unique ID
+
+Reuse Block
+
+Group ID
+
+Channel ID
+
+Device
+0805 SF-Red
+PCB Layer
+TopLayer
+Convert to PCB
+yes
+
+*
+]
