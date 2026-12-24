@@ -1,0 +1,21 @@
+{
+  "case_id": "case01-wifi-relay-smt",
+  "说明": "机器量化断言。stage1 在 run.ps1 当场比对（跑通即 PASS）；stage2 待网表与 PCB 阶段启用。",
+  "stage1": {
+    "componentCount": 30
+  },
+  "stage2": {
+    "netCount": 16,
+    "drcErrors": 0,
+    "ratlines": 0,
+    "minClearanceMm": 3.0,
+    "thtCount": 5,
+    "smtCount": 25,
+    "lockCheckPass": true
+  },
+  "tolerance": {
+    "componentCount": 0,
+    "netCount": 0,
+    "drcErrors": 0
+  }
+}
