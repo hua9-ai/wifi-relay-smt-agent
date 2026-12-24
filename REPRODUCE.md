@@ -28,7 +28,9 @@ pwsh -NoProfile -File .\cases\case02-stm32f103-20x30\run.ps1         # STM32 最
 pwsh -NoProfile -File .\cases\case03-555-breath-led\run.ps1          # 555 呼吸灯 40×40mm，8 器件 / 7 网络
 
 # 4) 负面测试（锁破坏 + 几何短路，期望两段都被拦截）
-pwsh -NoProfile -File .\cases\case01-wifi-relay-smt\run_negative.ps1
+#    输出：outputs\case01-wifi-relay-smt\negatives\{negative-report.json,lock-broken-report.md,geom-short-report.md}
+#          logs\case01-broken-lock-<stamp>.log / logs\case01-broken-geom-<stamp>.log
+pwsh -NoProfile -File .\cases\case01-wifi-relay-smt\run-negative.ps1
 
 # 5) 批量回归（三案例 + 负面测试，产出 logs\run-all-<时间戳>.log 与 run-all-summary-<时间戳>.json）
 pwsh -NoProfile -File .\scripts\run_all_cases.ps1 -IncludeNegative
@@ -67,6 +69,10 @@ lceda-pro format validate --file <工程目录>\xxx.esch2 --fail-on-problem
 | `manufacture\bom.xlsx` | 同上 | EDA 导出的 BOM |
 | `manufacture\netlist.net` | 同上 | Protel2 网表导出件 |
 | 终端日志 | `logs\case01-<时间戳>.log` | 带毫秒时间戳，含 CLI 原始输出 |
+| `negatives\negative-report.json` / `.md` | `outputs\case01-wifi-relay-smt\negatives\` | 负面测试总判定（NEG-1 / NEG-2 均应为 PASS） |
+| `negatives\lock-broken-report.md` | 同上 | 【约束锁破坏报告】：U1 被换 C8734 → LOCK_VIOLATION，且无制造文件 |
+| `negatives\geom-short-report.md` | 同上 | 几何短路报告：R1/R2 焊盘重合 → G4，minClearance 为负值 |
+| 负面测试日志 | `logs\case01-broken-lock-<时间戳>.log`、`logs\case01-broken-geom-<时间戳>.log` | 两次破坏场景的完整终端轨迹 |
 
 ## 五、已知限制（当前 stage-3 全绿：摆件 + 板框 + 三段校验 + 制造文件）
 

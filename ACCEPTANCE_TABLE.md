@@ -13,7 +13,7 @@
 | A3 | 地网隔离约束 | CL-15：PGND ∩ GND_S = ∅ | spec.json | `05_connect.js` 输出 isolationCl15=PASS（EDA 侧复核） | PASS |
 | A4 | 爬电 ≥3.0mm | CL-16 断言通过 | `10_geom_check.js` | `isolationClearanceMm=12.44`（K1.2 ↔ D1.1） | PASS |
 | A5 | 增量改版只打补丁 | 加载旧 eprj3 + 局部补丁，不重建 | skill/agent | `13_lock_check` 已能在改版后逐条复验；完整改版 diff 演示待录像时执行 | WIP |
-| A6 | 约束锁破坏拦截 | 改 CL-01 为 C8734 → 输出破坏报告且无生产文件 | `skill/agent/13_lock_check.js`、`cases/case01-wifi-relay-smt/negative/neg_01_wrong_mcu.js` | `outputs/case01-wifi-relay-smt/negative-report.json`、`logs/case01-wifi-relay-smt-negative-*.log` | PASS |
+| A6 | 约束锁破坏拦截 | 改 CL-01 为 C8734 → 输出破坏报告且无生产文件 | `skill/agent/13_lock_check.js`、`skill/agent/neg/01_lock_break.js`、`cases/case01-wifi-relay-smt/run-negative.ps1` | `outputs/case01-wifi-relay-smt/negatives/lock-broken-report.md`、`logs/case01-broken-lock-*.log` | PASS |
 
 ## 二、三段校验
 
@@ -38,8 +38,8 @@
 | C4 | 飞线数 | 0 | expected.json | 本版 PCB 未布线，飞线以网表连通性替代度量（见 C2c） | WIP |
 | C5 | 最小安全间距 | ≥3.0mm（强弱电）/ ≥0.2mm（焊盘间） | expected.json | report.json assert-geom PASS（12.44 / 0.244） | PASS |
 | C6 | 锁校验标记 | lockCheckPass = true | expected.json | report.json（stage `13_lock_check.js`，checked=3、violations=0） | PASS |
-| C7 | 负面测试：破坏约束锁 | 被拦截 | `run_negative.ps1` N1 | `negative-report.md` N1 段（LOCK_VIOLATION / PART_CODE_MISMATCH C8734） | PASS |
-| C8 | 负面测试：几何短路 | 被拦截 | `run_negative.ps1` N2 | `negative-report.md` N2 段（G6 隔离带跨线 + G7 同层交叉） | PASS |
+| C7 | 负面测试：破坏约束锁 | 被拦截：`13_lock_check.js` 抛 LOCK_VIOLATION，且无任何制造文件产出 | `cases/case01-wifi-relay-smt/run-negative.ps1`（NEG-1：`skill/agent/neg/01_lock_break.js` 把 U1 换成 C8734） | `outputs/case01-wifi-relay-smt/negatives/lock-broken-report.md`、`logs/case01-broken-lock-*.log`（PART_CODE_MISMATCH U1: C82891→C8734） | PASS |
+| C8 | 负面测试：几何短路 | 被拦截：`10_geom_check.js` 命中 G4 焊盘重叠/粘连 | `cases/case01-wifi-relay-smt/run-negative.ps1`（NEG-2：`skill/agent/neg/02_pcb_short.js` 把 R1、R2 同封装摆到同一点） | `outputs/case01-wifi-relay-smt/negatives/geom-short-report.md`、`logs/case01-broken-geom-*.log`（minClearanceMm=-0.864，规则 G4） | PASS |
 
 ## 四、交付与证据
 
@@ -62,6 +62,7 @@
 | 2026-12-24 | 原理图改为图框内分区布局（左区 AC/电源、右区整体高于标题栏），新增 B5 三条排版自检；补 schematic.png 可视证据 |
 | 2026-12-24 | 负面测试双场景（锁破坏 N1 / 几何短路 N2）实测拦截成功；约束锁复验接入 case01 主链；G7 补判端点粘连 |
 | 2026-12-24 | case02 / case03 建案并全链 PASS；抽通用脚本 20_place_parts / 23_connect_nets / 24_pcb_board；run_all_cases 支持三案例 + 负面批量回归 |
+| 2026-12-24 | 负面测试运行器定型：`run-negative.ps1` + `neg/01_lock_break.js`（锁破坏）+ `neg/02_pcb_short.js`（焊盘重合）；C7 以 LOCK_VIOLATION + 无制造文件为判据，C8 以 G4 命中为判据（minClearance=-0.864mm）；三案例 + 负测批量回归四项全 PASS |
 
 
 ## 六、三案例对照（2026-12-24 实测）

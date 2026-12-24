@@ -90,9 +90,9 @@ flowchart TD
 2. **豆包 Agent 需求交互**：展示需求原文 → 立项稿要点 → constraint-lock → 料号 BOM → 脚本指令的固定输出顺序
 3. **约束锁与脚本输出**：打开 `spec.json`（locked 条目与修订记录）与 `13_lock_check.js`（LOCK_VIOLATION 抛错处）
 4. **正常流程执行**：`pwsh -File .\cases\case01-wifi-relay-smt\run.ps1`，14 个阶段全绿，`verdict=PASS`
-5. **锁破坏异常拦截**：`run_negative.ps1` 的 N1，U1 被换成 C8734 → `LOCK_VIOLATION` 终止，`negative-report.json` 可查
-6. **三段校验 + 几何短路拦截 + 断言比对**：N2 在 42–50mm 隔离带拉线交叉 → G6/G7 拦截；对照 `report.json` 三级校验与断言表
-7. **产物 + 三案例回归 + Git 提交推送**：打开 `outputs/.../manufacture` 与 `schematic.png`，跑 `scripts/run_all_cases.ps1 -IncludeNegative`，`git log` 后 `git push`
+5. **锁破坏异常拦截**：`pwsh -File .\cases\case01-wifi-relay-smt\run-negative.ps1` 的 NEG-1：`neg/01_lock_break.js` 把 U1 换成 C8734 → `13_lock_check.js` 抛 `LOCK_VIOLATION`，流程终止、不出制造文件，报告落 `negatives/lock-broken-report.md`
+6. **三段校验 + 几何短路拦截 + 断言比对**：同一条命令的 NEG-2：PCB 上把 R1、R2 同封装摆到同一点 → `10_geom_check.js` 命中 **G4 焊盘重叠/粘连**（minClearance = −0.864 mm），报告落 `negatives/geom-short-report.md`；再对照 `report.json` 的三级校验与断言表
+7. **产物 + 三案例回归 + Git 提交推送**：打开 `outputs/.../manufacture` 与 `schematic.png`，跑 `pwsh -File .\scripts\run_all_cases.ps1 -IncludeNegative`（case01/02/03 + 负面测试 四项全 PASS），`git log` 后 `git push`
 
 视频文件名建议 `docs/demo-2027xxxx.mp4`，发布到 B 站/YouTube 后把链接补到本节末尾的“演示视频链接”处。
 
@@ -114,10 +114,10 @@ flowchart TD
 - [x] 三段校验第 2/3 级：原生 DRC（非结构性违规 0）+ 独立几何自检（0 问题、焊盘间距 0.244mm、强弱电 12.44mm）
 - [x] 制造文件导出：Gerber / 坐标 / BOM / 网表四件落盘（PDF 因单次 >180s 列为可选）
 - [ ] PCB 布线（本版只落封装与板框，无铜走线）
-- [x] 负面测试双场景：锁破坏（C8734）→ LOCK_VIOLATION 拦截、几何短路 → G6/G7 拦截，均不产出制造文件
+- [x] 负面测试双场景：锁破坏（U1 换 C8734）→ `13_lock_check.js` 抛 LOCK_VIOLATION 且不产出制造文件；几何短路（R1、R2 同封装重合）→ `10_geom_check.js` 命中 G4（−0.864 mm）
 - [x] case02 STM32F103C8T6 最小系统（20×30mm）：8 器件 / 62 焊盘 / 6 网络 / 11 断言全 PASS
 - [x] case03 555 呼吸灯（40×40mm，上限 50×50）：8 器件 / 22 焊盘 / 7 网络 / 11 断言全 PASS
-- [x] 通用脚本与三案例批量回归 scripts/run_all_cases.ps1 -IncludeNegative`r
+- [x] 通用脚本与三案例批量回归：`scripts/run_all_cases.ps1 -IncludeNegative`（7 个产物目录 + 负面测试一次跑完）
 - [ ] 录像（脚本见 docs/录像脚本.md）与 Git push
 
 
