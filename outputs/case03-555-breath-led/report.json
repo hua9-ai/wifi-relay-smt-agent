@@ -1,6 +1,6 @@
 {
   "case": "case03-555-breath-led",
-  "startedAt": "20261224_214149",
+  "startedAt": "20261224_221831",
   "stages": [
     {
       "stage": "00_bootstrap",
@@ -121,7 +121,7 @@
     "connected": true,
     "bridgeVersion": "4.1.128.eafc08c8",
     "versionMatch": true,
-    "resultChannel": true
+    "resultChannel": null
   },
-  "endedAt": "2026-12-24 21:42:41"
+  "endedAt": "2026-12-24 22:19:18"
 }

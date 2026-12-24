@@ -1,6 +1,6 @@
 {
   "case": "case02-stm32f103-20x30",
-  "startedAt": "20261224_214054",
+  "startedAt": "20261224_221738",
   "stages": [
     {
       "stage": "00_bootstrap",
@@ -121,7 +121,7 @@
     "connected": true,
     "bridgeVersion": "4.1.128.eafc08c8",
     "versionMatch": true,
-    "resultChannel": true
+    "resultChannel": null
   },
-  "endedAt": "2026-12-24 21:41:46"
+  "endedAt": "2026-12-24 22:18:29"
 }
