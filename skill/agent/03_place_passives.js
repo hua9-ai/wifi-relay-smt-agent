@@ -47,13 +47,26 @@ const pick = (list, spec) => {
   return (basic.length ? basic : cands)[0];
 };
 
+// 与 01_place.js 同一张图框安全区（A4 1170×825，标题栏在右下，避开 y>700）
+const FRAME = { minX: 20, minY: 20, maxX: 1150, maxY: 760 };
+// 标题栏在右下角（Title Block Position=3），实测占据 x>580 且 y<95 一带，任何器件都不许压上去
+const TITLE_BLOCK = { minX: 455, minY: 0, maxX: 1150, maxY: 190 };
+// 无源件按电气功能就近贴主器件，不另起一列到框外
+const LAYOUT = {
+  C1: { x: 200, y: 320 }, C2: { x: 340, y: 320 }, C3: { x: 240, y: 450 },
+  C5: { x: 340, y: 450 }, C6: { x: 60,  y: 580 }, R6: { x: 60,  y: 700 },
+  R1: { x: 820, y: 290 }, C4: { x: 500, y: 430 }, R4: { x: 660, y: 430 },
+  R8: { x: 820, y: 430 }, LED2: { x: 980, y: 430 },
+  R9: { x: 500, y: 590 }, R2: { x: 660, y: 590 }, R3: { x: 820, y: 590 },
+  R5: { x: 500, y: 680 }, R7: { x: 660, y: 680 }, LED1: { x: 820, y: 680 },
+};
+
 const placed = [], missing = [];
-let col = 0, row = 0;
-const ROW_START = 1060;   // 主器件占 400/620/840 三行，无源件从 1060 起排
 
 for (const p of PASSIVES) {
-  const x = 400 + col * 160, y = ROW_START + row * 220;
-  col++; if (col >= 5) { col = 0; row++; }
+  const lay = LAYOUT[p.d];
+  if (!lay) throw new Error('ASSERT_FAIL LAYOUT_MISSING ' + p.d);
+  const x = lay.x, y = lay.y;
 
   let hit = null;
   try {
@@ -95,8 +108,35 @@ const seen = {};
 for (const x of placed) { seen[x.d] = (seen[x.d] || 0) + 1; }
 for (const k in seen) if (seen[k] > 1) dupCode.push(k);
 
+// ---- 图框自检（覆盖全页 30 颗器件，不只看本次新增）----
+const allComps = await eda.sch_PrimitiveComponent.getAll().catch(() => []);
+const boxes = [];
+for (const c of allComps || []) {
+  const des = c.getState_Designator ? c.getState_Designator() : undefined;
+  const pid = c.getState_PrimitiveId ? c.getState_PrimitiveId() : undefined;
+  if (!des || !pid) continue;
+  const pins = await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(pid).catch(() => []);
+  const xs = (pins || []).map((q) => q.x).filter((v) => typeof v === 'number');
+  const ys = (pins || []).map((q) => q.y).filter((v) => typeof v === 'number');
+  if (!xs.length) continue;
+  boxes.push({ d: des, x1: Math.min(...xs) - 20, y1: Math.min(...ys) - 20, x2: Math.max(...xs) + 20, y2: Math.max(...ys) + 20 });
+}
+const outOfFrame = boxes.filter((b) => b.x1 < FRAME.minX || b.y1 < FRAME.minY || b.x2 > FRAME.maxX || b.y2 > FRAME.maxY);
+if (outOfFrame.length) throw new Error('ASSERT_FAIL SCH_OUT_OF_FRAME ' + JSON.stringify(outOfFrame.map((b) => ({ d: b.d, box: [b.x1, b.y1, b.x2, b.y2] }))));
+
+const onTitle = boxes.filter((b) => b.x1 < TITLE_BLOCK.maxX && b.x2 > TITLE_BLOCK.minX && b.y1 < TITLE_BLOCK.maxY && b.y2 > TITLE_BLOCK.minY);
+if (onTitle.length) throw new Error('ASSERT_FAIL SCH_TITLE_BLOCK_COVERED ' + JSON.stringify(onTitle.map((b) => ({ d: b.d, box: [b.x1, b.y1, b.x2, b.y2] }))));
+const overlaps = [];
+for (let i = 0; i < boxes.length; i++) {
+  for (let j = i + 1; j < boxes.length; j++) {
+    const a = boxes[i], b = boxes[j];
+    if (a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2) overlaps.push([a.d, b.d]);
+  }
+}
+if (overlaps.length) throw new Error('ASSERT_FAIL SCH_SYMBOL_OVERLAP ' + JSON.stringify(overlaps.slice(0, 8)));
+
 return {
-  stage: 'passives', ok: true,
+  stage: 'passives', ok: true, frameChecked: boxes.length, overlaps: 0,
   expected: EXPECT_NEW, placedCount: placed.length,
   dupDesignators: dupCode, placed,
 };

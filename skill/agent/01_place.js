@@ -59,12 +59,30 @@ const resolvePart = async (p) => {
   return { hit: null, via: 'none' };
 };
 
+// 图框（A4，单位 10mil）：Width=1170 / Height=825，标题栏在右下角（Title Block Position=3）。
+// 任何器件都必须落在框内、且不压标题栏 —— 安全区取 x 20..1150、y 20..700。
+// 布局按功能分段：AC 输入链一行 → 3V3 储能一行 → USB/串口一行 → MCU/光耦一行 → 驱动/指示一行。
+const FRAME = { minX: 20, minY: 20, maxX: 1150, maxY: 760 };
+// 标题栏在右下角（Title Block Position=3），实测占据 x>580 且 y<95 一带，任何器件都不许压上去
+const TITLE_BLOCK = { minX: 455, minY: 0, maxX: 1150, maxY: 190 };
+// 左区（x<455）不受标题栏限制：排 AC 输入与电源；右区（x≥455）必须整体高于 y=190
+const LAYOUT = {
+  J3:  { x: 60,  y: 60 },  F1: { x: 200, y: 60 },  RV1: { x: 340, y: 60 },
+  U5:  { x: 90,  y: 190 }, K1: { x: 200, y: 190 }, J2:  { x: 340, y: 190 },
+  U4:  { x: 90,  y: 320 }, U2: { x: 120, y: 450 }, Q1:  { x: 200, y: 580 },
+  D1:  { x: 340, y: 580 }, U1: { x: 500, y: 290 }, U3:  { x: 660, y: 290 },
+  J1:  { x: 980, y: 590 },
+};
+
 const placed = [], missing = [];
-let col = 0, row = 0;
 
 for (const p of PARTS) {
-  const x = 400 + col * 160, y = 400 + row * 220;
-  col++; if (col >= 5) { col = 0; row++; }
+  const lay = LAYOUT[p.d];
+  if (!lay) throw new Error('ASSERT_FAIL LAYOUT_MISSING ' + p.d);
+  const x = lay.x, y = lay.y;
+  if (x < FRAME.minX || x > FRAME.maxX || y < FRAME.minY || y > FRAME.maxY) {
+    throw new Error('ASSERT_FAIL LAYOUT_OUT_OF_FRAME ' + p.d + ' ' + x + ',' + y);
+  }
 
   const resolved = await resolvePart(p);
   if (!resolved.hit) { missing.push({ d: p.d, code: p.code, ref: p.ref, via: resolved.via }); continue; }
@@ -100,4 +118,29 @@ if (placed.length !== PARTS.length) {
 const wrongDes = placed.filter((x) => x.designatorAfter !== x.d);
 if (wrongDes.length) throw new Error('ASSERT_FAIL DESIGNATOR_NOT_APPLIED ' + JSON.stringify(wrongDes.map((x) => ({ d: x.d, got: x.designatorAfter }))));
 
-return { stage: 'place', ok: true, expected: PARTS.length, placedCount: placed.length, placed };
+// ---- 图框自检：每颗器件的引脚包围盒必须在安全区内，且图纸内不得互相压叠 ----
+const boxes = [];
+for (const x of placed) {
+  const pins = await eda.sch_PrimitiveComponent.getAllPinsByPrimitiveId(x.primitiveId).catch(() => []);
+  const xs = (pins || []).map((q) => q.x).filter((v) => typeof v === 'number');
+  const ys = (pins || []).map((q) => q.y).filter((v) => typeof v === 'number');
+  if (!xs.length) { boxes.push({ d: x.d, x1: x.x, y1: x.y, x2: x.x, y2: x.y, pins: 0 }); continue; }
+  // 引脚端点先扩 20 单位当作符号本体范围（引脚线在符号内，本体比端点框略大）
+  boxes.push({ d: x.d, x1: Math.min(...xs) - 20, y1: Math.min(...ys) - 20, x2: Math.max(...xs) + 20, y2: Math.max(...ys) + 20, pins: xs.length });
+}
+const outOfFrame = boxes.filter((b) => b.x1 < FRAME.minX || b.y1 < FRAME.minY || b.x2 > FRAME.maxX || b.y2 > FRAME.maxY);
+if (outOfFrame.length) throw new Error('ASSERT_FAIL SCH_OUT_OF_FRAME ' + JSON.stringify(outOfFrame.map((b) => ({ d: b.d, box: [b.x1, b.y1, b.x2, b.y2] }))));
+
+const onTitle = boxes.filter((b) => b.x1 < TITLE_BLOCK.maxX && b.x2 > TITLE_BLOCK.minX && b.y1 < TITLE_BLOCK.maxY && b.y2 > TITLE_BLOCK.minY);
+if (onTitle.length) throw new Error('ASSERT_FAIL SCH_TITLE_BLOCK_COVERED ' + JSON.stringify(onTitle.map((b) => ({ d: b.d, box: [b.x1, b.y1, b.x2, b.y2] }))));
+
+const overlaps = [];
+for (let i = 0; i < boxes.length; i++) {
+  for (let j = i + 1; j < boxes.length; j++) {
+    const a = boxes[i], b = boxes[j];
+    if (a.x1 < b.x2 && b.x1 < a.x2 && a.y1 < b.y2 && b.y1 < a.y2) overlaps.push([a.d, b.d]);
+  }
+}
+if (overlaps.length) throw new Error('ASSERT_FAIL SCH_SYMBOL_OVERLAP ' + JSON.stringify(overlaps.slice(0, 8)));
+
+return { stage: 'place', ok: true, expected: PARTS.length, placedCount: placed.length, frame: FRAME, overlaps: 0, placed };
