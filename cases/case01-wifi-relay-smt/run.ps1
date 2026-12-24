@@ -287,5 +287,10 @@ finally {
   if ($report.error) { $md += @('', '## 失败原因', '', '```', $report.error, '```') }
   $md | Set-Content -LiteralPath (Join-Path $OutDir 'report.md') -Encoding utf8
   Log "report.json / report.md -> $OutDir"
+  # 收尾：销毁本次 CLI 开的编辑器窗口，避免批量回归时窗口/renderer 泄漏把 EDA 拖死
+  if ($sid) {
+    try { Run-Lceda @('session', 'close', '--session', "$sid", '--destroy', 'true') | Out-Null; Log "session closed (destroy): $sid" }
+    catch { Log "session close 失败（忽略）: $($_.Exception.Message)" }
+  }
 }
 exit $exit

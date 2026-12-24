@@ -66,6 +66,7 @@ try {
   $sid = "$sid".Trim()
   if (-not $sid) { throw '未能取得 session id' }
   Log "session=$sid"
+  $sids = @("$sid")
 
   function Invoke-Stage([string]$codeFile, [string]$argsJson, [int]$timeoutSec = 180000) {
     return Run-Lceda @('invoke', '--session', $sid, '--code-file', $codeFile, '--timeout', "$timeoutSec", '--args', $argsJson)
@@ -121,6 +122,7 @@ try {
   $sid = "$sid".Trim()
   if (-not $sid) { throw 'N2 未能取得 session id' }
   Log "N2 session=$sid"
+  $sids += "$sid"
 
   $r = Invoke-Stage (Join-Path $RepoRoot 'skill\agent\00_bootstrap.js') ('{"project_name":"' + $proj2 + '"}')
   if (-not $r.ok) { throw 'N2 bootstrap 失败: ' + $r.json.error.message }
@@ -184,5 +186,12 @@ finally {
   if ($report.error) { $md += @('## 失败原因', '', '```', $report.error, '```') }
   $md | Set-Content -LiteralPath (Join-Path $OutDir 'negative-report.md') -Encoding utf8
   Log "negative-report.json / .md -> $OutDir"
+  # 收尾：销毁本次 CLI 开的所有编辑器窗口（N1/N2 各一个），避免 renderer 泄漏把 EDA 拖死
+  foreach ($s in @($sids)) {
+    if (-not $s) { continue }
+    try { Run-Lceda @('session', 'close', '--session', "$s", '--destroy', 'true') | Out-Null; Log "session closed (destroy): $s" }
+    catch { Log "session close 失败（忽略）: $($_.Exception.Message)" }
+  }
 }
 exit $exit
+
