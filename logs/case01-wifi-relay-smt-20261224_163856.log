@@ -1,0 +1,9 @@
+[2026-12-24 16:38:58.390] CLI> lceda-pro doctor
+[2026-12-24 16:38:58.408] OUT> | [1224/163857.705:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"endpoint":"JLCEDAPro81c78dfb","connected":true,"bridgeVersion":"4.1.128.eafc08c8","versionMatch":true,"resultChannel":true},"logs":[],"durationMs":7} |
+[2026-12-24 16:39:00.897] CLI> lceda-pro open
+[2026-12-24 16:39:00.905] OUT> | [1224/163859.304:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"sessionId":"e48a720b-d03c-47f7-a556-707fe8c5ccfd","renderId":8,"path":"","headless":false},"logs":[],"durationMs":739} |
+[2026-12-24 16:39:00.916] session=e48a720b-d03c-47f7-a556-707fe8c5ccfd
+[2026-12-24 16:39:05.274] CLI> lceda-pro invoke --session e48a720b-d03c-47f7-a556-707fe8c5ccfd --code-file D:\wifi-relay-smt-agent\skill\agent\00_bootstrap.js --timeout 180000 --args {"project_name":"wifi-relay-smt-case01"}
+[2026-12-24 16:39:05.282] OUT> | [1224/163902.120:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | EXECUTION_ERROR: ASSERT_FAIL CREATE_SCHEMATIC_FAILED {"projectUuid":"ee9bcc81a4f726b6be3ac50dbe03172e1ba4ce7064dbe480ef0b6f840b3f308b"} | {"ok":false,"error":{"code":"EXECUTION_ERROR","message":"ASSERT_FAIL CREATE_SCHEMATIC_FAILED {\"projectUuid\":\"ee9bcc81a4f726b6be3ac50dbe03172e1ba4ce7064dbe480ef0b6f840b3f308b\"}","cause":{"name":"Error"}}} |
+[2026-12-24 16:39:05.319] FAIL> stage 00_bootstrap.js 失败: ASSERT_FAIL CREATE_SCHEMATIC_FAILED {"projectUuid":"ee9bcc81a4f726b6be3ac50dbe03172e1ba4ce7064dbe480ef0b6f840b3f308b"}
+[2026-12-24 16:39:05.411] report.json / report.md -> D:\wifi-relay-smt-agent\outputs\case01-wifi-relay-smt

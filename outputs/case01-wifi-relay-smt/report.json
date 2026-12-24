@@ -1,0 +1,1164 @@
+{
+  "case": "case01-wifi-relay-smt",
+  "startedAt": "20261224_165124",
+  "cli": {
+    "endpoint": "JLCEDAPro81c78dfb",
+    "connected": true,
+    "bridgeVersion": "4.1.128.eafc08c8",
+    "versionMatch": true,
+    "resultChannel": true
+  },
+  "steps": [
+    {
+      "stage": "open",
+      "ok": true,
+      "session": "ed0f72e6-5798-4a4d-8607-0231d796cdb9"
+    },
+    {
+      "stage": "00_bootstrap.js",
+      "ok": true,
+      "value": {
+        "stage": "bootstrap",
+        "ok": true,
+        "projectUuid": "bef5f46bb2ba30d2ce49d506104d6a3be2cab9049f1c7c60ae7d2f33c5310370",
+        "projectNameUsed": "wifi-relay-smt-case01-20261224165131",
+        "friendlyNameUsed": "WiFi远程控制灯开关设置_SMT版 20261224165131",
+        "projectFriendlyName": "WiFi远程控制灯开关设置_SMT版 20261224165131",
+        "fileFormat": "eprj3",
+        "schematicUuid": "69e7ca7435e4ccc5",
+        "schematicName": "Schematic1",
+        "pageUuid": "84b0647e4e8fca4b",
+        "pageName": "P1",
+        "tabId": "84b0647e4e8fca4b@bef5f46bb2ba30d2ce49d506104d6a3be2cab9049f1c7c60ae7d2f33c5310370",
+        "docReady": true,
+        "projectPaths": [
+          "D:\\LCEDA-Pro\\projects",
+          "D:\\LCEDA-Pro\\example-projects"
+        ]
+      }
+    },
+    {
+      "stage": "01_place.js",
+      "ok": true,
+      "value": {
+        "stage": "place",
+        "ok": true,
+        "expected": 13,
+        "placedCount": 13,
+        "placed": [
+          {
+            "d": "U1",
+            "code": "C82891",
+            "ref": "ESP-12F",
+            "x": 400,
+            "y": 400,
+            "primitiveId": "6a4304e51bcc78ae",
+            "designator": "U?",
+            "name": "={Value}"
+          },
+          {
+            "d": "U2",
+            "code": "C84681",
+            "ref": "CH340C",
+            "x": 560,
+            "y": 400,
+            "primitiveId": "616d597c2d34d830",
+            "designator": "U?",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "U3",
+            "code": "C3025164",
+            "ref": "PC817C",
+            "x": 720,
+            "y": 400,
+            "primitiveId": "b6b06607a15583a5",
+            "designator": "U?",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "U4",
+            "code": "C6186",
+            "ref": "AMS1117-3.3",
+            "x": 880,
+            "y": 400,
+            "primitiveId": "3f0d51c92569c25e",
+            "designator": "U?",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "U5",
+            "code": "C55020127",
+            "ref": "HAW6-220S05B2",
+            "x": 1040,
+            "y": 400,
+            "primitiveId": "1e80ced8f721b6ba",
+            "designator": "U?",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "K1",
+            "code": "C35449",
+            "ref": "SRD-05VDC-SL-C",
+            "x": 400,
+            "y": 620,
+            "primitiveId": "af3ac8676504c88a",
+            "designator": "H?",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "Q1",
+            "code": "C2150",
+            "ref": "SS8050",
+            "x": 560,
+            "y": 620,
+            "primitiveId": "612a7bc063c33356",
+            "designator": "F?",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "J1",
+            "code": "C9900216560",
+            "ref": "Type-C-16P",
+            "x": 720,
+            "y": 620,
+            "primitiveId": "f26bb9d3e416dc05",
+            "designator": "USB?",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "J2",
+            "code": "C430594",
+            "ref": "DB129V-5.08-2P",
+            "x": 880,
+            "y": 620,
+            "primitiveId": "c8253173c7ae7d9f",
+            "designator": "U?",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "J3",
+            "code": "C430594",
+            "ref": "DB129V-5.08-2P",
+            "x": 1040,
+            "y": 620,
+            "primitiveId": "beea1fcc33751b37",
+            "designator": "U?",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "D1",
+            "code": "C3014005",
+            "ref": "SS14",
+            "x": 400,
+            "y": 840,
+            "primitiveId": "27f4ef53e27ef6dd",
+            "designator": "D?",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "F1",
+            "code": "C19712546",
+            "ref": "SCT6125 T1A/250V",
+            "x": 560,
+            "y": 840,
+            "primitiveId": "255232031209816f",
+            "designator": "U?",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "RV1",
+            "code": "C49072860",
+            "ref": "07D471K",
+            "x": 720,
+            "y": 840,
+            "primitiveId": "04ac1c5bb8260f58",
+            "designator": "R?",
+            "name": "={Value}"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "02_pinmap.js",
+      "ok": true,
+      "value": {
+        "stage": "pinmap",
+        "ok": true,
+        "componentCount": 14,
+        "componentsWithPins": 13,
+        "anomalies": [
+          {
+            "primitiveId": "0c6ef46f1262d5f0",
+            "designator": "",
+            "name": "",
+            "reason": "pinCount=0"
+          }
+        ],
+        "pinmap": [
+          {
+            "designator": "U?",
+            "name": "={Value}",
+            "primitiveId": "6a4304e51bcc78ae",
+            "pinCount": 22,
+            "pins": [
+              {
+                "number": "1",
+                "name": "RST",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "ADC",
+                "type": "Undefined"
+              },
+              {
+                "number": "3",
+                "name": "EN",
+                "type": "Undefined"
+              },
+              {
+                "number": "4",
+                "name": "GPIO16",
+                "type": "Undefined"
+              },
+              {
+                "number": "5",
+                "name": "GPIO14",
+                "type": "Undefined"
+              },
+              {
+                "number": "6",
+                "name": "GPIO12",
+                "type": "Undefined"
+              },
+              {
+                "number": "7",
+                "name": "GPIO13",
+                "type": "Undefined"
+              },
+              {
+                "number": "8",
+                "name": "VCC",
+                "type": "Undefined"
+              },
+              {
+                "number": "9",
+                "name": "GND",
+                "type": "Undefined"
+              },
+              {
+                "number": "10",
+                "name": "GPIO15",
+                "type": "Undefined"
+              },
+              {
+                "number": "11",
+                "name": "GPIO2",
+                "type": "Undefined"
+              },
+              {
+                "number": "12",
+                "name": "GPIO0",
+                "type": "Undefined"
+              },
+              {
+                "number": "13",
+                "name": "GPIO4",
+                "type": "Undefined"
+              },
+              {
+                "number": "14",
+                "name": "GPIO5",
+                "type": "Undefined"
+              },
+              {
+                "number": "15",
+                "name": "RXD0",
+                "type": "Undefined"
+              },
+              {
+                "number": "16",
+                "name": "TXD0",
+                "type": "Undefined"
+              },
+              {
+                "number": "17",
+                "name": "CS0",
+                "type": "Undefined"
+              },
+              {
+                "number": "18",
+                "name": "MISO",
+                "type": "Undefined"
+              },
+              {
+                "number": "19",
+                "name": "GPIO9",
+                "type": "Undefined"
+              },
+              {
+                "number": "20",
+                "name": "GPIO10",
+                "type": "Undefined"
+              },
+              {
+                "number": "21",
+                "name": "MOSI",
+                "type": "Undefined"
+              },
+              {
+                "number": "22",
+                "name": "SCLK",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "U?",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "616d597c2d34d830",
+            "pinCount": 16,
+            "pins": [
+              {
+                "number": "1",
+                "name": "GND",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "TXD",
+                "type": "Undefined"
+              },
+              {
+                "number": "3",
+                "name": "RXD",
+                "type": "Undefined"
+              },
+              {
+                "number": "4",
+                "name": "V3",
+                "type": "Undefined"
+              },
+              {
+                "number": "5",
+                "name": "D+",
+                "type": "Undefined"
+              },
+              {
+                "number": "6",
+                "name": "D-",
+                "type": "Undefined"
+              },
+              {
+                "number": "7",
+                "name": "NC.",
+                "type": "Undefined"
+              },
+              {
+                "number": "8",
+                "name": "OUT#",
+                "type": "Undefined"
+              },
+              {
+                "number": "9",
+                "name": "CTS#",
+                "type": "Undefined"
+              },
+              {
+                "number": "10",
+                "name": "DSR#",
+                "type": "Undefined"
+              },
+              {
+                "number": "11",
+                "name": "RI#",
+                "type": "Undefined"
+              },
+              {
+                "number": "12",
+                "name": "DCD#",
+                "type": "Undefined"
+              },
+              {
+                "number": "13",
+                "name": "DTR#",
+                "type": "Undefined"
+              },
+              {
+                "number": "14",
+                "name": "RTS#",
+                "type": "Undefined"
+              },
+              {
+                "number": "15",
+                "name": "R232",
+                "type": "Undefined"
+              },
+              {
+                "number": "16",
+                "name": "VCC",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "U?",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "b6b06607a15583a5",
+            "pinCount": 4,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "3",
+                "name": "3",
+                "type": "Undefined"
+              },
+              {
+                "number": "4",
+                "name": "4",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "U?",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "3f0d51c92569c25e",
+            "pinCount": 4,
+            "pins": [
+              {
+                "number": "1",
+                "name": "GND",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "VOUT",
+                "type": "Undefined"
+              },
+              {
+                "number": "3",
+                "name": "VIN",
+                "type": "Undefined"
+              },
+              {
+                "number": "4",
+                "name": "VOUT",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "U?",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "1e80ced8f721b6ba",
+            "pinCount": 4,
+            "pins": [
+              {
+                "number": "5",
+                "name": "-VO",
+                "type": "Undefined"
+              },
+              {
+                "number": "3",
+                "name": "+VO",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "ACN",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "ACL",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "H?",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "af3ac8676504c88a",
+            "pinCount": 70,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "70",
+                "name": "70",
+                "type": "Undefined"
+              },
+              {
+                "number": "3",
+                "name": "3",
+                "type": "Undefined"
+              },
+              {
+                "number": "68",
+                "name": "68",
+                "type": "Undefined"
+              },
+              {
+                "number": "5",
+                "name": "5",
+                "type": "Undefined"
+              },
+              {
+                "number": "66",
+                "name": "66",
+                "type": "Undefined"
+              },
+              {
+                "number": "7",
+                "name": "7",
+                "type": "Undefined"
+              },
+              {
+                "number": "64",
+                "name": "64",
+                "type": "Undefined"
+              },
+              {
+                "number": "9",
+                "name": "9",
+                "type": "Undefined"
+              },
+              {
+                "number": "62",
+                "name": "62",
+                "type": "Undefined"
+              },
+              {
+                "number": "11",
+                "name": "11",
+                "type": "Undefined"
+              },
+              {
+                "number": "60",
+                "name": "60",
+                "type": "Undefined"
+              },
+              {
+                "number": "13",
+                "name": "13",
+                "type": "Undefined"
+              },
+              {
+                "number": "58",
+                "name": "58",
+                "type": "Undefined"
+              },
+              {
+                "number": "15",
+                "name": "15",
+                "type": "Undefined"
+              },
+              {
+                "number": "56",
+                "name": "56",
+                "type": "Undefined"
+              },
+              {
+                "number": "17",
+                "name": "17",
+                "type": "Undefined"
+              },
+              {
+                "number": "54",
+                "name": "54",
+                "type": "Undefined"
+              },
+              {
+                "number": "19",
+                "name": "19",
+                "type": "Undefined"
+              },
+              {
+                "number": "52",
+                "name": "52",
+                "type": "Undefined"
+              },
+              {
+                "number": "21",
+                "name": "21",
+                "type": "Undefined"
+              },
+              {
+                "number": "50",
+                "name": "50",
+                "type": "Undefined"
+              },
+              {
+                "number": "23",
+                "name": "23",
+                "type": "Undefined"
+              },
+              {
+                "number": "48",
+                "name": "48",
+                "type": "Undefined"
+              },
+              {
+                "number": "25",
+                "name": "25",
+                "type": "Undefined"
+              },
+              {
+                "number": "46",
+                "name": "46",
+                "type": "Undefined"
+              },
+              {
+                "number": "27",
+                "name": "27",
+                "type": "Undefined"
+              },
+              {
+                "number": "44",
+                "name": "44",
+                "type": "Undefined"
+              },
+              {
+                "number": "29",
+                "name": "29",
+                "type": "Undefined"
+              },
+              {
+                "number": "42",
+                "name": "42",
+                "type": "Undefined"
+              },
+              {
+                "number": "31",
+                "name": "31",
+                "type": "Undefined"
+              },
+              {
+                "number": "40",
+                "name": "40",
+                "type": "Undefined"
+              },
+              {
+                "number": "33",
+                "name": "33",
+                "type": "Undefined"
+              },
+              {
+                "number": "38",
+                "name": "38",
+                "type": "Undefined"
+              },
+              {
+                "number": "35",
+                "name": "35",
+                "type": "Undefined"
+              },
+              {
+                "number": "36",
+                "name": "36",
+                "type": "Undefined"
+              },
+              {
+                "number": "37",
+                "name": "37",
+                "type": "Undefined"
+              },
+              {
+                "number": "34",
+                "name": "34",
+                "type": "Undefined"
+              },
+              {
+                "number": "39",
+                "name": "39",
+                "type": "Undefined"
+              },
+              {
+                "number": "32",
+                "name": "32",
+                "type": "Undefined"
+              },
+              {
+                "number": "41",
+                "name": "41",
+                "type": "Undefined"
+              },
+              {
+                "number": "30",
+                "name": "30",
+                "type": "Undefined"
+              },
+              {
+                "number": "43",
+                "name": "43",
+                "type": "Undefined"
+              },
+              {
+                "number": "28",
+                "name": "28",
+                "type": "Undefined"
+              },
+              {
+                "number": "45",
+                "name": "45",
+                "type": "Undefined"
+              },
+              {
+                "number": "26",
+                "name": "26",
+                "type": "Undefined"
+              },
+              {
+                "number": "47",
+                "name": "47",
+                "type": "Undefined"
+              },
+              {
+                "number": "24",
+                "name": "24",
+                "type": "Undefined"
+              },
+              {
+                "number": "49",
+                "name": "49",
+                "type": "Undefined"
+              },
+              {
+                "number": "22",
+                "name": "22",
+                "type": "Undefined"
+              },
+              {
+                "number": "51",
+                "name": "51",
+                "type": "Undefined"
+              },
+              {
+                "number": "20",
+                "name": "20",
+                "type": "Undefined"
+              },
+              {
+                "number": "53",
+                "name": "53",
+                "type": "Undefined"
+              },
+              {
+                "number": "18",
+                "name": "18",
+                "type": "Undefined"
+              },
+              {
+                "number": "55",
+                "name": "55",
+                "type": "Undefined"
+              },
+              {
+                "number": "16",
+                "name": "16",
+                "type": "Undefined"
+              },
+              {
+                "number": "57",
+                "name": "57",
+                "type": "Undefined"
+              },
+              {
+                "number": "14",
+                "name": "14",
+                "type": "Undefined"
+              },
+              {
+                "number": "59",
+                "name": "59",
+                "type": "Undefined"
+              },
+              {
+                "number": "12",
+                "name": "12",
+                "type": "Undefined"
+              },
+              {
+                "number": "61",
+                "name": "61",
+                "type": "Undefined"
+              },
+              {
+                "number": "10",
+                "name": "10",
+                "type": "Undefined"
+              },
+              {
+                "number": "63",
+                "name": "63",
+                "type": "Undefined"
+              },
+              {
+                "number": "8",
+                "name": "8",
+                "type": "Undefined"
+              },
+              {
+                "number": "65",
+                "name": "65",
+                "type": "Undefined"
+              },
+              {
+                "number": "6",
+                "name": "6",
+                "type": "Undefined"
+              },
+              {
+                "number": "67",
+                "name": "67",
+                "type": "Undefined"
+              },
+              {
+                "number": "4",
+                "name": "4",
+                "type": "Undefined"
+              },
+              {
+                "number": "69",
+                "name": "69",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "F?",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "612a7bc063c33356",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "USB?",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "f26bb9d3e416dc05",
+            "pinCount": 16,
+            "pins": [
+              {
+                "number": "3",
+                "name": "3",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "4",
+                "name": "4",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "B8",
+                "name": "SBU2",
+                "type": "Undefined"
+              },
+              {
+                "number": "B7",
+                "name": "DN2",
+                "type": "Undefined"
+              },
+              {
+                "number": "B6",
+                "name": "DP2",
+                "type": "Undefined"
+              },
+              {
+                "number": "B5",
+                "name": "CC2",
+                "type": "Undefined"
+              },
+              {
+                "number": "A8",
+                "name": "SBU1",
+                "type": "Undefined"
+              },
+              {
+                "number": "A7",
+                "name": "DN1",
+                "type": "Undefined"
+              },
+              {
+                "number": "A6",
+                "name": "DP1",
+                "type": "Undefined"
+              },
+              {
+                "number": "A5",
+                "name": "CC1",
+                "type": "Undefined"
+              },
+              {
+                "number": "B1A12",
+                "name": "GND",
+                "type": "Undefined"
+              },
+              {
+                "number": "B4A9",
+                "name": "VBUS",
+                "type": "Undefined"
+              },
+              {
+                "number": "A4B9",
+                "name": "VBUS",
+                "type": "Undefined"
+              },
+              {
+                "number": "A1B12",
+                "name": "GND",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "U?",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "c8253173c7ae7d9f",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "U?",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "beea1fcc33751b37",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "D?",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "27f4ef53e27ef6dd",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "A",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "K",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "U?",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "255232031209816f",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R?",
+            "name": "={Value}",
+            "primitiveId": "04ac1c5bb8260f58",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "format-validate",
+      "ok": true,
+      "fileCount": 3,
+      "files": [
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261224165131\\pcb\\PCB1.epcb2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "PCB 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 0,
+              "docUuid": "bae31bea8a610d5f",
+              "docType": "PCB"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.board=\"867c0a4a1fc8f481\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "board",
+              "value": "867c0a4a1fc8f481",
+              "docIndex": 0,
+              "docUuid": "bae31bea8a610d5f",
+              "docType": "PCB",
+              "recordIndex": 1,
+              "fileLine": 2,
+              "offset": 191,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261224165131\\sch\\Schematic1\\P1.esch2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "SCH_PAGE 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 3,
+              "docUuid": "84b0647e4e8fca4b",
+              "docType": "SCH_PAGE"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.schematic=\"69e7ca7435e4ccc5\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "schematic",
+              "value": "69e7ca7435e4ccc5",
+              "docIndex": 3,
+              "docUuid": "84b0647e4e8fca4b",
+              "docType": "SCH_PAGE",
+              "recordIndex": 56,
+              "fileLine": 57,
+              "offset": 65709,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261224165131\\sch\\Schematic1_1\\P1.esch2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "SCH_PAGE 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 3,
+              "docUuid": "f3b784a1f941ec5a",
+              "docType": "SCH_PAGE"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.schematic=\"9c1e37417b6d5674\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "schematic",
+              "value": "9c1e37417b6d5674",
+              "docIndex": 3,
+              "docUuid": "f3b784a1f941ec5a",
+              "docType": "SCH_PAGE",
+              "recordIndex": 56,
+              "fileLine": 57,
+              "offset": 65709,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "assert",
+      "ok": true,
+      "items": [
+        {
+          "metric": "componentsWithPins",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        },
+        {
+          "metric": "placedPrimaryParts",
+          "expected": 13,
+          "actual": 13,
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "verdict": "PASS",
+  "endedAt": "2026-12-24 16:52:05"
+}
