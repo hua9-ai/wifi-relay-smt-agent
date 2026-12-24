@@ -2,6 +2,8 @@
 .tmp-*
 *.tmp
 *.zip
+# 例外：制造文件里的 Gerber 压缩包是评审证据，必须提交
+!outputs/**/manufacture/gerber.zip
 Thumbs.db
 desktop.ini
 .DS_Store
