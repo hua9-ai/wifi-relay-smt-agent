@@ -1,9 +1,9 @@
 # case01 运行报告
 
 - 结论：**PASS**
-- 开始：20261224_192947
-- 结束：2026-12-24 19:33:22
-- 终端日志：`logs\case01-wifi-relay-smt-20261224_192947.log`
+- 开始：20261224_201131
+- 结束：2026-12-24 20:14:24
+- 终端日志：`logs\case01-wifi-relay-smt-20261224_201131.log`
 
 ## 步骤
 
@@ -20,6 +20,7 @@
 - 09_drc.js — PASS
 - 10_geom_check.js — PASS
 - 11_export.js — PASS
+- 12_sch_png.js — PASS
 - format-validate — PASS
 - assert — PASS
 - assert-netlist — PASS
