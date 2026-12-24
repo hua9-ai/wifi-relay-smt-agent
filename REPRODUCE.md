@@ -77,6 +77,7 @@ lceda-pro format validate --file <工程目录>\xxx.esch2 --fail-on-problem
 | `CLI 未返回 JSON 信封` | 参数非法，或没走管道 | 检查命令拼写；确认 `\| Out-String` |
 | `ASSERT_FAIL CREATE_PROJECT_FAILED` | 友好名/工程名重名 | 换名，或让脚本自动加时间戳后缀 |
 | `ASSERT_FAIL LIB_NOT_FOUND` | 料号在库里搜不到 | 用 `lib_Device.search` 按器件名找同名器件，取其 `supplierId` 回填 BOM（如 Type-C 16P → `C9900216560`） |
+| 器件落位但不是要的料 | `lib_Device.search` 是**模糊搜索**：`C35449` 首条命中是 70 脚排针（`C6069852`），不是继电器 | `01_place.js` 已改为 `getByLcscIds` 精确取件 + `supplierId` 逐件复核，错料直接 `ASSERT_FAIL PART_CODE_MISMATCH` |
 | `ASSERT_FAIL COMPONENT_COUNT` | 图页器件数不符 | 看 `report.json` 里 `anomalies`（0 引脚图元）后再判断 |
 | `format validate` 报行号 | 生成的源文件字段缺失 | 按 hint 修对应字段后重跑 |
 | `invoke` 返回 `ok:false` | 代码抛错 | 看 `logs\*.log` 里的 `ASSERT_FAIL` 码 |
