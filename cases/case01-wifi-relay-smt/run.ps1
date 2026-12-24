@@ -66,7 +66,7 @@ try {
   $report.steps += [ordered]@{ stage = 'open'; ok = $true; session = "$sid" }
 
   # ---- 2 阶段脚本（先落 13 颗主器件，再补 17 颗无源件，最后统一导出引脚表）----
-  $stages = @('00_bootstrap.js', '01_place.js', '03_place_passives.js', '02_pinmap.js', '04_netlist.js', '05_connect.js', '06_pcb_init.js', '07_pcb_place.js', '08_pcb_outline.js', '09_drc.js', '10_geom_check.js', '11_export.js')
+  $stages = @('00_bootstrap.js', '01_place.js', '03_place_passives.js', '02_pinmap.js', '04_netlist.js', '05_connect.js', '06_pcb_init.js', '07_pcb_place.js', '08_pcb_outline.js', '09_drc.js', '10_geom_check.js', '11_export.js', '12_sch_png.js')
   $pinmap = $null
   $netlist = $null
   foreach ($s in $stages) {
