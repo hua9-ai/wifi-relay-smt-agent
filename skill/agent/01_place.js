@@ -10,7 +10,7 @@ const PARTS = [
   { d: 'U5',  code: 'C55020127', ref: 'HAW6-220S05B2' },
   { d: 'K1',  code: 'C35449',    ref: 'SRD-05VDC-SL-C' },
   { d: 'Q1',  code: 'C2150',     ref: 'SS8050' },
-  { d: 'J1',  code: 'C55035117', ref: 'Type-C-16P' },
+  { d: 'J1',  code: 'C9900216560', ref: 'Type-C-16P', q: 'TYPE-C-16P' },   // USB-C-SMD_GT-USB-7010E 卧贴 16P，本地库命中实测
   { d: 'J2',  code: 'C430594',   ref: 'DB129V-5.08-2P' },
   { d: 'J3',  code: 'C430594',   ref: 'DB129V-5.08-2P' },
   { d: 'D1',  code: 'C3014005',  ref: 'SS14' },
@@ -27,7 +27,8 @@ for (const p of PARTS) {
 
   let hit = null;
   try {
-    const list = await eda.lib_Device.search(p.code);
+    let list = await eda.lib_Device.search(p.code);
+    if ((!list || !list.length) && p.q) list = await eda.lib_Device.search(p.q);   // 料号检索不到时按器件名兜底
     hit = (list && list.length) ? list[0] : null;
   } catch (e) { console.log('[place] search-fail ' + p.code + ': ' + String(e)); }
   if (!hit) { missing.push(p); continue; }
