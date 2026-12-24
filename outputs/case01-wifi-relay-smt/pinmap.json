@@ -5,7 +5,7 @@
   "componentsWithPins": 13,
   "anomalies": [
     {
-      "primitiveId": "0c6ef46f1262d5f0",
+      "primitiveId": "999856a23872e7ea",
       "designator": "",
       "name": "",
       "reason": "pinCount=0"
@@ -15,7 +15,7 @@
     {
       "designator": "U?",
       "name": "={Value}",
-      "primitiveId": "6a4304e51bcc78ae",
+      "primitiveId": "e61394526e82c9f7",
       "pinCount": 22,
       "pins": [
         {
@@ -133,7 +133,7 @@
     {
       "designator": "U?",
       "name": "={Manufacturer Part}",
-      "primitiveId": "616d597c2d34d830",
+      "primitiveId": "8e6a6f3768d29e4c",
       "pinCount": 16,
       "pins": [
         {
@@ -221,7 +221,7 @@
     {
       "designator": "U?",
       "name": "={Manufacturer Part}",
-      "primitiveId": "b6b06607a15583a5",
+      "primitiveId": "cf752a178c446cbf",
       "pinCount": 4,
       "pins": [
         {
@@ -249,7 +249,7 @@
     {
       "designator": "U?",
       "name": "={Manufacturer Part}",
-      "primitiveId": "3f0d51c92569c25e",
+      "primitiveId": "8f4ad5694e8f89d5",
       "pinCount": 4,
       "pins": [
         {
@@ -277,7 +277,7 @@
     {
       "designator": "U?",
       "name": "={Manufacturer Part}",
-      "primitiveId": "1e80ced8f721b6ba",
+      "primitiveId": "a415fe773e991720",
       "pinCount": 4,
       "pins": [
         {
@@ -303,377 +303,57 @@
       ]
     },
     {
-      "designator": "H?",
+      "designator": "RLY?",
       "name": "={Manufacturer Part}",
-      "primitiveId": "af3ac8676504c88a",
-      "pinCount": 70,
+      "primitiveId": "27f7a1a27205b3ba",
+      "pinCount": 5,
       "pins": [
         {
           "number": "1",
           "name": "1",
-          "type": "Undefined"
+          "type": "IN"
         },
         {
-          "number": "70",
-          "name": "70",
-          "type": "Undefined"
+          "number": "2",
+          "name": "2",
+          "type": "IN"
         },
         {
           "number": "3",
           "name": "3",
-          "type": "Undefined"
-        },
-        {
-          "number": "68",
-          "name": "68",
-          "type": "Undefined"
-        },
-        {
-          "number": "5",
-          "name": "5",
-          "type": "Undefined"
-        },
-        {
-          "number": "66",
-          "name": "66",
-          "type": "Undefined"
-        },
-        {
-          "number": "7",
-          "name": "7",
-          "type": "Undefined"
-        },
-        {
-          "number": "64",
-          "name": "64",
-          "type": "Undefined"
-        },
-        {
-          "number": "9",
-          "name": "9",
-          "type": "Undefined"
-        },
-        {
-          "number": "62",
-          "name": "62",
-          "type": "Undefined"
-        },
-        {
-          "number": "11",
-          "name": "11",
-          "type": "Undefined"
-        },
-        {
-          "number": "60",
-          "name": "60",
-          "type": "Undefined"
-        },
-        {
-          "number": "13",
-          "name": "13",
-          "type": "Undefined"
-        },
-        {
-          "number": "58",
-          "name": "58",
-          "type": "Undefined"
-        },
-        {
-          "number": "15",
-          "name": "15",
-          "type": "Undefined"
-        },
-        {
-          "number": "56",
-          "name": "56",
-          "type": "Undefined"
-        },
-        {
-          "number": "17",
-          "name": "17",
-          "type": "Undefined"
-        },
-        {
-          "number": "54",
-          "name": "54",
-          "type": "Undefined"
-        },
-        {
-          "number": "19",
-          "name": "19",
-          "type": "Undefined"
-        },
-        {
-          "number": "52",
-          "name": "52",
-          "type": "Undefined"
-        },
-        {
-          "number": "21",
-          "name": "21",
-          "type": "Undefined"
-        },
-        {
-          "number": "50",
-          "name": "50",
-          "type": "Undefined"
-        },
-        {
-          "number": "23",
-          "name": "23",
-          "type": "Undefined"
-        },
-        {
-          "number": "48",
-          "name": "48",
-          "type": "Undefined"
-        },
-        {
-          "number": "25",
-          "name": "25",
-          "type": "Undefined"
-        },
-        {
-          "number": "46",
-          "name": "46",
-          "type": "Undefined"
-        },
-        {
-          "number": "27",
-          "name": "27",
-          "type": "Undefined"
-        },
-        {
-          "number": "44",
-          "name": "44",
-          "type": "Undefined"
-        },
-        {
-          "number": "29",
-          "name": "29",
-          "type": "Undefined"
-        },
-        {
-          "number": "42",
-          "name": "42",
-          "type": "Undefined"
-        },
-        {
-          "number": "31",
-          "name": "31",
-          "type": "Undefined"
-        },
-        {
-          "number": "40",
-          "name": "40",
-          "type": "Undefined"
-        },
-        {
-          "number": "33",
-          "name": "33",
-          "type": "Undefined"
-        },
-        {
-          "number": "38",
-          "name": "38",
-          "type": "Undefined"
-        },
-        {
-          "number": "35",
-          "name": "35",
-          "type": "Undefined"
-        },
-        {
-          "number": "36",
-          "name": "36",
-          "type": "Undefined"
-        },
-        {
-          "number": "37",
-          "name": "37",
-          "type": "Undefined"
-        },
-        {
-          "number": "34",
-          "name": "34",
-          "type": "Undefined"
-        },
-        {
-          "number": "39",
-          "name": "39",
-          "type": "Undefined"
-        },
-        {
-          "number": "32",
-          "name": "32",
-          "type": "Undefined"
-        },
-        {
-          "number": "41",
-          "name": "41",
-          "type": "Undefined"
-        },
-        {
-          "number": "30",
-          "name": "30",
-          "type": "Undefined"
-        },
-        {
-          "number": "43",
-          "name": "43",
-          "type": "Undefined"
-        },
-        {
-          "number": "28",
-          "name": "28",
-          "type": "Undefined"
-        },
-        {
-          "number": "45",
-          "name": "45",
-          "type": "Undefined"
-        },
-        {
-          "number": "26",
-          "name": "26",
-          "type": "Undefined"
-        },
-        {
-          "number": "47",
-          "name": "47",
-          "type": "Undefined"
-        },
-        {
-          "number": "24",
-          "name": "24",
-          "type": "Undefined"
-        },
-        {
-          "number": "49",
-          "name": "49",
-          "type": "Undefined"
-        },
-        {
-          "number": "22",
-          "name": "22",
-          "type": "Undefined"
-        },
-        {
-          "number": "51",
-          "name": "51",
-          "type": "Undefined"
-        },
-        {
-          "number": "20",
-          "name": "20",
-          "type": "Undefined"
-        },
-        {
-          "number": "53",
-          "name": "53",
-          "type": "Undefined"
-        },
-        {
-          "number": "18",
-          "name": "18",
-          "type": "Undefined"
-        },
-        {
-          "number": "55",
-          "name": "55",
-          "type": "Undefined"
-        },
-        {
-          "number": "16",
-          "name": "16",
-          "type": "Undefined"
-        },
-        {
-          "number": "57",
-          "name": "57",
-          "type": "Undefined"
-        },
-        {
-          "number": "14",
-          "name": "14",
-          "type": "Undefined"
-        },
-        {
-          "number": "59",
-          "name": "59",
-          "type": "Undefined"
-        },
-        {
-          "number": "12",
-          "name": "12",
-          "type": "Undefined"
-        },
-        {
-          "number": "61",
-          "name": "61",
-          "type": "Undefined"
-        },
-        {
-          "number": "10",
-          "name": "10",
-          "type": "Undefined"
-        },
-        {
-          "number": "63",
-          "name": "63",
-          "type": "Undefined"
-        },
-        {
-          "number": "8",
-          "name": "8",
-          "type": "Undefined"
-        },
-        {
-          "number": "65",
-          "name": "65",
-          "type": "Undefined"
-        },
-        {
-          "number": "6",
-          "name": "6",
-          "type": "Undefined"
-        },
-        {
-          "number": "67",
-          "name": "67",
-          "type": "Undefined"
+          "type": "IN"
         },
         {
           "number": "4",
           "name": "4",
-          "type": "Undefined"
+          "type": "IN"
         },
         {
-          "number": "69",
-          "name": "69",
-          "type": "Undefined"
-        },
-        {
-          "number": "2",
-          "name": "2",
-          "type": "Undefined"
+          "number": "5",
+          "name": "5",
+          "type": "IN"
         }
       ]
     },
     {
-      "designator": "F?",
+      "designator": "Q?",
       "name": "={Manufacturer Part}",
-      "primitiveId": "612a7bc063c33356",
-      "pinCount": 2,
+      "primitiveId": "c56bc2c0c5042e7f",
+      "pinCount": 3,
       "pins": [
         {
-          "number": "2",
-          "name": "2",
+          "number": "3",
+          "name": "C",
           "type": "Undefined"
         },
         {
           "number": "1",
-          "name": "1",
+          "name": "B",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "E",
           "type": "Undefined"
         }
       ]
@@ -681,7 +361,7 @@
     {
       "designator": "USB?",
       "name": "={Manufacturer Part}",
-      "primitiveId": "f26bb9d3e416dc05",
+      "primitiveId": "ad6837da44027020",
       "pinCount": 16,
       "pins": [
         {
@@ -769,7 +449,7 @@
     {
       "designator": "U?",
       "name": "={Manufacturer Part}",
-      "primitiveId": "c8253173c7ae7d9f",
+      "primitiveId": "1ea4d0103dc76e8c",
       "pinCount": 2,
       "pins": [
         {
@@ -787,7 +467,7 @@
     {
       "designator": "U?",
       "name": "={Manufacturer Part}",
-      "primitiveId": "beea1fcc33751b37",
+      "primitiveId": "cc03a30fdb19d0df",
       "pinCount": 2,
       "pins": [
         {
@@ -805,7 +485,7 @@
     {
       "designator": "D?",
       "name": "={Manufacturer Part}",
-      "primitiveId": "27f4ef53e27ef6dd",
+      "primitiveId": "52a6b31279ade874",
       "pinCount": 2,
       "pins": [
         {
@@ -823,7 +503,7 @@
     {
       "designator": "U?",
       "name": "={Manufacturer Part}",
-      "primitiveId": "255232031209816f",
+      "primitiveId": "037976a317b651b5",
       "pinCount": 2,
       "pins": [
         {
@@ -841,7 +521,7 @@
     {
       "designator": "R?",
       "name": "={Value}",
-      "primitiveId": "04ac1c5bb8260f58",
+      "primitiveId": "be98bb6d424f30a2",
       "pinCount": 2,
       "pins": [
         {
