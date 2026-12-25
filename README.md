@@ -96,11 +96,16 @@ flowchart TD
 
 视频文件名建议 `docs/demo-2027xxxx.mp4`，发布到 B 站/YouTube 后把链接补到本节末尾的“演示视频链接”处。
 
-**演示视频链接**：第一支已录（布线阶段 · 2026-12-25，时长 33 秒）——
-`outputs/demo/D3-demo-case01-routing-20261225.mp4`
-https://github.com/hua9-ai/wifi-relay-smt-agent/blob/main/outputs/demo/D3-demo-case01-routing-20261225.mp4
+**演示视频链接**（2026-12-25 实录，两支）：
 
-这一支覆盖：仓库提交历史 → `36_route_audit.js` 独立几何审计实时输出（verdict=PASS、飞线 0、穿槽 0、天线 0、强弱电 8.231mm）→ A6 隔离模型（两条局部铣槽）说明 → 负面测试拦截结论 → 验收表 C4/C5/C7/C8 机器量化断言。上面 1~7 段的完整走查脚本仍按 `docs/录像脚本.md` 执行，可自行补录。
+1. **全流程走查（7 段齐全，3 分 45 秒）** —— `outputs/demo/D3-demo-full-20261225.mp4`
+   https://github.com/hua9-ai/wifi-relay-smt-agent/blob/main/outputs/demo/D3-demo-full-20261225.mp4
+   段 1 仓库结构与提交历史 → 段 2 需求/立项稿/33 条约束锁/带料号 BOM/脚本序号 → 段 3 `13_lock_check.js` 抛错点 → 段 4 **真跑** `run.ps1`（22 步，结尾 `verdict=PASS steps=22 asserts=18 failed=0`）→ 段 5 **真跑** `run-negative.ps1`（`negative verdict=PASS` + 锁破坏明细行）→ 段 6 几何短路 G4 / `-0.864mm` + `report.json` 18 条断言 → 段 7 制造文件、5/5 全量回归汇总、A6 布线审计（8.231mm）、`git log`/`git status`。
+2. **布线阶段特写（33 秒）** —— `outputs/demo/D3-demo-case01-routing-20261225.mp4`
+   https://github.com/hua9-ai/wifi-relay-smt-agent/blob/main/outputs/demo/D3-demo-case01-routing-20261225.mp4
+   开头 10 秒是 EDA 板面（整板 100×70、U5 竖槽 + K1 横槽、269 条走线），随后 `36_route_audit.js` 实时输出 verdict=PASS / 飞线 0 / 穿槽 0 / 天线 0 / 强弱电 8.231mm。
+
+两支都由 `scripts/demo_full.ps1`、`scripts/demo.ps1` 现场驱动，屏幕录制非剪辑合成；重录命令：`pwsh -NoProfile -File .\scripts\demo_full.ps1`。
 ## 五、赛事时间节点
 
 | 节点 | 日期 | 状态 |
@@ -124,7 +129,7 @@ https://github.com/hua9-ai/wifi-relay-smt-agent/blob/main/outputs/demo/D3-demo-c
 - [x] 增量改版（A5）：`cases/case01-wifi-relay-smt/run-incremental.ps1` —— `open --path` 加载旧 eprj3 → 板框图元原地 `modify` 从 100×70 收到 98×68（非锁定项 CL-23）→ 3 条锁定项逐条复验违规 0 → 三段校验重跑全过 → 变更对照表（变动网络 0 / 未变动 27，12 断言 0 失败）
 - [x] 通用脚本与三案例批量回归：`scripts/run_all_cases.ps1 -IncludeNegative -IncludeIncremental`（7 个产物目录 + 负面测试 + 增量改版一次跑完）；2026-12-25 实测 **5/5 PASS**（case01 18 断言 / case02 11 / case03 11 / 负测 2 场景拦截 / 增量改版 12），日志 `logs/run-all-20261225_190608.log`、汇总 `logs/run-all-summary-20261225_190608.json`
 - [x] 全量推送到公开仓库：2026-12-25 通过 SSH（无口令 ed25519）推送，远端 `origin/main` = `0fa9dad` 与本地 HEAD 完全一致，62 条提交 / 224 个跟踪文件（含 12 个二进制：eprj3、Gerber、BOM、坐标、schematic.png）全部落盘，仓库已 public
-- [x] 录像：第一支 `outputs/demo/D3-demo-case01-routing-20261225.mp4`（33 秒，布线阶段审计+A6 隔离模型+负测结论+验收表），录制脚本 `scripts/demo.ps1`；1~7 段完整走查按 `docs/录像脚本.md` 可补录
+- [x] 录像：全流程 7 段（3:45）+ 布线特写（33s） `outputs/demo/D3-demo-case01-routing-20261225.mp4`（33 秒，布线阶段审计+A6 隔离模型+负测结论+验收表），录制脚本 `scripts/demo.ps1`；1~7 段完整走查按 `docs/录像脚本.md` 可补录
 
 
 

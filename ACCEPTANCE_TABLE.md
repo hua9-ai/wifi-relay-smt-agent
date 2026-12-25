@@ -47,7 +47,7 @@
 |---|---|---|---|---|
 | D1 | 制造文件齐全 | eprj3 + Gerber + BOM + 坐标 (+ PDF) | `outputs/case01-wifi-relay-smt/manufacture/`：gerber.zip / pick-and-place.xlsx / bom.xlsx / netlist.net | WIP（PDF 导出单次超 180s，改为可选步骤，见 REPRODUCE 第五节） |
 | D2 | 自动测试报告 | report.json + report.md | `outputs/case01-wifi-relay-smt/` | PASS |
-| D3 | 录像 | 第一支已录（33 秒，布线阶段） | `outputs/demo/D3-demo-case01-routing-20261225.mp4`；录制脚本 `scripts/demo.ps1` | PASS（2026-12-25 实录：lceda 板面 10s → `36_route_audit.js` 实时输出 verdict=PASS / 飞线 0 / 穿槽 0 / 天线 0 / 强弱电 8.231mm → A6 两条局部铣槽说明 → NEG-1/NEG-2 拦截结论 → C4/C5/C7/C8 断言行；1~7 段完整走查仍按 `docs/录像脚本.md` 可补录） |
+| D3 | 录像覆盖 7 段 | 全流程 3:45 + 布线特写 0:33 | `outputs/demo/D3-demo-full-20261225.mp4`、`outputs/demo/D3-demo-case01-routing-20261225.mp4`；驱动脚本 `scripts/demo_full.ps1` / `scripts/demo.ps1` | PASS（2026-12-25 实录：7 段齐全——仓库结构/需求→约束锁→BOM/锁复验抛错点/真跑 run.ps1（`verdict=PASS steps=22 asserts=18 failed=0`）/真跑 run-negative.ps1（`negative verdict=PASS`，U1 C82891→C8734 PART_CODE_MISMATCH）/几何短路 G4 −0.864mm + 18 条断言/制造文件+5/5 回归+A6 审计 8.231mm+git log） |
 | D4 | Git 连续提交 | 语义化、逻辑拆分、非单条大提交 | `git log`（本地）；远端 `https://github.com/hua9-ai/wifi-relay-smt-agent` | PASS（72+ 条语义化提交；2026-12-25 多次全量推送，远端 `origin/main` 与本地 HEAD 一致，259 个跟踪文件；仓库 public，SSH `Hi hua9-ai!` 通过） |
 | D5 | 三案例齐全 | case01 / case02 / case03 各自 run.ps1 单命令全链 PASS | `cases/`、`scripts/run_all_cases.ps1` | `outputs/case02-stm32f103-20x30/report.json`（11/11 PASS）、`outputs/case03-555-breath-led/report.json`（11/11 PASS）、`logs/run-all-*.log` | PASS |
 
@@ -70,6 +70,7 @@
 | 2026-12-25 | **自动布线打通**：`ULTRA_FAST` 12s 出线但压隔离槽；换 `COMPLETION` 后会读槽与禁布区，`getRatlines()=0` 全通；C4 由"网表连通性替代度量"改为 `getRatlines()` 机器口径并转 PASS |
 | 2026-12-25 | **独立几何审计**：`36_route_audit.js` 自算穿槽/天线净空/强弱电间距/飞线数；发现 DRC 规则集无网络类、**完全不查 220V 与弱电间距**，安全判据只能靠自检 |
 | 2026-12-25 | **隔离模型重构 A6（C5 布线版转 PASS）**：诊断出真因是隔离几何摆错（U5 一次侧在 x=5.31mm、二次侧在 x=36.71mm，本就在同一半区；K1 线圈 y≈52mm、触点 y≈58~64mm 上下相邻），全局竖槽 x=43~47mm 切错了位置。改为两条贴器件隔离面的局部铣槽（U5 x19.5~22.5/y24~40、K1 x23~41/y54.19~55.79）并删除全局槽，K1 焊盘 110→80mil 腾净空。重布一次即 `hvToLv=8.231mm`（要求 2.5）、`violations=0`、穿槽/天线/飞线全 0；`.epcb2` 670,947→904,485 B，旧槽坐标归零、新槽坐标在盘 | 
+| 2026-12-25 | **D3 全流程录像（7 段）落地**：`scripts/demo_full.ps1` 真跑 run.ps1 + run-negative.ps1，录屏 899 帧合成 `outputs/demo/D3-demo-full-20261225.mp4`（3:44 / 1600×1000 / H.264）；排掉 git 默认分页器 `less` 缺失导致的 `cannot spawn less` |
 | 2026-12-25 | **D3 录像第一支落地**：`scripts/demo.ps1` + `outputs/demo/D3-demo-case01-routing-20261225.mp4`（33 秒，1600×1000 H.264），实录审计 PASS 与 A6 隔离模型；录制中发现 GUI 会话 `waitForDocumentReady` 恒 false，`36_route_audit.js` 改为 ready=false 只记警告（docReadyFlag）不阻断 |
 | 2026-12-25 | 遗留数值定位：`sameLayerMin=0.106mm` 为 `BOOT_NET`↔`EN_NET`（ESP-12F 相邻信号并行），> JLCPCB 最小线距 0.10mm，可制造，DRC 默认规则未报，已在 `docs/pcb-routing.md` 5.1 节记明 | |
 | 2026-12-25 | 物料口径拍板：17 颗阻容/LED 经 BOM 解析全为 Extended Part，SMT 按「元件价 + 上料/焊点费」计费，**不换基础库件**；`docs/smt-bom.md` 第二节补 17 个立创料号与计费口径，第三节汇总补口径行 |
