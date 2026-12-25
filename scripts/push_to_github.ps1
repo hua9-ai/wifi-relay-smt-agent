@@ -115,7 +115,7 @@ try {
     # ---------------- 推送 ----------------
     Say ''
     Say '=== 三道闸门全过，开始推送 ===' 'Cyan'
-    $pushOut = (& $Git push --force -u origin main 2>&1 | Out-String)
+    $pushOut = (& $Git -c pack.threads=1 -c pack.windowMemory=64m -c pack.window=10 -c pack.deltaCacheSize=32m push --force -u origin main 2>&1 | Out-String)
     Say ($pushOut.Trim()) 'Gray'
     $pushCode = $LASTEXITCODE
     $pushOut | Out-File -FilePath $logFile -Encoding utf8 -Append
