@@ -29,7 +29,12 @@ function Log($lg, [string]$m) {
 }
 
 function Run-Lceda($lg, [string[]]$CliArgs) {
-  $raw = (& lceda-pro @CliArgs 2>&1 | Out-String)
+  if (-not $script:LcedaExe) {
+    $script:LcedaExe = (Get-Command lceda-pro -ErrorAction SilentlyContinue | Select-Object -First 1).Source
+    if (-not $script:LcedaExe) { $script:LcedaExe = 'D:\lceda-pro\lceda-pro.exe' }
+    if (-not (Test-Path -LiteralPath $script:LcedaExe)) { throw '找不到 lceda-pro 可执行文件（PATH 与 D:\lceda-pro 均未命中）' }
+  }
+  $raw = (& $script:LcedaExe @CliArgs 2>&1 | Out-String)
   $jsonLine = $null
   foreach ($line in ($raw -split "`n")) {
     $t = $line.Trim()
