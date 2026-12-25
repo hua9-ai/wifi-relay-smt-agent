@@ -119,7 +119,8 @@ flowchart TD
 - [x] case03 555 呼吸灯（40×40mm，上限 50×50）：8 器件 / 22 焊盘 / 7 网络 / 11 断言全 PASS
 - [x] 增量改版（A5）：`cases/case01-wifi-relay-smt/run-incremental.ps1` —— `open --path` 加载旧 eprj3 → 板框图元原地 `modify` 从 100×70 收到 98×68（非锁定项 CL-23）→ 3 条锁定项逐条复验违规 0 → 三段校验重跑全过 → 变更对照表（变动网络 0 / 未变动 27，12 断言 0 失败）
 - [x] 通用脚本与三案例批量回归：`scripts/run_all_cases.ps1 -IncludeNegative -IncludeIncremental`（7 个产物目录 + 负面测试 + 增量改版一次跑完）；2026-12-25 实测 **5/5 PASS**（case01 18 断言 / case02 11 / case03 11 / 负测 2 场景拦截 / 增量改版 12），日志 `logs/run-all-20261225_190608.log`、汇总 `logs/run-all-summary-20261225_190608.json`
-- [ ] 录像（脚本见 docs/录像脚本.md）与 Git push
+- [x] 全量推送到公开仓库：2026-12-25 通过 SSH（无口令 ed25519）推送，远端 `origin/main` = `0fa9dad` 与本地 HEAD 完全一致，62 条提交 / 224 个跟踪文件（含 12 个二进制：eprj3、Gerber、BOM、坐标、schematic.png）全部落盘，仓库已 public
+- [ ] 录像（脚本见 docs/录像脚本.md）
 
 
 

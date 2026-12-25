@@ -127,11 +127,13 @@ try {
     # ---------------- 回读复核 ----------------
     Say ''
     Say '=== 远端回读复核 ===' 'Cyan'
-    $lsOut = (& $Git ls-remote origin 2>&1 | Out-String)
-    $localSha = (& $Git rev-parse HEAD | Out-String).Trim()
-    $remoteSha = (($lsOut -split "`n" | Where-Object { $_ -match 'refs/heads/main$' } | Select-Object -First 1) -split "`t")[0]
+    # fetch 后用 rev-parse 取远端指针（ls-remote 输出的分隔符在不同 locale 下会丢，故不用它）
+    & $Git fetch origin --quiet 2>&1 | Out-Null
+    $lsOut = (& $Git ls-remote origin refs/heads/main 2>&1 | Out-String)
+    $localSha  = (& $Git rev-parse HEAD | Out-String).Trim()
+    $remoteSha = (& $Git rev-parse origin/main 2>&1 | Out-String).Trim()
     Say ("本地 main  : " + $localSha)
-    Say ("远端 main  : " + ($remoteSha -as [string]))
+    Say ("远端 main  : " + $remoteSha)
     if ($remoteSha -eq $localSha) { Say '[ OK ] 远端 main 与本地一致' 'Green' }
     else { Say '[WARN] 远端 main 与本地不一致，请检查' 'Yellow' }
 
@@ -151,7 +153,8 @@ try {
     Pop-Location
 }
 
-# ================= 公钥正文（登记用） =================
-# ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIF/CWCdXfmbB+vS1+AvarZJ4qGxzgPQKYOfhzl9wXY3d hua9-ai-wifi-relay-smt-agent
-# 指纹：SHA256:Alu5zBLHs0jhjhhaWAWJa7v69kERVuyUNV6ePhVhC0Y
-# 私钥：C:\Users\32108\.ssh\id_ed25519_github（~/.ssh/config 已为 github.com 指定该 key）
+# ================= 公钥正文（登记用，2026-12-25 已登记并实测通过） =================
+# ssh-ed25519 AAAAC3NzaC1lZDI1NTE5AAAAIPPIxpfldg//vpd0Nvm7RdFzj9dtVa45maycX3a4y+qH hua9-ai-wifi-relay-smt-agent
+# 指纹：SHA256:k74gTK1pIJg1JDQc6rb9h81Lhx+G3MrEUJFl0oMtIJQ
+# 私钥：C:\Users\32108\.ssh\id_ed25519_github_np（无口令；~/.ssh/config 已为 github.com 指定该 key）
+# 备注：早前生成的 id_ed25519_github 带口令，BatchMode 下无法签名，已改用无口令这把；旧公钥仍在账号里但不再使用。

@@ -48,7 +48,7 @@
 | D1 | 制造文件齐全 | eprj3 + Gerber + BOM + 坐标 (+ PDF) | `outputs/case01-wifi-relay-smt/manufacture/`：gerber.zip / pick-and-place.xlsx / bom.xlsx / netlist.net | WIP（PDF 导出单次超 180s，改为可选步骤，见 REPRODUCE 第五节） |
 | D2 | 自动测试报告 | report.json + report.md | `outputs/case01-wifi-relay-smt/` | PASS |
 | D3 | 录像覆盖 7 段 | 见 README 第四节 | `docs/录像脚本.md`（逐段命令 + 屏幕上必须出现的判据字符串） | WIP（脚本就绪，含 push 不通时的镜像演示方案；录制待执行） |
-| D4 | Git 连续提交 | 语义化、逻辑拆分、非单条大提交 | `git log`（本地）；远端 `https://github.com/hua9-ai/wifi-relay-smt-agent` | PASS（本地 60 条语义化提交；远端已同步 3 条文档提交，全量 push 待 SSH 公钥登记后执行 `scripts/push_to_github.ps1`） |
+| D4 | Git 连续提交 | 语义化、逻辑拆分、非单条大提交 | `git log`（本地）；远端 `https://github.com/hua9-ai/wifi-relay-smt-agent` | PASS（本地 62 条语义化提交；2026-12-25 已全量推送，远端 `origin/main`=`0fa9dad` 与本地 HEAD 一致，224 个跟踪文件含 12 个二进制；仓库 public，SSH 认证 `Hi hua9-ai!` 通过） |
 | D5 | 三案例齐全 | case01 / case02 / case03 各自 run.ps1 单命令全链 PASS | `cases/`、`scripts/run_all_cases.ps1` | `outputs/case02-stm32f103-20x30/report.json`（11/11 PASS）、`outputs/case03-555-breath-led/report.json`（11/11 PASS）、`logs/run-all-*.log` | PASS |
 
 ## 五、更新记录
