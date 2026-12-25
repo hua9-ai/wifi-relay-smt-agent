@@ -42,7 +42,8 @@ const pick = (list, spec) => {
     return spec.tok.some((t) => txt.includes(String(t).toUpperCase()));
   });
   if (!cands.length) return null;
-  // 优先基础库（SMT 免费贴）
+  // 有基础库件时优先取基础库（免上料费）；本版命中的全是扩展库件，按既定决策接受 SMT 上料费
+  // （见 docs/smt-bom.md 第二节计费口径），不为了省上料费换料重摆。
   const basic = cands.filter((h) => String((h.otherProperty && h.otherProperty['JLCPCB Part Class']) || '').includes('Basic'));
   return (basic.length ? basic : cands)[0];
 };
