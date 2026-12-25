@@ -117,7 +117,8 @@ flowchart TD
 - [x] 负面测试双场景：锁破坏（U1 换 C8734）→ `13_lock_check.js` 抛 LOCK_VIOLATION 且不产出制造文件；几何短路（R1、R2 同封装重合）→ `10_geom_check.js` 命中 G4（−0.864 mm）
 - [x] case02 STM32F103C8T6 最小系统（20×30mm）：8 器件 / 62 焊盘 / 6 网络 / 11 断言全 PASS
 - [x] case03 555 呼吸灯（40×40mm，上限 50×50）：8 器件 / 22 焊盘 / 7 网络 / 11 断言全 PASS
-- [x] 通用脚本与三案例批量回归：`scripts/run_all_cases.ps1 -IncludeNegative`（7 个产物目录 + 负面测试一次跑完）
+- [x] 增量改版（A5）：`cases/case01-wifi-relay-smt/run-incremental.ps1` —— `open --path` 加载旧 eprj3 → 板框图元原地 `modify` 从 100×70 收到 98×68（非锁定项 CL-23）→ 3 条锁定项逐条复验违规 0 → 三段校验重跑全过 → 变更对照表（变动网络 0 / 未变动 27，12 断言 0 失败）
+- [x] 通用脚本与三案例批量回归：`scripts/run_all_cases.ps1 -IncludeNegative -IncludeIncremental`（7 个产物目录 + 负面测试 + 增量改版一次跑完）
 - [ ] 录像（脚本见 docs/录像脚本.md）与 Git push
 
 

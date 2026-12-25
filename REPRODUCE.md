@@ -32,8 +32,12 @@ pwsh -NoProfile -File .\cases\case03-555-breath-led\run.ps1          # 555 呼�
 #          logs\case01-broken-lock-<stamp>.log / logs\case01-broken-geom-<stamp>.log
 pwsh -NoProfile -File .\cases\case01-wifi-relay-smt\run-negative.ps1
 
-# 5) 批量回归（三案例 + 负面测试，产出 logs\run-all-<时间戳>.log 与 run-all-summary-<时间戳>.json）
-pwsh -NoProfile -File .\scripts\run_all_cases.ps1 -IncludeNegative
+# 5) 增量改版（A5：open --path 加载旧工程 → 板框非锁定项补丁 → 锁定项逐条复验 → 三段校验重跑 → 变更对照表）
+#    输出：outputs\case01-wifi-relay-smt\v2-98x68\{patch.json,lock-check.json,change-report.md,report.json,manufacture\}
+pwsh -NoProfile -File .\cases\case01-wifi-relay-smt\run-incremental.ps1
+
+# 6) 批量回归（三案例 + 负面测试 + 增量改版，产出 logs\run-all-<时间戳>.log 与 run-all-summary-<时间戳>.json）
+pwsh -NoProfile -File .\scripts\run_all_cases.ps1 -IncludeNegative -IncludeIncremental
 ```
 
 每个案例退出码 0 表示 `report.json` 的 `verdict=PASS`（全部断言命中 expected.json）；负面测试退出码 0 表示两个破坏场景都被拦住（`negative-report.json` 的 `verdict=PASS`）。
@@ -73,6 +77,11 @@ lceda-pro format validate --file <工程目录>\xxx.esch2 --fail-on-problem
 | `negatives\lock-broken-report.md` | 同上 | 【约束锁破坏报告】：U1 被换 C8734 → LOCK_VIOLATION，且无制造文件 |
 | `negatives\geom-short-report.md` | 同上 | 几何短路报告：R1/R2 焊盘重合 → G4，minClearance 为负值 |
 | 负面测试日志 | `logs\case01-broken-lock-<时间戳>.log`、`logs\case01-broken-geom-<时间戳>.log` | 两次破坏场景的完整终端轨迹 |
+| `v2-98x68\report.json` | `outputs\case01-wifi-relay-smt\v2-98x68\` | 增量改版判定（12 条断言，含板框尺寸/网表指纹/DRC/几何/导出） |
+| `v2-98x68\patch.json` | 同上 | 板框 100×70→98×68 的补丁记录（图元 ID 不变、隔离槽未动） |
+| `v2-98x68\change-report.md` | 同上 | 变更对照表：变动网络 0 条 / 未变动网络 27 条 / 锁定项违规 0 |
+| `v2-98x68\lock-check.json` | 同上 | 改版后约束锁逐条复验结果 |
+| `v2-98x68\manufacture\` | 同上 | 改版后重新导出的 Gerber / 坐标 / BOM / 网表 |
 
 ## 五、已知限制（当前 stage-3 全绿：摆件 + 板框 + 三段校验 + 制造文件）
 

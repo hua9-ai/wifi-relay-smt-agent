@@ -12,7 +12,7 @@
 | A2 | 主控料号锁定 | CL-01 = C82891 且 BOM 一致 | spec.json / docs/smt-bom.md | 同左 | PASS |
 | A3 | 地网隔离约束 | CL-15：PGND ∩ GND_S = ∅ | spec.json | `05_connect.js` 输出 isolationCl15=PASS（EDA 侧复核） | PASS |
 | A4 | 爬电 ≥3.0mm | CL-16 断言通过 | `10_geom_check.js` | `isolationClearanceMm=12.44`（K1.2 ↔ D1.1） | PASS |
-| A5 | 增量改版只打补丁 | 加载旧 eprj3 + 局部补丁，不重建 | skill/agent | `13_lock_check` 已能在改版后逐条复验；完整改版 diff 演示待录像时执行 | WIP |
+| A5 | 增量改版只打补丁 | 加载旧 eprj3 + 局部补丁，不重建 | `cases/case01-wifi-relay-smt/run-incremental.ps1`、`skill/agent/30_incr_open.js`、`skill/agent/31_incr_patch.js` | `outputs/case01-wifi-relay-smt/v2-98x68/`：`patch.json`（板框 100×70→98×68，图元 ID 不变、槽未变）、`change-report.md`（变动网络 0 / 未变动 27）、`lock-check.json`（违规 0）、`report.json`（12 断言 0 失败） | PASS |
 | A6 | 约束锁破坏拦截 | 改 CL-01 为 C8734 → 输出破坏报告且无生产文件 | `skill/agent/13_lock_check.js`、`skill/agent/neg/01_lock_break.js`、`cases/case01-wifi-relay-smt/run-negative.ps1` | `outputs/case01-wifi-relay-smt/negatives/lock-broken-report.md`、`logs/case01-broken-lock-*.log` | PASS |
 
 ## 二、三段校验
