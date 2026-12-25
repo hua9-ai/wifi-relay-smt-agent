@@ -96,7 +96,11 @@ flowchart TD
 
 视频文件名建议 `docs/demo-2027xxxx.mp4`，发布到 B 站/YouTube 后把链接补到本节末尾的“演示视频链接”处。
 
-**演示视频链接**：（待录制后填写）
+**演示视频链接**：第一支已录（布线阶段 · 2026-12-25，时长 33 秒）——
+`outputs/demo/D3-demo-case01-routing-20261225.mp4`
+https://github.com/hua9-ai/wifi-relay-smt-agent/blob/main/outputs/demo/D3-demo-case01-routing-20261225.mp4
+
+这一支覆盖：仓库提交历史 → `36_route_audit.js` 独立几何审计实时输出（verdict=PASS、飞线 0、穿槽 0、天线 0、强弱电 8.231mm）→ A6 隔离模型（两条局部铣槽）说明 → 负面测试拦截结论 → 验收表 C4/C5/C7/C8 机器量化断言。上面 1~7 段的完整走查脚本仍按 `docs/录像脚本.md` 执行，可自行补录。
 ## 五、赛事时间节点
 
 | 节点 | 日期 | 状态 |
@@ -113,14 +117,14 @@ flowchart TD
 - [x] PCB：30 颗封装按强弱电分区落位（位号回写）、100×70mm 板框、4mm 隔离开槽、天线 keepout
 - [x] 三段校验第 2/3 级：原生 DRC（非结构性违规 0）+ 独立几何自检（0 问题、焊盘间距 0.244mm、强弱电 12.44mm）
 - [x] 制造文件导出：Gerber / 坐标 / BOM / 网表四件落盘（PDF 因单次 >180s 列为可选）
-- [ ] PCB 布线（本版只落封装与板框，无铜走线）
+- [x] PCB 布线：焊盘网络经 `pad modify` 注入（88/27 稳定落盘）→ COMPLETION 档自动布线 `getRatlines()=0`、269 条走线 / 25 个过孔 → 隔离模型 A6（U5 一二次侧、K1 线圈/触点各一条局部铣槽，删掉错位的 43~47mm 全局竖槽）→ 强弱电最小间距 8.231mm（要求 2.5mm）、穿槽 0、天线净空 0
 - [x] 负面测试双场景：锁破坏（U1 换 C8734）→ `13_lock_check.js` 抛 LOCK_VIOLATION 且不产出制造文件；几何短路（R1、R2 同封装重合）→ `10_geom_check.js` 命中 G4（−0.864 mm）
 - [x] case02 STM32F103C8T6 最小系统（20×30mm）：8 器件 / 62 焊盘 / 6 网络 / 11 断言全 PASS
 - [x] case03 555 呼吸灯（40×40mm，上限 50×50）：8 器件 / 22 焊盘 / 7 网络 / 11 断言全 PASS
 - [x] 增量改版（A5）：`cases/case01-wifi-relay-smt/run-incremental.ps1` —— `open --path` 加载旧 eprj3 → 板框图元原地 `modify` 从 100×70 收到 98×68（非锁定项 CL-23）→ 3 条锁定项逐条复验违规 0 → 三段校验重跑全过 → 变更对照表（变动网络 0 / 未变动 27，12 断言 0 失败）
 - [x] 通用脚本与三案例批量回归：`scripts/run_all_cases.ps1 -IncludeNegative -IncludeIncremental`（7 个产物目录 + 负面测试 + 增量改版一次跑完）；2026-12-25 实测 **5/5 PASS**（case01 18 断言 / case02 11 / case03 11 / 负测 2 场景拦截 / 增量改版 12），日志 `logs/run-all-20261225_190608.log`、汇总 `logs/run-all-summary-20261225_190608.json`
 - [x] 全量推送到公开仓库：2026-12-25 通过 SSH（无口令 ed25519）推送，远端 `origin/main` = `0fa9dad` 与本地 HEAD 完全一致，62 条提交 / 224 个跟踪文件（含 12 个二进制：eprj3、Gerber、BOM、坐标、schematic.png）全部落盘，仓库已 public
-- [ ] 录像（脚本见 docs/录像脚本.md）
+- [x] 录像：第一支 `outputs/demo/D3-demo-case01-routing-20261225.mp4`（33 秒，布线阶段审计+A6 隔离模型+负测结论+验收表），录制脚本 `scripts/demo.ps1`；1~7 段完整走查按 `docs/录像脚本.md` 可补录
 
 
 

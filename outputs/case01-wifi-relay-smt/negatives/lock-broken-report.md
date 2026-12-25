@@ -1,7 +1,7 @@
 # 约束锁破坏报告（负面测试 NEG-1）
 
 - 工程：wifi-relay-smt-neg-lock
-- 时间：2026-12-25 21:34:49
+- 时间：2026-12-25 22:00:13
 - 拦截点：`13_lock_check.js`（位于原理图完成之后、PCB 与制造文件之前）
 - 拦截返回：EXECUTION_ERROR（LOCK_VIOLATION {"project":"wifi-relay-smt-neg-lock","violations":[{"designator":"U1","expected":"C82891","actual":"C8734...）
 - 判定：**约束锁被破坏 → 流程终止 → 禁止导出任何生产文件**

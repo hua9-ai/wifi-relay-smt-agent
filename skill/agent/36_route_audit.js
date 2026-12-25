@@ -70,7 +70,12 @@ async function main() {
   }
   if (!pcbs.length) { out.error = 'NO_PCB'; return out; }
   const tabId = await eda.dmt_EditorControl.openDocument(pcbs[0].uuid);
-  if (!tabId || !(await eda.dmt_EditorControl.waitForDocumentReady(tabId))) { out.error = 'PCB_NOT_READY'; return out; }
+  // GUI 会话里文档已打开时 waitForDocumentReady 会一直返 false（实测 60s 超时），
+  // 但图元 API 已经可用；所以 ready=false 只记警告，不当失败。
+  const ready = await eda.dmt_EditorControl.waitForDocumentReady(tabId, 15000).catch(() => false);
+  if (!tabId) { out.error = 'PCB_NOT_READY'; return out; }
+  out.docReadyFlag = ready;
+  if (!ready) await new Promise((r) => setTimeout(r, 2000));
   await eda.dmt_EditorControl.activateDocument(tabId);
 
   // 1. 铜箔图元清单（走线 + 过孔）
