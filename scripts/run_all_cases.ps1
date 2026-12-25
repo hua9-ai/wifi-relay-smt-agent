@@ -1,14 +1,16 @@
 #requires -Version 7
 <#
-  批量回归：遍历 cases\* 下含 run.ps1 的案例依次执行；可选追加 case01 负面测试
+  批量回归：遍历 cases\* 下含 run.ps1 的案例依次执行；可选追加 case01 负面测试与增量改版
   用法：
     pwsh -File .\scripts\run_all_cases.ps1
     pwsh -File .\scripts\run_all_cases.ps1 -IncludeNegative
+    pwsh -File .\scripts\run_all_cases.ps1 -IncludeNegative -IncludeIncremental
   退出码：0 = 全部 PASS / SKIP；1 = 有任一案例 FAIL
 #>
 param(
   [string]$RepoRoot = (Split-Path -Parent $PSScriptRoot),
-  [switch]$IncludeNegative
+  [switch]$IncludeNegative,
+  [switch]$IncludeIncremental
 )
 
 $ErrorActionPreference = 'Stop'
@@ -61,6 +63,20 @@ if ($IncludeNegative) {
   $results += [pscustomobject]@{ case = 'case01-wifi-relay-smt (negative)'; status = $status; log = (Split-Path -Leaf $stdout) }
 }
 
+if ($IncludeIncremental) {
+  Say '[run ] case01 增量改版（A5：加载旧 eprj3 + 局部补丁 + 逐条复验锁）'
+  $inc = Join-Path $casesDir 'case01-wifi-relay-smt\run-incremental.ps1'
+  $stdout = Join-Path $LogDir ('case01-incremental-stdout-' + $stamp + '.log')
+  & pwsh -NoProfile -File $inc *> $stdout
+  $code = $LASTEXITCODE
+  $rp = Join-Path $RepoRoot 'outputs\case01-wifi-relay-smt\v2-98x68\report.json'
+  $incRep = if (Test-Path -LiteralPath $rp) { Get-Content -LiteralPath $rp -Raw -Encoding utf8 | ConvertFrom-Json } else { $null }
+  $status = if ($incRep) { $incRep.verdict } else { "FAIL($code)" }
+  $asserts = if ($incRep) { @($incRep.assertions | Where-Object { $_ }).Count } else { 0 }
+  Say "  -> $status (asserts=$asserts, stdout=$((Split-Path -Leaf $stdout)))"
+  $results += [pscustomobject]@{ case = 'case01-wifi-relay-smt (incremental)'; status = $status; asserts = $asserts; log = (Split-Path -Leaf $stdout) }
+}
+
 Say ''
 Say '===== 汇总 ====='
 foreach ($r in $results) { Say ('- ' + $r.case + '：' + $r.status) }
@@ -68,6 +84,7 @@ foreach ($r in $results) { Say ('- ' + $r.case + '：' + $r.status) }
 $summary = [ordered]@{
   startedAt = $stamp
   includeNegative = [bool]$IncludeNegative
+  includeIncremental = [bool]$IncludeIncremental
   results = $results
   allPass = (@($results | Where-Object { $_.status -ne 'PASS' -and $_.status -ne 'SKIP' }).Count -eq 0)
 }
