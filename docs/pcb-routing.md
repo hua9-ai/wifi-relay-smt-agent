@@ -58,6 +58,41 @@ PCB 从原理图导入时只落了封装，**118 个焊盘全部 net 为空**。
   而驱动它的 Q1 在弱电区（x≈65mm），线圈网络必须横跨 43–50mm 隔离带——任何布线器都只能贴着槽边挤过去。
   **正确做法是把继电器旋转/移位，让线圈脚朝弱电区、触点在 AC 区，隔离槽正好落在两者之间**，然后再布。
 
+## 5.1 隔离模型重构（A6，已落地并转 PASS）
+
+按上一节的正确做法做了，但落地时发现"旋转移位"其实是**隔离几何本身摆错**，最终改的是隔离模型，不是器件角度：
+
+| 事实（实测焊盘坐标） | 含义 |
+| --- | --- |
+| U5（HAW6-220S05B2 隔离电源）一次侧 pad1 AC_L_F / pad2 PGND 在 x=5.31mm，二次侧 pad3 V5_ISO / pad5 GND_S 在 x=36.71mm | 板子左半区里**同时**有一次侧（220V）和二次侧（弱电），"x<43mm 全是 AC 区"这个假设不成立 |
+| K1（SRD-05VDC-SL-C）线圈 pad1/2 在 y≈52mm，触点 pad5/4/3 在 y≈58~64mm | 线圈与触点是**上下相邻**，隔离面是水平线，不是竖线 |
+| 原全局槽画在 x=43~47mm | 它把 U5 二次侧、K1 线圈这些**都在弱电侧**的铜箔和 MCU 区切开了，却没在真正的 220V/弱电交界处切断 → 逼着 V5_ISO / GND_S / COIL_L 横穿槽口，才出现 -0.254mm 铜箔重叠 |
+
+`skill/agent/39_fix_isolation_model.js` 把隔离拆成两条**贴着器件隔离面的局部铣槽**，并把全局竖槽删掉：
+
+| 槽 | 范围（mm） | 隔开什么 |
+| --- | --- | --- |
+| `U5_PRIMARY_SECONDARY` | x 19.5~22.5 / y 24~40 | U5 一次侧（AC_L_F / PGND）↔ 二次侧（V5_ISO / GND_S） |
+| `K1_COIL_CONTACT` | x 23~41 / y 54.19~55.79 | K1 线圈（V5_ISO / COIL_L）↔ 触点（LAMP_L / LAMP_SW / NC） |
+
+为让槽边到焊盘留够 DRC 要求的 1.18mm 净空，先把 K1 五个 TH 焊盘从 `ELLIPSE 110×110mil`（2.79mm）缩到 `80×80mil`（2.03mm）——手焊继电器引脚 1.0mm 孔径、环宽 0.5mm，仍满足手焊强度。
+
+改完重开工程复核（静态核验，不依赖 GUI）：`.epcb2` 从 670,947 B 增到 **904,485 B**，文件内旧槽坐标 `1693/1850` 归零、新槽坐标 `906/2133/1614` 与 `768/886` 均在，27 个网络名全部保留。
+
+重布（COMPLETION 档，60 秒完成，`autoroute-7`）+ `36_route_audit.js` 实测：
+
+| 指标 | 改造前（三轮择优） | 改造后 |
+| --- | --- | --- |
+| 强弱电最小间距 `hvToLv` | 2.341 / -0.254 / 1.545mm | **8.231mm**（要求 2.5mm，内部目标 3.0mm，`violations=0`，`blocked=true`，最近的一对由 `SLOT1` 物理隔断） |
+| 穿槽 `slotCrossing` | 0 | 0 |
+| 天线净空 `antennaHits` | 0 | 0 |
+| 飞线 `ratlines` | 0 | 0 |
+| DRC | 1 条 Netlist Error | 1 条 Netlist Error（无新增电气违规） |
+
+证据：`outputs/case01-wifi-relay-smt/routing/audit-pass-isolation-model-a6.json`。
+
+顺带澄清一个遗留数值：`sameLayerMin` 这次定位到具体一对——`BOOT_NET`（y=20.55mm 水平段）与 `EN_NET`（斜段端点 73.06/20.91mm），边到边 **0.106mm**。这是 ESP-12F 的 EN/BOOT 两根相邻信号在模块下方并行，0.106mm > JLCPCB 最小线距 0.10mm，可制造；DRC（默认间距规则）未报，已作为已知余量记在此处，不再作为结论性缺陷。
+
 ## 6. DRC 规则本身的盲区
 
 `JLCPCB Capability(Two Layers Board)` 规则集**没有任何网络类**（`getAllNetClasses()` 为空），
@@ -73,15 +108,18 @@ PCB 从原理图导入时只落了封装，**118 个焊盘全部 net 为空**。
 # 1. 挂网（map 由网表解析得到，见 33 脚本头注释）
 & D:\lceda-pro\lceda-pro.exe invoke --session <sid> --code-file skill\agent\33_pcb_assign_nets.js --args '{"save":true,"map":{...}}'
 
-# 2. 禁布区 + 清布线
+# 2. 隔离模型重构（两条局部铣槽，删掉全局竖槽；含 K1 焊盘 110→80mil）
+& D:\lceda-pro\lceda-pro.exe invoke --session <sid> --code-file skill\agent\39_fix_isolation_model.js --args '{"padShrinkMil":80,"dry":false}'
+
+# 3. 禁布区 + 清布线
 & D:\lceda-pro\lceda-pro.exe invoke --session <sid> --code-file skill\agent\35_pcb_keepout.js --args '{"clearRouting":true}'
 
-# 3. 布线（COMPLETION 档）
+# 4. 布线（COMPLETION 档）
 & D:\lceda-pro\lceda-pro.exe invoke --session <sid> --code-file skill\agent\34_auto_route.js --args '{"pollSec":5,"maxWaitSec":600,"save":true,"optimization":"COMPLETION"}'
 
-# 4. 独立几何审计
+# 5. 独立几何审计
 & D:\lceda-pro\lceda-pro.exe invoke --session <sid> --code-file skill\agent\36_route_audit.js
 
-# 5. 多轮择优（布线有随机性，择优停手）
+# 6. 多轮择优（布线有随机性，择优停手）
 pwsh -File scripts\route_best_of.ps1 -Attempts 3
 ```
