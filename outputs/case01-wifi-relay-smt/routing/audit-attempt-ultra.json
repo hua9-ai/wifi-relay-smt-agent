@@ -1,0 +1,133 @@
+{
+  "stage": "route-audit",
+  "ok": false,
+  "unit": "mm",
+  "trackCount": 300,
+  "viaCount": 23,
+  "boardBoxMm": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 100,
+    "y1": 70
+  },
+  "slotsMm": [
+    {
+      "name": "SLOT0",
+      "x0": 43,
+      "y0": 8,
+      "x1": 46.99,
+      "y1": 64.01,
+      "id": "ef545c63b02a4bc5"
+    }
+  ],
+  "isoSlot": {
+    "slots": [
+      {
+        "name": "SLOT0",
+        "x0": 43,
+        "y0": 8,
+        "x1": 46.99,
+        "y1": 64.01,
+        "id": "ef545c63b02a4bc5"
+      }
+    ],
+    "crossingTracks": 0,
+    "crossing": []
+  },
+  "antennaKeepout": {
+    "xFrom": 94,
+    "hits": 0,
+    "sample": []
+  },
+  "hvToLv": {
+    "minClearanceMm": 1.545,
+    "requiredMm": 2.5,
+    "internalTargetMm": 3,
+    "pair": {
+      "a": {
+        "id": "6ac44a0a3344b418",
+        "net": "LAMP_L"
+      },
+      "b": {
+        "id": "fb706298fbb4f574",
+        "net": "V5_ISO"
+      }
+    },
+    "separatedBySlot": null,
+    "blocked": false,
+    "violations": 1,
+    "shortOfInternalTarget": 1.455
+  },
+  "sameLayerMin": {
+    "minClearanceMm": 0.103,
+    "pair": {
+      "d": 0.10312373817036735,
+      "a": {
+        "id": "5867f50e407c7892",
+        "net": "EN_NET"
+      },
+      "b": {
+        "id": "a1254c6a046523db",
+        "net": "V3_3"
+      },
+      "layer": 1
+    }
+  },
+  "ratline": {
+    "total": 0,
+    "byNet": {},
+    "sample": []
+  },
+  "drc": {
+    "state": "failed",
+    "totalCount": 1,
+    "failedItems": 0,
+    "checkedAt": 1798203670485,
+    "staleRefCount": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 1
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "sample": [
+      {
+        "type": "Netlist Error",
+        "a": "Schematic Netlist",
+        "b": "PCB Netlist",
+        "min": null,
+        "need": null,
+        "layers": []
+      }
+    ]
+  },
+  "verdict": "FAIL"
+}

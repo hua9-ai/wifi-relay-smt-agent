@@ -1,0 +1,44 @@
+[
+  {
+    "attempt": 1,
+    "verdict": "FAIL",
+    "ratline": 0,
+    "slotCrossing": 0,
+    "antennaHits": 0,
+    "hvToLvMm": 2.341,
+    "hvToLvViol": 1,
+    "sameLayerMm": 0.106,
+    "drcTotal": 1,
+    "drcKinds": "Netlist Error",
+    "trackCount": 298,
+    "viaCount": 28
+  },
+  {
+    "attempt": 2,
+    "verdict": "FAIL",
+    "ratline": 0,
+    "slotCrossing": 0,
+    "antennaHits": 0,
+    "hvToLvMm": -0.254,
+    "hvToLvViol": 1,
+    "sameLayerMm": 0.105,
+    "drcTotal": 1,
+    "drcKinds": "Netlist Error",
+    "trackCount": 275,
+    "viaCount": 22
+  },
+  {
+    "attempt": 3,
+    "verdict": "FAIL",
+    "ratline": 0,
+    "slotCrossing": 0,
+    "antennaHits": 0,
+    "hvToLvMm": 1.545,
+    "hvToLvViol": 1,
+    "sameLayerMm": 0.105,
+    "drcTotal": 1,
+    "drcKinds": "Netlist Error",
+    "trackCount": 275,
+    "viaCount": 25
+  }
+]
