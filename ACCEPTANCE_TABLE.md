@@ -36,7 +36,7 @@
 | C2d | 隔离约束复核（EDA 侧） | PGND 与 GND_S 无交集 / VBUS 与 V5_ISO 分离 | `05_connect.js` | isolationCl15 / isolationNg09 = PASS | PASS |
 | C3 | DRC 报错数 | 非结构性违规 0 | expected.json stage2.drcPhysicalViolations | report.json assert-drc PASS | PASS |
 | C4 | 飞线数 | 0 | `outputs/case01-wifi-relay-smt/routing/best-of-3-attempts.json` | 焊盘经 `pad modify` 注入网络后 COMPLETION 档自动布线，`getRatlines()` 全量翻页统计 = 0（27 网络全通）；同轮审计 `slotCrossing=0`、`antennaHits=0` | PASS |
-| C5 | 最小安全间距 | ≥3.0mm（强弱电）/ ≥0.2mm（焊盘间） | expected.json | report.json assert-geom PASS（12.44 / 0.244） | PASS |
+| C5 | 最小安全间距 | ≥2.5mm（强弱电，IEC 60664-1 250V/污染度2/基本绝缘，内部目标 3.0mm）/ ≥0.2mm（焊盘间） | expected.json + `36_route_audit.js` | 原理图几何 `assert-geom` PASS（12.44 / 0.244）；**布线版** `outputs/case01-wifi-relay-smt/routing/audit-pass-isolation-model-a6.json`：`hvToLv=8.231mm`、`violations=0`、`blocked=true`（最近一对由局部铣槽 `SLOT1` 物理隔断），穿槽 0、天线 0、飞线 0 | PASS |
 | C6 | 锁校验标记 | lockCheckPass = true | expected.json | report.json（stage `13_lock_check.js`，checked=3、violations=0） | PASS |
 | C7 | 负面测试：破坏约束锁 | 被拦截：`13_lock_check.js` 抛 LOCK_VIOLATION，且无任何制造文件产出 | `cases/case01-wifi-relay-smt/run-negative.ps1`（NEG-1：`skill/agent/neg/01_lock_break.js` 把 U1 换成 C8734） | `outputs/case01-wifi-relay-smt/negatives/lock-broken-report.md`、`logs/case01-broken-lock-*.log`（PART_CODE_MISMATCH U1: C82891→C8734） | PASS |
 | C8 | 负面测试：几何短路 | 被拦截：`10_geom_check.js` 命中 G4 焊盘重叠/粘连 | `cases/case01-wifi-relay-smt/run-negative.ps1`（NEG-2：`skill/agent/neg/02_pcb_short.js` 把 R1、R2 同封装摆到同一点） | `outputs/case01-wifi-relay-smt/negatives/geom-short-report.md`、`logs/case01-broken-geom-*.log`（minClearanceMm=-0.864，规则 G4） | PASS |
@@ -69,7 +69,8 @@
 | 2026-12-25 | **PCB 挂网破局**：`pad.setState_Net` 只改内存、`save` 后重开全丢；改走 `PCB_PrimitivePad.modify` 变更管线注入网络，`padsWithNet=88 / nets=27` 落盘稳定 | 
 | 2026-12-25 | **自动布线打通**：`ULTRA_FAST` 12s 出线但压隔离槽；换 `COMPLETION` 后会读槽与禁布区，`getRatlines()=0` 全通；C4 由"网表连通性替代度量"改为 `getRatlines()` 机器口径并转 PASS |
 | 2026-12-25 | **独立几何审计**：`36_route_audit.js` 自算穿槽/天线净空/强弱电间距/飞线数；发现 DRC 规则集无网络类、**完全不查 220V 与弱电间距**，安全判据只能靠自检 |
-| 2026-12-25 | **待整改（阻塞 C5 布线版）**：K1 线圈脚（pad1 V5_ISO、pad2 COIL_L，y≈52mm）落在 AC 区 x<43mm，驱动管 Q1 在弱电区 x≈65mm，线圈网络必然横跨隔离带；三轮重布 LAMP_L↔COIL_L 间距在 1.545/2.341/-0.254mm 间跳（-0.254 = 铜箔重叠）。需旋转/移位 K1 使线圈脚朝弱电区后再布，详见 `docs/pcb-routing.md` 第 5 节 |
+| 2026-12-25 | **隔离模型重构 A6（C5 布线版转 PASS）**：诊断出真因是隔离几何摆错（U5 一次侧在 x=5.31mm、二次侧在 x=36.71mm，本就在同一半区；K1 线圈 y≈52mm、触点 y≈58~64mm 上下相邻），全局竖槽 x=43~47mm 切错了位置。改为两条贴器件隔离面的局部铣槽（U5 x19.5~22.5/y24~40、K1 x23~41/y54.19~55.79）并删除全局槽，K1 焊盘 110→80mil 腾净空。重布一次即 `hvToLv=8.231mm`（要求 2.5）、`violations=0`、穿槽/天线/飞线全 0；`.epcb2` 670,947→904,485 B，旧槽坐标归零、新槽坐标在盘 | 
+| 2026-12-25 | 遗留数值定位：`sameLayerMin=0.106mm` 为 `BOOT_NET`↔`EN_NET`（ESP-12F 相邻信号并行），> JLCPCB 最小线距 0.10mm，可制造，DRC 默认规则未报，已在 `docs/pcb-routing.md` 5.1 节记明 | |
 | 2026-12-25 | 物料口径拍板：17 颗阻容/LED 经 BOM 解析全为 Extended Part，SMT 按「元件价 + 上料/焊点费」计费，**不换基础库件**；`docs/smt-bom.md` 第二节补 17 个立创料号与计费口径，第三节汇总补口径行 |
 
 

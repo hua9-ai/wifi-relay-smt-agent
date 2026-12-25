@@ -1,6 +1,6 @@
 {
   "case": "case03-555-breath-led",
-  "startedAt": "20261225_190835",
+  "startedAt": "20261225_213345",
   "stages": [
     {
       "stage": "00_bootstrap",
@@ -123,5 +123,5 @@
     "versionMatch": true,
     "resultChannel": true
   },
-  "endedAt": "2026-12-25 19:09:20"
+  "endedAt": "2026-12-25 21:34:32"
 }

@@ -1,6 +1,6 @@
 {
   "case": "case02-stm32f103-20x30",
-  "startedAt": "20261225_190747",
+  "startedAt": "20261225_213251",
   "stages": [
     {
       "stage": "00_bootstrap",
@@ -123,5 +123,5 @@
     "versionMatch": true,
     "resultChannel": true
   },
-  "endedAt": "2026-12-25 19:08:33"
+  "endedAt": "2026-12-25 21:33:43"
 }

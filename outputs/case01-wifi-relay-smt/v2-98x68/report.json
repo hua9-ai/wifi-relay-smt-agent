@@ -1,7 +1,7 @@
 {
   "case": "case01-wifi-relay-smt",
   "mode": "incremental",
-  "startedAt": "20261225_190958",
+  "startedAt": "20261225_213513",
   "baseline": "D:\\LCEDA-Pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261224221610\\WiFi远程控制灯开关设置_SMT版 20261224221610.eprj3",
   "workProject": "D:\\LCEDA-Pro\\projects\\WiFi远程控制灯开关设置_SMT版 v2 20261225\\WiFi远程控制灯开关设置_SMT版 v2 20261225.eprj3",
   "patch": {
@@ -36,7 +36,7 @@
     {
       "stage": "open --path",
       "ok": true,
-      "session": "6cc9c489-e3fb-4e94-b055-22016a9023e8"
+      "session": "5907bcfb-e4f7-4254-91e6-4b3c0e628ab4"
     },
     {
       "stage": "30_incr_open(before)",
@@ -675,7 +675,7 @@
       "value": {
         "stage": "drc",
         "ok": true,
-        "checkedAt": 1798197024642,
+        "checkedAt": 1798205743479,
         "state": "failed",
         "totalCount": 1,
         "structuralErrors": [
@@ -997,5 +997,5 @@
     "versionMatch": true,
     "resultChannel": true
   },
-  "endedAt": "2026-12-25 19:10:28"
+  "endedAt": "2026-12-25 21:35:47"
 }
