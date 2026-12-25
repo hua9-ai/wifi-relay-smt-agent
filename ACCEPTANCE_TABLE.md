@@ -48,7 +48,7 @@
 | D1 | 制造文件齐全 | eprj3 + Gerber + BOM + 坐标 (+ PDF) | `outputs/case01-wifi-relay-smt/manufacture/`：gerber.zip / pick-and-place.xlsx / bom.xlsx / netlist.net | WIP（PDF 导出单次超 180s，改为可选步骤，见 REPRODUCE 第五节） |
 | D2 | 自动测试报告 | report.json + report.md | `outputs/case01-wifi-relay-smt/` | PASS |
 | D3 | 录像覆盖 7 段 | 见 README 第四节 | `docs/录像脚本.md`（逐段命令 + 屏幕上必须出现的判据字符串） | WIP（脚本就绪，含 push 不通时的镜像演示方案；录制待执行） |
-| D4 | Git 连续提交 | 语义化、逻辑拆分、非单条大提交 | `git log`（本地）；远端 `https://github.com/hua9-ai/wifi-relay-smt-agent` | PASS（本地 53 条语义化提交；远端已同步 3 条文档提交，全量 push 待 SSH 公钥登记后执行 `scripts/push_to_github.ps1`） |
+| D4 | Git 连续提交 | 语义化、逻辑拆分、非单条大提交 | `git log`（本地）；远端 `https://github.com/hua9-ai/wifi-relay-smt-agent` | PASS（本地 60 条语义化提交；远端已同步 3 条文档提交，全量 push 待 SSH 公钥登记后执行 `scripts/push_to_github.ps1`） |
 | D5 | 三案例齐全 | case01 / case02 / case03 各自 run.ps1 单命令全链 PASS | `cases/`、`scripts/run_all_cases.ps1` | `outputs/case02-stm32f103-20x30/report.json`（11/11 PASS）、`outputs/case03-555-breath-led/report.json`（11/11 PASS）、`logs/run-all-*.log` | PASS |
 
 ## 五、更新记录
@@ -63,6 +63,9 @@
 | 2026-12-24 | 负面测试双场景（锁破坏 N1 / 几何短路 N2）实测拦截成功；约束锁复验接入 case01 主链；G7 补判端点粘连 |
 | 2026-12-24 | case02 / case03 建案并全链 PASS；抽通用脚本 20_place_parts / 23_connect_nets / 24_pcb_board；run_all_cases 支持三案例 + 负面批量回归 |
 | 2026-12-24 | 负面测试运行器定型：`run-negative.ps1` + `neg/01_lock_break.js`（锁破坏）+ `neg/02_pcb_short.js`（焊盘重合）；C7 以 LOCK_VIOLATION + 无制造文件为判据，C8 以 G4 命中为判据（minClearance=-0.864mm）；三案例 + 负测批量回归四项全 PASS |
+| 2026-12-25 | A5 增量改版打通：`open --path` 加载旧 eprj3 → 板框图元原地 modify 100×70→98×68（图元 ID 不变、隔离槽未变）→ 锁定项逐条复验违规 0 → 三段校验重跑全过 → 变更对照表（变动网络 0 / 未变动 27）、12 断言 0 失败 |
+| 2026-12-25 | 修 `run.ps1` / `run-negative.ps1` 的 `Run-Lceda`：不再依赖 PATH，自动回退 `D:\lceda-pro\lceda-pro.exe`，非交互会话不再报 `lceda-pro 不是内部或外部命令` |
+| 2026-12-25 | 全量回归（三案例 + 负面双场景 + 增量改版）**5/5 PASS**：断言 18/11/11 + 负测拦截 + 增量 12；日志 `logs/run-all-20261225_190608.log`、汇总 `logs/run-all-summary-20261225_190608.json` |
 
 
 ## 六、三案例对照（2026-12-24 实测）
