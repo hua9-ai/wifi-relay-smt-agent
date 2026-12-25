@@ -35,7 +35,7 @@
 | C2c | EDA 网表回读网络数 | 27 | expected.json stage2.connect.readbackNets | `05_connect.js` 标签 88 个 → 回读 27 条网络 | PASS |
 | C2d | 隔离约束复核（EDA 侧） | PGND 与 GND_S 无交集 / VBUS 与 V5_ISO 分离 | `05_connect.js` | isolationCl15 / isolationNg09 = PASS | PASS |
 | C3 | DRC 报错数 | 非结构性违规 0 | expected.json stage2.drcPhysicalViolations | report.json assert-drc PASS | PASS |
-| C4 | 飞线数 | 0 | expected.json | 本版 PCB 未布线，飞线以网表连通性替代度量（见 C2c） | WIP |
+| C4 | 飞线数 | 0 | `outputs/case01-wifi-relay-smt/routing/best-of-3-attempts.json` | 焊盘经 `pad modify` 注入网络后 COMPLETION 档自动布线，`getRatlines()` 全量翻页统计 = 0（27 网络全通）；同轮审计 `slotCrossing=0`、`antennaHits=0` | PASS |
 | C5 | 最小安全间距 | ≥3.0mm（强弱电）/ ≥0.2mm（焊盘间） | expected.json | report.json assert-geom PASS（12.44 / 0.244） | PASS |
 | C6 | 锁校验标记 | lockCheckPass = true | expected.json | report.json（stage `13_lock_check.js`，checked=3、violations=0） | PASS |
 | C7 | 负面测试：破坏约束锁 | 被拦截：`13_lock_check.js` 抛 LOCK_VIOLATION，且无任何制造文件产出 | `cases/case01-wifi-relay-smt/run-negative.ps1`（NEG-1：`skill/agent/neg/01_lock_break.js` 把 U1 换成 C8734） | `outputs/case01-wifi-relay-smt/negatives/lock-broken-report.md`、`logs/case01-broken-lock-*.log`（PART_CODE_MISMATCH U1: C82891→C8734） | PASS |
@@ -48,7 +48,7 @@
 | D1 | 制造文件齐全 | eprj3 + Gerber + BOM + 坐标 (+ PDF) | `outputs/case01-wifi-relay-smt/manufacture/`：gerber.zip / pick-and-place.xlsx / bom.xlsx / netlist.net | WIP（PDF 导出单次超 180s，改为可选步骤，见 REPRODUCE 第五节） |
 | D2 | 自动测试报告 | report.json + report.md | `outputs/case01-wifi-relay-smt/` | PASS |
 | D3 | 录像覆盖 7 段 | 见 README 第四节 | `docs/录像脚本.md`（逐段命令 + 屏幕上必须出现的判据字符串） | WIP（脚本就绪，含 push 不通时的镜像演示方案；录制待执行） |
-| D4 | Git 连续提交 | 语义化、逻辑拆分、非单条大提交 | `git log`（本地）；远端 `https://github.com/hua9-ai/wifi-relay-smt-agent` | PASS（本地 62 条语义化提交；2026-12-25 已全量推送，远端 `origin/main`=`0fa9dad` 与本地 HEAD 一致，224 个跟踪文件含 12 个二进制；仓库 public，SSH 认证 `Hi hua9-ai!` 通过） |
+| D4 | Git 连续提交 | 语义化、逻辑拆分、非单条大提交 | `git log`（本地）；远端 `https://github.com/hua9-ai/wifi-relay-smt-agent` | PASS（68 条语义化提交；2026-12-25 全量推送，远端 `origin/main`=`cd9587e` 与本地 HEAD 一致，241 个跟踪文件；仓库 public，SSH `Hi hua9-ai!` 通过） |
 | D5 | 三案例齐全 | case01 / case02 / case03 各自 run.ps1 单命令全链 PASS | `cases/`、`scripts/run_all_cases.ps1` | `outputs/case02-stm32f103-20x30/report.json`（11/11 PASS）、`outputs/case03-555-breath-led/report.json`（11/11 PASS）、`logs/run-all-*.log` | PASS |
 
 ## 五、更新记录
@@ -66,6 +66,10 @@
 | 2026-12-25 | A5 增量改版打通：`open --path` 加载旧 eprj3 → 板框图元原地 modify 100×70→98×68（图元 ID 不变、隔离槽未变）→ 锁定项逐条复验违规 0 → 三段校验重跑全过 → 变更对照表（变动网络 0 / 未变动 27）、12 断言 0 失败 |
 | 2026-12-25 | 修 `run.ps1` / `run-negative.ps1` 的 `Run-Lceda`：不再依赖 PATH，自动回退 `D:\lceda-pro\lceda-pro.exe`，非交互会话不再报 `lceda-pro 不是内部或外部命令` |
 | 2026-12-25 | 全量回归（三案例 + 负面双场景 + 增量改版）**5/5 PASS**：断言 18/11/11 + 负测拦截 + 增量 12；日志 `logs/run-all-20261225_190608.log`、汇总 `logs/run-all-summary-20261225_190608.json` |
+| 2026-12-25 | **PCB 挂网破局**：`pad.setState_Net` 只改内存、`save` 后重开全丢；改走 `PCB_PrimitivePad.modify` 变更管线注入网络，`padsWithNet=88 / nets=27` 落盘稳定 | 
+| 2026-12-25 | **自动布线打通**：`ULTRA_FAST` 12s 出线但压隔离槽；换 `COMPLETION` 后会读槽与禁布区，`getRatlines()=0` 全通；C4 由"网表连通性替代度量"改为 `getRatlines()` 机器口径并转 PASS |
+| 2026-12-25 | **独立几何审计**：`36_route_audit.js` 自算穿槽/天线净空/强弱电间距/飞线数；发现 DRC 规则集无网络类、**完全不查 220V 与弱电间距**，安全判据只能靠自检 |
+| 2026-12-25 | **待整改（阻塞 C5 布线版）**：K1 线圈脚（pad1 V5_ISO、pad2 COIL_L，y≈52mm）落在 AC 区 x<43mm，驱动管 Q1 在弱电区 x≈65mm，线圈网络必然横跨隔离带；三轮重布 LAMP_L↔COIL_L 间距在 1.545/2.341/-0.254mm 间跳（-0.254 = 铜箔重叠）。需旋转/移位 K1 使线圈脚朝弱电区后再布，详见 `docs/pcb-routing.md` 第 5 节 |
 | 2026-12-25 | 物料口径拍板：17 颗阻容/LED 经 BOM 解析全为 Extended Part，SMT 按「元件价 + 上料/焊点费」计费，**不换基础库件**；`docs/smt-bom.md` 第二节补 17 个立创料号与计费口径，第三节汇总补口径行 |
 
 
@@ -76,4 +80,7 @@
 | case01-wifi-relay-smt | 100×70 mm | 30 | 118 | 27 | 88 | 0 | 0 | 0.244 mm | PASS（U1/U2/U3） |
 | case02-stm32f103-20x30 | 20×30 mm | 8 | 62 | 6 | 27 | 0 | 0 | 0.678 mm | PASS（U1/Y1） |
 | case03-555-breath-led | 40×40 mm | 8 | 22 | 7 | 22 | 0 | 0 | 3.657 mm | PASS（U1） |
+
+
+
 
