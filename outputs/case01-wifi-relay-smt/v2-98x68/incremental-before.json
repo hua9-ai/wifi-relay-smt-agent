@@ -1,0 +1,208 @@
+{
+  "stage": "incr-open",
+  "ok": true,
+  "tag": "before",
+  "mainPage": {
+    "uuid": "58604916724f3816",
+    "name": "P1",
+    "compCount": 31,
+    "pagesScan": 2
+  },
+  "componentCount": 30,
+  "components": [
+    {
+      "d": "C1",
+      "code": "C342974",
+      "name": "={Value}"
+    },
+    {
+      "d": "C2",
+      "code": "C48543691",
+      "name": "={Value}"
+    },
+    {
+      "d": "C3",
+      "code": "C19704",
+      "name": "={Value}"
+    },
+    {
+      "d": "C4",
+      "code": "C41398818",
+      "name": "={Value}"
+    },
+    {
+      "d": "C5",
+      "code": "C48543691",
+      "name": "={Value}"
+    },
+    {
+      "d": "C6",
+      "code": "C41398818",
+      "name": "={Value}"
+    },
+    {
+      "d": "D1",
+      "code": "C3014005",
+      "name": "={Manufacturer Part}"
+    },
+    {
+      "d": "F1",
+      "code": "C19712546",
+      "name": "={Manufacturer Part}"
+    },
+    {
+      "d": "J1",
+      "code": "C9900216560",
+      "name": "={Manufacturer Part}"
+    },
+    {
+      "d": "J2",
+      "code": "C430594",
+      "name": "={Manufacturer Part}"
+    },
+    {
+      "d": "J3",
+      "code": "C430594",
+      "name": "={Manufacturer Part}"
+    },
+    {
+      "d": "K1",
+      "code": "C35449",
+      "name": "={Manufacturer Part}"
+    },
+    {
+      "d": "LED1",
+      "code": "C9900020303",
+      "name": "={Manufacturer Part}"
+    },
+    {
+      "d": "LED2",
+      "code": "C9900003727",
+      "name": "={Manufacturer Part}"
+    },
+    {
+      "d": "Q1",
+      "code": "C2150",
+      "name": "={Manufacturer Part}"
+    },
+    {
+      "d": "R1",
+      "code": "C2913953",
+      "name": "={Value}"
+    },
+    {
+      "d": "R2",
+      "code": "C705897",
+      "name": "={Value}"
+    },
+    {
+      "d": "R3",
+      "code": "C5879572",
+      "name": "={Value}"
+    },
+    {
+      "d": "R4",
+      "code": "C5879572",
+      "name": "={Value}"
+    },
+    {
+      "d": "R5",
+      "code": "C5879572",
+      "name": "={Value}"
+    },
+    {
+      "d": "R6",
+      "code": "C2913953",
+      "name": "={Value}"
+    },
+    {
+      "d": "R7",
+      "code": "C705897",
+      "name": "={Value}"
+    },
+    {
+      "d": "R8",
+      "code": "C5123587",
+      "name": "={Value}"
+    },
+    {
+      "d": "R9",
+      "code": "C5123587",
+      "name": "={Value}"
+    },
+    {
+      "d": "RV1",
+      "code": "C49072860",
+      "name": "={Value}"
+    },
+    {
+      "d": "U1",
+      "code": "C82891",
+      "name": "={Value}"
+    },
+    {
+      "d": "U2",
+      "code": "C84681",
+      "name": "={Manufacturer Part}"
+    },
+    {
+      "d": "U3",
+      "code": "C3025164",
+      "name": "={Manufacturer Part}"
+    },
+    {
+      "d": "U4",
+      "code": "C6186",
+      "name": "={Manufacturer Part}"
+    },
+    {
+      "d": "U5",
+      "code": "C55020127",
+      "name": "={Manufacturer Part}"
+    }
+  ],
+  "codeFingerprint": "7063c71b",
+  "netCount": 27,
+  "netFingerprint": "8f5dcefa",
+  "netChars": 31428,
+  "pcb": {
+    "uuid": "0625592b92d4e38f",
+    "name": "PCB1",
+    "compCount": 30,
+    "padCount": 118,
+    "activated": true,
+    "boardOutlinePrimitives": 2,
+    "outline": {
+      "primitiveId": "ce0b40c7aa5c561e",
+      "layer": 11,
+      "lineWidthMm": 0.152,
+      "minXMm": 0,
+      "minYMm": 0,
+      "maxXMm": 100,
+      "maxYMm": 70.002,
+      "wMm": 100,
+      "hMm": 70.002,
+      "areaMm2": 7000.2,
+      "calcWidthMm": 100,
+      "calcHeightMm": 70.002
+    },
+    "slot": {
+      "primitiveId": "ef545c63b02a4bc5",
+      "layer": 11,
+      "lineWidthMm": 0.152,
+      "minXMm": 43.002,
+      "minYMm": 8.001,
+      "maxXMm": 46.99,
+      "maxYMm": 64.008,
+      "wMm": 3.988,
+      "hMm": 56.007,
+      "areaMm2": 223.36,
+      "calcWidthMm": 3.988,
+      "calcHeightMm": 56.007
+    },
+    "boardMm": {
+      "w": 100,
+      "h": 70.002
+    }
+  }
+}

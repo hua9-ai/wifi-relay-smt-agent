@@ -995,9 +995,9 @@ C1
 FOOTPRINT
 C0603
 PARTTYPE
-CGA3E2X8R1E104KT0Y0H
+DT063X7R104KNTD
 DESCRIPTION
-容值:100nF;额定电压:25V;温度系数:X8R;
+容值:100nF;精度:±10%;额定电压:16V;温度系数:X7R;
 Component Kind
 Standard
 Unique ID
@@ -1007,41 +1007,43 @@ yes
 Convert to PCB
 yes
 Device
-CGA3E2X8R1E104KT0Y0H
+DT063X7R104KNTD
 PCB Layer
 Default
 Symbol
-CGA3E2X8R1E104KT0Y0H
+DT063X7R104KNTD
 Designator
 C1
 LCSC Part Name
-100nF 25V
+DT063X7R104KNTD
 Supplier Part
-C342974
+C41398818
 Manufacturer
-TDK
+XINNA(新纳)
 Manufacturer Part
-CGA3E2X8R1E104KT0Y0H
+DT063X7R104KNTD
 Supplier Footprint
 0603
 JLCPCB Part Class
-Extended Part
+
 Datasheet
-https://item.szlcsc.com/datasheet/CGA3E2X8R1E104KT0Y0H/319824.html
+https://atta.szlcsc.com/upload/public/pdf/source/20240924/80306363FF85E97FC7DBCE1AD60F1A83.pdf
 Supplier
 LCSC
 3D Model Title
 C0603_L1.6-W0.8-H0.8
 Value
 100nF
+Tolerance
+±10%
 Voltage Rating
-25V
+16V
 Temperature Coefficient
-X8R
+X7R
 Name
 100nF
 Description
-容值:100nF;额定电压:25V;温度系数:X8R;
+容值:100nF;精度:±10%;额定电压:16V;温度系数:X7R;
 Reuse Block
 
 Group ID
@@ -1057,9 +1059,9 @@ C2
 FOOTPRINT
 C0805
 PARTTYPE
-TCC0805X7R106K6R3FTM
+0805X106K100CT_C396737
 DESCRIPTION
-容值:10uF;精度:±10%;额定电压:6.3V;
+容值:10uF;额定电压:10V;材质(温度系数):X5R;
 Component Kind
 Standard
 Unique ID
@@ -1069,41 +1071,41 @@ yes
 Convert to PCB
 yes
 Device
-TCC0805X7R106K6R3FTM
+0805X106K100CT_C396737
 PCB Layer
 Default
-Name
-10uF
+Symbol
+0805X106K100CT
 Designator
 C2
-Symbol
-TCC0805X7R106K6R3FTM
 LCSC Part Name
-10uF ±10% 6.3V
+10uF 10V
 Supplier Part
-C48543691
+C396737
 Manufacturer
-CCTC(三环)
+
 Manufacturer Part
-TCC0805X7R106K6R3FTM
+0805X106K100CT
 Supplier Footprint
 0805
 JLCPCB Part Class
 Extended Part
 Datasheet
-https://item.szlcsc.com/datasheet/TCC0805X7R106K6R3FTM/50806461.html
+
 Supplier
 LCSC
 3D Model Title
 C0805_L2.0-W1.3-H1.3
 Value
 10uF
-Tolerance
-±10%
-Voltage Rating
-6.3V
+Voltage Rated
+10V
+Temperature Coefficient
+X5R
+Name
+10uF
 Description
-容值:10uF;精度:±10%;额定电压:6.3V;
+容值:10uF;额定电压:10V;材质(温度系数):X5R;
 Reuse Block
 
 Group ID
@@ -1247,9 +1249,9 @@ C5
 FOOTPRINT
 C0805
 PARTTYPE
-TCC0805X7R106K6R3FTM
+GCM21BC71E106KE36K
 DESCRIPTION
-容值:10uF;精度:±10%;额定电压:6.3V;
+容值:10uF;精度:±10%;额定电压:25V;温度系数:X7S;
 Component Kind
 Standard
 Unique ID
@@ -1259,29 +1261,27 @@ yes
 Convert to PCB
 yes
 Device
-TCC0805X7R106K6R3FTM
+GCM21BC71E106KE36K
 PCB Layer
 Default
-Name
-10uF
+Symbol
+GCM21BC71E106KE36K
 Designator
 C5
-Symbol
-TCC0805X7R106K6R3FTM
 LCSC Part Name
-10uF ±10% 6.3V
+10uF ±10% 25V
 Supplier Part
-C48543691
+C6564254
 Manufacturer
-CCTC(三环)
+muRata(村田)
 Manufacturer Part
-TCC0805X7R106K6R3FTM
+GCM21BC71E106KE36K
 Supplier Footprint
 0805
 JLCPCB Part Class
 Extended Part
 Datasheet
-https://item.szlcsc.com/datasheet/TCC0805X7R106K6R3FTM/50806461.html
+https://item.szlcsc.com/datasheet/GCM21BC71E106KE36K/7518343.html
 Supplier
 LCSC
 3D Model Title
@@ -1291,9 +1291,13 @@ Value
 Tolerance
 ±10%
 Voltage Rating
-6.3V
+25V
+Temperature Coefficient
+X7S
+Name
+10uF
 Description
-容值:10uF;精度:±10%;额定电压:6.3V;
+容值:10uF;精度:±10%;额定电压:25V;温度系数:X7S;
 Reuse Block
 
 Group ID
@@ -1309,9 +1313,9 @@ C6
 FOOTPRINT
 C0603
 PARTTYPE
-DT063X7R104KNTD
+CGA3E2X5R1E104K080AA
 DESCRIPTION
-容值:100nF;精度:±10%;额定电压:16V;温度系数:X7R;
+容值:100nF;精度:±10%;额定电压:25V;材质(温度系数):X5R;
 Component Kind
 Standard
 Unique ID
@@ -1321,27 +1325,27 @@ yes
 Convert to PCB
 yes
 Device
-DT063X7R104KNTD
+CGA3E2X5R1E104K080AA
 PCB Layer
 Default
 Symbol
-DT063X7R104KNTD
+CGA3E2X5R1E104K080AA
 Designator
 C6
 LCSC Part Name
-DT063X7R104KNTD
+100nF ±10% 25V
 Supplier Part
-C41398818
+C188621
 Manufacturer
-XINNA(新纳)
+TDK
 Manufacturer Part
-DT063X7R104KNTD
+CGA3E2X5R1E104K080AA
 Supplier Footprint
 0603
 JLCPCB Part Class
-
+Extended Part
 Datasheet
-https://atta.szlcsc.com/upload/public/pdf/source/20240924/80306363FF85E97FC7DBCE1AD60F1A83.pdf
+https://atta.szlcsc.com/upload/public/pdf/source/20180327/C189947_36ED0B67606AD5BA10D2FADD53F9439E.pdf
 Supplier
 LCSC
 3D Model Title
@@ -1350,14 +1354,14 @@ Value
 100nF
 Tolerance
 ±10%
-Voltage Rating
-16V
+Voltage Rated
+25V
 Temperature Coefficient
-X7R
+X5R
 Name
 100nF
 Description
-容值:100nF;精度:±10%;额定电压:16V;温度系数:X7R;
+容值:100nF;精度:±10%;额定电压:25V;材质(温度系数):X5R;
 Reuse Block
 
 Group ID
@@ -1441,9 +1445,9 @@ R2
 FOOTPRINT
 R0603
 PARTTYPE
-RT0603CRD071KL
+SY0603BD1KP
 DESCRIPTION
-电阻类型:薄膜电阻;阻值:1kΩ;精度:±0.25%;功率:100mW;工作电压:75V;温度系数:±25ppm/℃;
+电阻类型:厚膜电阻;阻值:1kΩ;精度:±0.1%;功率:62.5mW;最大工作电压:-;温度系数:±25ppm/℃;
 Component Kind
 Standard
 Unique ID
@@ -1453,49 +1457,47 @@ yes
 Convert to PCB
 yes
 Device
-RT0603CRD071KL
+SY0603BD1KP
 PCB Layer
 Default
 Symbol
-RT0603CRD071KL
+SY0603BD1KP
 Designator
 R2
 LCSC Part Name
-薄膜电阻 1kΩ ±0.25% 100mW
+厚膜电阻 1kΩ ±0.1% 62.5mW
 Supplier Part
-C705897
+C2913953
 Manufacturer
-YAGEO(国巨)
+SANYEAR(叁叶源)
 Manufacturer Part
-RT0603CRD071KL
+SY0603BD1KP
 Supplier Footprint
 0603
 JLCPCB Part Class
 Extended Part
 Datasheet
-https://item.szlcsc.com/datasheet/RT0603CRD071KL/742417.html
+https://atta.szlcsc.com/upload/public/pdf/source/20210413/C2763786_98157E1BD2D9D1A8B4147C58C12D38F2.pdf
 Supplier
 LCSC
 3D Model Title
 R0603
 Type
-薄膜电阻
+厚膜电阻
 Value
 1kΩ
 Tolerance
-±0.25%
+±0.1%
 Power(Watts)
-100mW
-Voltage-Supply(Max)
-75V
+62.5mW
+Overload Voltage (Max)
+-
 Temperature Coefficient
 ±25ppm/℃
-Operating Temperature
--55℃~+155℃
 Name
 1kΩ
 Description
-电阻类型:薄膜电阻;阻值:1kΩ;精度:±0.25%;功率:100mW;工作电压:75V;温度系数:±25ppm/℃;
+电阻类型:厚膜电阻;阻值:1kΩ;精度:±0.1%;功率:62.5mW;最大工作电压:-;温度系数:±25ppm/℃;
 Reuse Block
 
 Group ID
@@ -1783,9 +1785,9 @@ R7
 FOOTPRINT
 R0603
 PARTTYPE
-RT0603CRD071KL
+SY0603BD1KP
 DESCRIPTION
-电阻类型:薄膜电阻;阻值:1kΩ;精度:±0.25%;功率:100mW;工作电压:75V;温度系数:±25ppm/℃;
+电阻类型:厚膜电阻;阻值:1kΩ;精度:±0.1%;功率:62.5mW;最大工作电压:-;温度系数:±25ppm/℃;
 Component Kind
 Standard
 Unique ID
@@ -1795,49 +1797,47 @@ yes
 Convert to PCB
 yes
 Device
-RT0603CRD071KL
+SY0603BD1KP
 PCB Layer
 Default
 Symbol
-RT0603CRD071KL
+SY0603BD1KP
 Designator
 R7
 LCSC Part Name
-薄膜电阻 1kΩ ±0.25% 100mW
+厚膜电阻 1kΩ ±0.1% 62.5mW
 Supplier Part
-C705897
+C2913953
 Manufacturer
-YAGEO(国巨)
+SANYEAR(叁叶源)
 Manufacturer Part
-RT0603CRD071KL
+SY0603BD1KP
 Supplier Footprint
 0603
 JLCPCB Part Class
 Extended Part
 Datasheet
-https://item.szlcsc.com/datasheet/RT0603CRD071KL/742417.html
+https://atta.szlcsc.com/upload/public/pdf/source/20210413/C2763786_98157E1BD2D9D1A8B4147C58C12D38F2.pdf
 Supplier
 LCSC
 3D Model Title
 R0603
 Type
-薄膜电阻
+厚膜电阻
 Value
 1kΩ
 Tolerance
-±0.25%
+±0.1%
 Power(Watts)
-100mW
-Voltage-Supply(Max)
-75V
+62.5mW
+Overload Voltage (Max)
+-
 Temperature Coefficient
 ±25ppm/℃
-Operating Temperature
--55℃~+155℃
 Name
 1kΩ
 Description
-电阻类型:薄膜电阻;阻值:1kΩ;精度:±0.25%;功率:100mW;工作电压:75V;温度系数:±25ppm/℃;
+电阻类型:厚膜电阻;阻值:1kΩ;精度:±0.1%;功率:62.5mW;最大工作电压:-;温度系数:±25ppm/℃;
 Reuse Block
 
 Group ID
@@ -1853,9 +1853,9 @@ R8
 FOOTPRINT
 R0603
 PARTTYPE
-HoAR0603-1/10W-5.1KR-0.1%-TCR25
+RMC06035.1K1%N
 DESCRIPTION
-电阻类型:陶瓷电阻;阻值:5.1kΩ;精度:±0.1%;功率:100mW;温度系数:±25ppm/℃;
+电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:50V;温度系数:±100ppm/℃;
 Component Kind
 Standard
 Unique ID
@@ -1865,45 +1865,49 @@ yes
 Convert to PCB
 yes
 Device
-HoAR0603-1/10W-5.1KR-0.1%-TCR25
+RMC06035.1K1%N
 PCB Layer
 Default
 Symbol
-HOAR0603-1/10W-5.1KR-0.1%-TCR25
+RMC06035.1K1%N
 Designator
 R8
 LCSC Part Name
-陶瓷电阻 5.1kΩ ±0.1% 100mW
+厚膜电阻 5.1kΩ ±1% 100mW
 Supplier Part
-C5123587
+C269716
 Manufacturer
-Milliohm(毫欧)
+Tyohm(幸亚电阻)
 Manufacturer Part
-HoAR0603-1/10W-5.1KR-0.1%-TCR25
+RMC06035.1K1%N
 Supplier Footprint
 0603
 JLCPCB Part Class
 Extended Part
 Datasheet
-https://item.szlcsc.com/datasheet/HoAR0603-1%252F10W-5.1KR-0.1%2525-TCR25/5717802.html
+https://item.szlcsc.com/datasheet/RMC06035.1K1%2525N/259156.html
 Supplier
 LCSC
 3D Model Title
 R0603
 Type
-陶瓷电阻
+厚膜电阻
 Value
 5.1kΩ
 Tolerance
-±0.1%
+±1%
 Power(Watts)
 100mW
+Voltage-Supply(Max)
+50V
 Temperature Coefficient
-±25ppm/℃
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
 Name
 5.1kΩ
 Description
-电阻类型:陶瓷电阻;阻值:5.1kΩ;精度:±0.1%;功率:100mW;温度系数:±25ppm/℃;
+电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:50V;温度系数:±100ppm/℃;
 Reuse Block
 
 Group ID
@@ -1919,9 +1923,9 @@ R9
 FOOTPRINT
 R0603
 PARTTYPE
-HoAR0603-1/10W-5.1KR-0.1%-TCR25
+RMC06035.1K1%N
 DESCRIPTION
-电阻类型:陶瓷电阻;阻值:5.1kΩ;精度:±0.1%;功率:100mW;温度系数:±25ppm/℃;
+电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:50V;温度系数:±100ppm/℃;
 Component Kind
 Standard
 Unique ID
@@ -1931,45 +1935,49 @@ yes
 Convert to PCB
 yes
 Device
-HoAR0603-1/10W-5.1KR-0.1%-TCR25
+RMC06035.1K1%N
 PCB Layer
 Default
 Symbol
-HOAR0603-1/10W-5.1KR-0.1%-TCR25
+RMC06035.1K1%N
 Designator
 R9
 LCSC Part Name
-陶瓷电阻 5.1kΩ ±0.1% 100mW
+厚膜电阻 5.1kΩ ±1% 100mW
 Supplier Part
-C5123587
+C269716
 Manufacturer
-Milliohm(毫欧)
+Tyohm(幸亚电阻)
 Manufacturer Part
-HoAR0603-1/10W-5.1KR-0.1%-TCR25
+RMC06035.1K1%N
 Supplier Footprint
 0603
 JLCPCB Part Class
 Extended Part
 Datasheet
-https://item.szlcsc.com/datasheet/HoAR0603-1%252F10W-5.1KR-0.1%2525-TCR25/5717802.html
+https://item.szlcsc.com/datasheet/RMC06035.1K1%2525N/259156.html
 Supplier
 LCSC
 3D Model Title
 R0603
 Type
-陶瓷电阻
+厚膜电阻
 Value
 5.1kΩ
 Tolerance
-±0.1%
+±1%
 Power(Watts)
 100mW
+Voltage-Supply(Max)
+50V
 Temperature Coefficient
-±25ppm/℃
+±100ppm/℃
+Operating Temperature
+-55℃~+155℃
 Name
 5.1kΩ
 Description
-电阻类型:陶瓷电阻;阻值:5.1kΩ;精度:±0.1%;功率:100mW;温度系数:±25ppm/℃;
+电阻类型:厚膜电阻;阻值:5.1kΩ;精度:±1%;功率:100mW;工作电压:50V;温度系数:±100ppm/℃;
 Reuse Block
 
 Group ID

@@ -1,0 +1,23 @@
+{
+  "stage": "lock-check",
+  "ok": true,
+  "project": "wifi-relay-smt-case01(v2)",
+  "checkedDesignators": [
+    "U1",
+    "U2",
+    "U3"
+  ],
+  "checkedCount": 3,
+  "observedDesignators": 30,
+  "violations": [],
+  "anomalies": [
+    {
+      "page": "58604916724f3816",
+      "reason": "no designator"
+    },
+    {
+      "page": "e753da823b8e03a1",
+      "reason": "no designator"
+    }
+  ]
+}

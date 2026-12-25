@@ -1,0 +1,50 @@
+[2026-12-25 19:10:00.170] CLI> lceda-pro doctor
+[2026-12-25 19:10:00.183] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/190959.661:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"endpoint":"JLCEDAPro81c78dfb","connected":true,"bridgeVersion":"4.1.128.eafc08c8","versionMatch":true,"resultChannel":true},"logs":[],"durationMs":6} |
+[2026-12-25 19:10:00.201] 工作副本已存在，重建：D:\LCEDA-Pro\projects\WiFi远程控制灯开关设置_SMT版 v2 20261225
+[2026-12-25 19:10:00.332] 基线复制完成：D:\LCEDA-Pro\projects\WiFi远程控制灯开关设置_SMT版 v2 20261225\WiFi远程控制灯开关设置_SMT版 v2 20261225.eprj3
+[2026-12-25 19:10:02.108] CLI> lceda-pro open --path D:\LCEDA-Pro\projects\WiFi远程控制灯开关设置_SMT版 v2 20261225\WiFi远程控制灯开关设置_SMT版 v2 20261225.eprj3
+[2026-12-25 19:10:02.111] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/191001.030:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"sessionId":"6cc9c489-e3fb-4e94-b055-22016a9023e8","renderId":25,"path":"D:\\LCEDA-Pro\\projects\\WiFi远程控制灯开关设置_SMT版 v2 20261225\\WiFi远程控制灯开关设置_SMT版 v2 20261225.eprj3","headless":false},"log
+[2026-12-25 19:10:02.116] session=6cc9c489-e3fb-4e94-b055-22016a9023e8（打开既有工程，非新建）
+[2026-12-25 19:10:12.437] CLI> lceda-pro invoke --session 6cc9c489-e3fb-4e94-b055-22016a9023e8 --code-file D:\wifi-relay-smt-agent\skill\agent\30_incr_open.js --timeout 240000 --args {"expect_components":30,"tag":"before"}
+[2026-12-25 19:10:12.440] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/191002.914:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"stage":"incr-open","ok":true,"tag":"before","mainPage":{"uuid":"58604916724f3816","name":"P1","compCount":31,"pagesScan":2},"componentCount":30,"components":[{"d":"C1","code":"C342974","nam
+[2026-12-25 19:10:12.456] before: comps=30 nets=27 fp=8f5dcefa board=100x70.002mm pads=118
+[2026-12-25 19:10:14.504] CLI> lceda-pro invoke --session 6cc9c489-e3fb-4e94-b055-22016a9023e8 --code-file D:\wifi-relay-smt-agent\skill\agent\31_incr_patch.js --timeout 240000 --args {"old_w_mm":100,"new_w_mm":98.0,"old_h_mm":70.002,"new_h_mm":68.0}
+[2026-12-25 19:10:14.508] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/191013.220:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"stage":"incr-patch","ok":true,"patch":{"kind":"BOARD_OUTLINE_SHRINK","lockedItem":false,"clause":"CL-23 板框上限（只缩不放）"},"outlinePrimitiveId":"ce0b40c7aa5c561e","beforeMm":{"w":100,"h":70.002},
+[2026-12-25 19:10:14.525] patch: 100x70.002 -> 97.993x67.996mm outlineId=ce0b40c7aa5c561e 图元数 2->2 槽未变=True
+[2026-12-25 19:10:16.348] CLI> lceda-pro invoke --session 6cc9c489-e3fb-4e94-b055-22016a9023e8 --code-file D:\wifi-relay-smt-agent\skill\agent\13_lock_check.js --timeout 240000 --args {"locked":{"U1":"C82891","U2":"C84681","U3":"C3025164"},"strict":true,"project_label":"wifi-relay-smt-case01(v2)","clause_map":{"U1":"CL-01/CL-19","U3":"CL-21","U2":"CL-06"}}
+[2026-12-25 19:10:16.349] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/191015.277:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"stage":"lock-check","ok":true,"project":"wifi-relay-smt-case01(v2)","checkedDesignators":["U1","U2","U3"],"checkedCount":3,"observedDesignators":30,"violations":[],"anomalies":[{"page":"586
+[2026-12-25 19:10:16.356] lock-check: 锁定条目=3 画布读到器件=30 违规=0 => PASS
+[2026-12-25 19:10:18.970] CLI> lceda-pro invoke --session 6cc9c489-e3fb-4e94-b055-22016a9023e8 --code-file D:\wifi-relay-smt-agent\skill\agent\30_incr_open.js --timeout 240000 --args {"expect_components":30,"tag":"after"}
+[2026-12-25 19:10:18.973] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/191017.079:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"stage":"incr-open","ok":true,"tag":"after","mainPage":{"uuid":"58604916724f3816","name":"P1","compCount":31,"pagesScan":2},"componentCount":30,"components":[{"d":"C1","code":"C342974","name
+[2026-12-25 19:10:18.996] after: comps=30 nets=27 fp=8f5dcefa board=97.993x67.996mm pads=118
+[2026-12-25 19:10:20.504] CLI> lceda-pro format validate --file D:\LCEDA-Pro\projects\WiFi远程控制灯开关设置_SMT版 v2 20261225\pcb\PCB1.epcb2
+[2026-12-25 19:10:20.507] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/191019.771:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"ok":false,"input":{"kind":"file","bytes":665449,"records":2318,"bom":false,"crlf":false,"path":"D:\\LCEDA-Pro\\projects\\WiFi远程控制灯开关设置_SMT版 v2 20261225\\pcb\\PCB1.epcb2"},"docs":[{"index":0
+[2026-12-25 19:10:21.898] CLI> lceda-pro format validate --file D:\LCEDA-Pro\projects\WiFi远程控制灯开关设置_SMT版 v2 20261225\sch\Schematic1\P1.esch2
+[2026-12-25 19:10:21.900] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/191021.234:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"ok":true,"input":{"kind":"file","bytes":1022466,"records":3192,"bom":false,"crlf":false,"path":"D:\\LCEDA-Pro\\projects\\WiFi远程控制灯开关设置_SMT版 v2 20261225\\sch\\Schematic1\\P1.esch2"},"docs":[
+[2026-12-25 19:10:23.195] CLI> lceda-pro format validate --file D:\LCEDA-Pro\projects\WiFi远程控制灯开关设置_SMT版 v2 20261225\sch\Schematic1_1\P1.esch2
+[2026-12-25 19:10:23.196] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/191022.547:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"ok":true,"input":{"kind":"file","bytes":78253,"records":90,"bom":false,"crlf":false,"path":"D:\\LCEDA-Pro\\projects\\WiFi远程控制灯开关设置_SMT版 v2 20261225\\sch\\Schematic1_1\\P1.esch2"},"docs":[{"
+[2026-12-25 19:10:23.199] format-validate: 3 个源文件全部通过
+[2026-12-25 19:10:24.858] CLI> lceda-pro invoke --session 6cc9c489-e3fb-4e94-b055-22016a9023e8 --code-file D:\wifi-relay-smt-agent\skill\agent\09_drc.js --timeout 240000 --args {"project_name":"wifi-relay-smt-case01-v2"}
+[2026-12-25 19:10:24.859] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/191023.909:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"stage":"drc","ok":true,"checkedAt":1798197024642,"state":"failed","totalCount":1,"structuralErrors":["Import Changes"],"structuralNote":"PCB 器件由 API 直接创建，与原理图未建立 import 关联（已知限制，非电气违规）","phy
+[2026-12-25 19:10:24.863] drc: 结构性= 物理违规=0
+[2026-12-25 19:10:26.155] CLI> lceda-pro invoke --session 6cc9c489-e3fb-4e94-b055-22016a9023e8 --code-file D:\wifi-relay-smt-agent\skill\agent\10_geom_check.js --timeout 240000 --args {"project_name":"wifi-relay-smt-case01-v2"}
+[2026-12-25 19:10:26.156] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/191025.596:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"stage":"geom-check","ok":true,"padCount":118,"componentCount":30,"trackCount":0,"trackCrossCount":0,"trackTieCount":0,"minClearanceMm":0.244,"minClearancePair":["U3.4","R1.1"],"isolationCle
+[2026-12-25 19:10:26.160] geom: 问题=0 最小焊盘间距=0.244mm 强弱电=12.44mm
+[2026-12-25 19:10:28.328] CLI> lceda-pro invoke --session 6cc9c489-e3fb-4e94-b055-22016a9023e8 --code-file D:\wifi-relay-smt-agent\skill\agent\11_export.js --timeout 240000 --args {"out_dir":"D:\\wifi-relay-smt-agent\\outputs\\case01-wifi-relay-smt\\v2-98x68\\manufacture"}
+[2026-12-25 19:10:28.330] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/191026.916:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"stage":"export","ok":true,"outDir":"D:\\wifi-relay-smt-agent\\outputs\\case01-wifi-relay-smt\\v2-98x68\\manufacture","savedFiles":["gerber.zip","pick-and-place.xlsx","bom.xlsx","netlist.net
+[2026-12-25 19:10:28.332] export: gerber.zip, pick-and-place.xlsx, bom.xlsx, netlist.net
+[2026-12-25 19:10:28.340] assert boardWmm: expected=98 actual=97.993 => PASS
+[2026-12-25 19:10:28.341] assert boardHmm: expected=68 actual=67.996 => PASS
+[2026-12-25 19:10:28.344] assert componentCount: expected=30 actual=30 => PASS
+[2026-12-25 19:10:28.347] assert codeFingerprint: expected=7063c71b actual=7063c71b => PASS
+[2026-12-25 19:10:28.353] assert netCount: expected=27 actual=27 => PASS
+[2026-12-25 19:10:28.354] assert netFingerprint: expected=8f5dcefa actual=8f5dcefa => PASS
+[2026-12-25 19:10:28.356] assert padCount: expected=118 actual=118 => PASS
+[2026-12-25 19:10:28.359] assert drcPhysicalViolations: expected=0 actual=0 => PASS
+[2026-12-25 19:10:28.360] assert geomIssueCount: expected=0 actual=0 => PASS
+[2026-12-25 19:10:28.362] assert minPadClearanceMmAtLeast: expected=0.2 actual=0.244 => PASS
+[2026-12-25 19:10:28.364] assert isolationClearanceMmAtLeast: expected=3.0 actual=12.44 => PASS
+[2026-12-25 19:10:28.366] assert exportFiles: expected=4 actual=4 => PASS
+[2026-12-25 19:10:28.406] verdict=PASS steps=10 asserts=12 failed=0
+[2026-12-25 19:10:29.784] CLI> lceda-pro session close --session 6cc9c489-e3fb-4e94-b055-22016a9023e8 --destroy true
+[2026-12-25 19:10:29.785] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/191029.152:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"sessionId":"6cc9c489-e3fb-4e94-b055-22016a9023e8","status":"closed","headless":false},"logs":[],"durationMs":20} |

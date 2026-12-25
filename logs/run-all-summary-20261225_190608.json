@@ -1,0 +1,40 @@
+{
+  "startedAt": "20261225_190608",
+  "includeNegative": true,
+  "includeIncremental": true,
+  "results": [
+    {
+      "case": "case01-wifi-relay-smt",
+      "status": "PASS",
+      "asserts": 18,
+      "failedAsserts": 0,
+      "log": "case01-wifi-relay-smt-stdout-20261225_190608.log"
+    },
+    {
+      "case": "case02-stm32f103-20x30",
+      "status": "PASS",
+      "asserts": 11,
+      "failedAsserts": 0,
+      "log": "case02-stm32f103-20x30-stdout-20261225_190608.log"
+    },
+    {
+      "case": "case03-555-breath-led",
+      "status": "PASS",
+      "asserts": 11,
+      "failedAsserts": 0,
+      "log": "case03-555-breath-led-stdout-20261225_190608.log"
+    },
+    {
+      "case": "case01-wifi-relay-smt (negative)",
+      "status": "PASS",
+      "log": "case01-negative-stdout-20261225_190608.log"
+    },
+    {
+      "case": "case01-wifi-relay-smt (incremental)",
+      "status": "PASS",
+      "asserts": 12,
+      "log": "case01-incremental-stdout-20261225_190608.log"
+    }
+  ],
+  "allPass": true
+}

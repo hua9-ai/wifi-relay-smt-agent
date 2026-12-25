@@ -1,0 +1,3 @@
+[2026-12-25 19:04:49.899] NEG-1 约束锁破坏：U1 C82891 → C8734（故意改锁定料号）
+[2026-12-25 19:04:50.411] FAIL> The term 'lceda-pro' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.

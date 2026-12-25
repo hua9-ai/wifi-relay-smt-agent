@@ -1,0 +1,1001 @@
+{
+  "case": "case01-wifi-relay-smt",
+  "mode": "incremental",
+  "startedAt": "20261225_190958",
+  "baseline": "D:\\LCEDA-Pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261224221610\\WiFi远程控制灯开关设置_SMT版 20261224221610.eprj3",
+  "workProject": "D:\\LCEDA-Pro\\projects\\WiFi远程控制灯开关设置_SMT版 v2 20261225\\WiFi远程控制灯开关设置_SMT版 v2 20261225.eprj3",
+  "patch": {
+    "stage": "incr-patch",
+    "ok": true,
+    "patch": {
+      "kind": "BOARD_OUTLINE_SHRINK",
+      "lockedItem": false,
+      "clause": "CL-23 板框上限（只缩不放）"
+    },
+    "outlinePrimitiveId": "ce0b40c7aa5c561e",
+    "beforeMm": {
+      "w": 100,
+      "h": 70.002
+    },
+    "afterMm": {
+      "w": 97.993,
+      "h": 67.996
+    },
+    "slotMm": {
+      "x1": 43.002,
+      "y1": 8.001,
+      "x2": 46.99,
+      "y2": 64.008
+    },
+    "slotUnchanged": true,
+    "outlinePrimitiveIdStable": true,
+    "primitiveCountBefore": 2,
+    "primitiveCountAfter": 2
+  },
+  "steps": [
+    {
+      "stage": "open --path",
+      "ok": true,
+      "session": "6cc9c489-e3fb-4e94-b055-22016a9023e8"
+    },
+    {
+      "stage": "30_incr_open(before)",
+      "ok": true,
+      "value": {
+        "stage": "incr-open",
+        "ok": true,
+        "tag": "before",
+        "mainPage": {
+          "uuid": "58604916724f3816",
+          "name": "P1",
+          "compCount": 31,
+          "pagesScan": 2
+        },
+        "componentCount": 30,
+        "components": [
+          {
+            "d": "C1",
+            "code": "C342974",
+            "name": "={Value}"
+          },
+          {
+            "d": "C2",
+            "code": "C48543691",
+            "name": "={Value}"
+          },
+          {
+            "d": "C3",
+            "code": "C19704",
+            "name": "={Value}"
+          },
+          {
+            "d": "C4",
+            "code": "C41398818",
+            "name": "={Value}"
+          },
+          {
+            "d": "C5",
+            "code": "C48543691",
+            "name": "={Value}"
+          },
+          {
+            "d": "C6",
+            "code": "C41398818",
+            "name": "={Value}"
+          },
+          {
+            "d": "D1",
+            "code": "C3014005",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "F1",
+            "code": "C19712546",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "J1",
+            "code": "C9900216560",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "J2",
+            "code": "C430594",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "J3",
+            "code": "C430594",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "K1",
+            "code": "C35449",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "LED1",
+            "code": "C9900020303",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "LED2",
+            "code": "C9900003727",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "Q1",
+            "code": "C2150",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "R1",
+            "code": "C2913953",
+            "name": "={Value}"
+          },
+          {
+            "d": "R2",
+            "code": "C705897",
+            "name": "={Value}"
+          },
+          {
+            "d": "R3",
+            "code": "C5879572",
+            "name": "={Value}"
+          },
+          {
+            "d": "R4",
+            "code": "C5879572",
+            "name": "={Value}"
+          },
+          {
+            "d": "R5",
+            "code": "C5879572",
+            "name": "={Value}"
+          },
+          {
+            "d": "R6",
+            "code": "C2913953",
+            "name": "={Value}"
+          },
+          {
+            "d": "R7",
+            "code": "C705897",
+            "name": "={Value}"
+          },
+          {
+            "d": "R8",
+            "code": "C5123587",
+            "name": "={Value}"
+          },
+          {
+            "d": "R9",
+            "code": "C5123587",
+            "name": "={Value}"
+          },
+          {
+            "d": "RV1",
+            "code": "C49072860",
+            "name": "={Value}"
+          },
+          {
+            "d": "U1",
+            "code": "C82891",
+            "name": "={Value}"
+          },
+          {
+            "d": "U2",
+            "code": "C84681",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "U3",
+            "code": "C3025164",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "U4",
+            "code": "C6186",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "U5",
+            "code": "C55020127",
+            "name": "={Manufacturer Part}"
+          }
+        ],
+        "codeFingerprint": "7063c71b",
+        "netCount": 27,
+        "netFingerprint": "8f5dcefa",
+        "netChars": 31428,
+        "pcb": {
+          "uuid": "0625592b92d4e38f",
+          "name": "PCB1",
+          "compCount": 30,
+          "padCount": 118,
+          "activated": true,
+          "boardOutlinePrimitives": 2,
+          "outline": {
+            "primitiveId": "ce0b40c7aa5c561e",
+            "layer": 11,
+            "lineWidthMm": 0.152,
+            "minXMm": 0,
+            "minYMm": 0,
+            "maxXMm": 100,
+            "maxYMm": 70.002,
+            "wMm": 100,
+            "hMm": 70.002,
+            "areaMm2": 7000.2,
+            "calcWidthMm": 100,
+            "calcHeightMm": 70.002
+          },
+          "slot": {
+            "primitiveId": "ef545c63b02a4bc5",
+            "layer": 11,
+            "lineWidthMm": 0.152,
+            "minXMm": 43.002,
+            "minYMm": 8.001,
+            "maxXMm": 46.99,
+            "maxYMm": 64.008,
+            "wMm": 3.988,
+            "hMm": 56.007,
+            "areaMm2": 223.36,
+            "calcWidthMm": 3.988,
+            "calcHeightMm": 56.007
+          },
+          "boardMm": {
+            "w": 100,
+            "h": 70.002
+          }
+        }
+      }
+    },
+    {
+      "stage": "31_incr_patch",
+      "ok": true,
+      "value": {
+        "stage": "incr-patch",
+        "ok": true,
+        "patch": {
+          "kind": "BOARD_OUTLINE_SHRINK",
+          "lockedItem": false,
+          "clause": "CL-23 板框上限（只缩不放）"
+        },
+        "outlinePrimitiveId": "ce0b40c7aa5c561e",
+        "beforeMm": {
+          "w": 100,
+          "h": 70.002
+        },
+        "afterMm": {
+          "w": 97.993,
+          "h": 67.996
+        },
+        "slotMm": {
+          "x1": 43.002,
+          "y1": 8.001,
+          "x2": 46.99,
+          "y2": 64.008
+        },
+        "slotUnchanged": true,
+        "outlinePrimitiveIdStable": true,
+        "primitiveCountBefore": 2,
+        "primitiveCountAfter": 2
+      }
+    },
+    {
+      "stage": "13_lock_check",
+      "ok": true,
+      "value": {
+        "stage": "lock-check",
+        "ok": true,
+        "project": "wifi-relay-smt-case01(v2)",
+        "checkedDesignators": [
+          "U1",
+          "U2",
+          "U3"
+        ],
+        "checkedCount": 3,
+        "observedDesignators": 30,
+        "violations": [],
+        "anomalies": [
+          {
+            "page": "58604916724f3816",
+            "reason": "no designator"
+          },
+          {
+            "page": "e753da823b8e03a1",
+            "reason": "no designator"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "30_incr_open(after)",
+      "ok": true,
+      "value": {
+        "stage": "incr-open",
+        "ok": true,
+        "tag": "after",
+        "mainPage": {
+          "uuid": "58604916724f3816",
+          "name": "P1",
+          "compCount": 31,
+          "pagesScan": 2
+        },
+        "componentCount": 30,
+        "components": [
+          {
+            "d": "C1",
+            "code": "C342974",
+            "name": "={Value}"
+          },
+          {
+            "d": "C2",
+            "code": "C48543691",
+            "name": "={Value}"
+          },
+          {
+            "d": "C3",
+            "code": "C19704",
+            "name": "={Value}"
+          },
+          {
+            "d": "C4",
+            "code": "C41398818",
+            "name": "={Value}"
+          },
+          {
+            "d": "C5",
+            "code": "C48543691",
+            "name": "={Value}"
+          },
+          {
+            "d": "C6",
+            "code": "C41398818",
+            "name": "={Value}"
+          },
+          {
+            "d": "D1",
+            "code": "C3014005",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "F1",
+            "code": "C19712546",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "J1",
+            "code": "C9900216560",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "J2",
+            "code": "C430594",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "J3",
+            "code": "C430594",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "K1",
+            "code": "C35449",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "LED1",
+            "code": "C9900020303",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "LED2",
+            "code": "C9900003727",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "Q1",
+            "code": "C2150",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "R1",
+            "code": "C2913953",
+            "name": "={Value}"
+          },
+          {
+            "d": "R2",
+            "code": "C705897",
+            "name": "={Value}"
+          },
+          {
+            "d": "R3",
+            "code": "C5879572",
+            "name": "={Value}"
+          },
+          {
+            "d": "R4",
+            "code": "C5879572",
+            "name": "={Value}"
+          },
+          {
+            "d": "R5",
+            "code": "C5879572",
+            "name": "={Value}"
+          },
+          {
+            "d": "R6",
+            "code": "C2913953",
+            "name": "={Value}"
+          },
+          {
+            "d": "R7",
+            "code": "C705897",
+            "name": "={Value}"
+          },
+          {
+            "d": "R8",
+            "code": "C5123587",
+            "name": "={Value}"
+          },
+          {
+            "d": "R9",
+            "code": "C5123587",
+            "name": "={Value}"
+          },
+          {
+            "d": "RV1",
+            "code": "C49072860",
+            "name": "={Value}"
+          },
+          {
+            "d": "U1",
+            "code": "C82891",
+            "name": "={Value}"
+          },
+          {
+            "d": "U2",
+            "code": "C84681",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "U3",
+            "code": "C3025164",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "U4",
+            "code": "C6186",
+            "name": "={Manufacturer Part}"
+          },
+          {
+            "d": "U5",
+            "code": "C55020127",
+            "name": "={Manufacturer Part}"
+          }
+        ],
+        "codeFingerprint": "7063c71b",
+        "netCount": 27,
+        "netFingerprint": "8f5dcefa",
+        "netChars": 31428,
+        "pcb": {
+          "uuid": "0625592b92d4e38f",
+          "name": "PCB1",
+          "compCount": 30,
+          "padCount": 118,
+          "activated": true,
+          "boardOutlinePrimitives": 2,
+          "outline": {
+            "primitiveId": "ce0b40c7aa5c561e",
+            "layer": 11,
+            "lineWidthMm": 0.152,
+            "minXMm": 0,
+            "minYMm": 0,
+            "maxXMm": 97.993,
+            "maxYMm": 67.996,
+            "wMm": 97.993,
+            "hMm": 67.996,
+            "areaMm2": 6663.13,
+            "calcWidthMm": 97.993,
+            "calcHeightMm": 67.996
+          },
+          "slot": {
+            "primitiveId": "ef545c63b02a4bc5",
+            "layer": 11,
+            "lineWidthMm": 0.152,
+            "minXMm": 43.002,
+            "minYMm": 8.001,
+            "maxXMm": 46.99,
+            "maxYMm": 64.008,
+            "wMm": 3.988,
+            "hMm": 56.007,
+            "areaMm2": 223.36,
+            "calcWidthMm": 3.988,
+            "calcHeightMm": 56.007
+          },
+          "boardMm": {
+            "w": 97.993,
+            "h": 67.996
+          }
+        }
+      }
+    },
+    {
+      "stage": "format-validate",
+      "ok": true,
+      "fileCount": 3,
+      "files": [
+        {
+          "file": "D:\\LCEDA-Pro\\projects\\WiFi远程控制灯开关设置_SMT版 v2 20261225\\pcb\\PCB1.epcb2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"preferenceConfig\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "preferenceConfig",
+              "docIndex": 65,
+              "docUuid": "0625592b92d4e38f",
+              "docType": "PCB",
+              "recordIndex": 2062,
+              "fileLine": 2063,
+              "offset": 580234,
+              "type": "PREFERENCE",
+              "id": "PREFERENCE"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 65,
+              "docUuid": "0625592b92d4e38f",
+              "docType": "PCB",
+              "recordIndex": 2067,
+              "fileLine": 2068,
+              "offset": 582210,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"DRC\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 65,
+              "docUuid": "0625592b92d4e38f",
+              "docType": "PCB",
+              "recordIndex": 2068,
+              "fileLine": 2069,
+              "offset": 582300,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 65,
+              "docUuid": "0625592b92d4e38f",
+              "docType": "PCB",
+              "recordIndex": 2069,
+              "fileLine": 2070,
+              "offset": 582403,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.board=\"2170f60d9fa9ac8d\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "board",
+              "value": "2170f60d9fa9ac8d",
+              "docIndex": 65,
+              "docUuid": "0625592b92d4e38f",
+              "docType": "PCB",
+              "recordIndex": 1930,
+              "fileLine": 1931,
+              "offset": 551830,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\LCEDA-Pro\\projects\\WiFi远程控制灯开关设置_SMT版 v2 20261225\\sch\\Schematic1\\P1.esch2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "SCH_PAGE 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 64,
+              "docUuid": "58604916724f3816",
+              "docType": "SCH_PAGE"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.schematic=\"f66a40bae000bd6f\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "schematic",
+              "value": "f66a40bae000bd6f",
+              "docIndex": 64,
+              "docUuid": "58604916724f3816",
+              "docType": "SCH_PAGE",
+              "recordIndex": 1940,
+              "fileLine": 1941,
+              "offset": 603387,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\LCEDA-Pro\\projects\\WiFi远程控制灯开关设置_SMT版 v2 20261225\\sch\\Schematic1_1\\P1.esch2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "SCH_PAGE 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 3,
+              "docUuid": "e753da823b8e03a1",
+              "docType": "SCH_PAGE"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.schematic=\"f384079e3f4dbeb9\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "schematic",
+              "value": "f384079e3f4dbeb9",
+              "docIndex": 3,
+              "docUuid": "e753da823b8e03a1",
+              "docType": "SCH_PAGE",
+              "recordIndex": 56,
+              "fileLine": 57,
+              "offset": 65731,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "09_drc.js",
+      "ok": true,
+      "value": {
+        "stage": "drc",
+        "ok": true,
+        "checkedAt": 1798197024642,
+        "state": "failed",
+        "totalCount": 1,
+        "structuralErrors": [
+          "Import Changes"
+        ],
+        "structuralNote": "PCB 器件由 API 直接创建，与原理图未建立 import 关联（已知限制，非电气违规）",
+        "physicalViolationCount": 0,
+        "physicalViolations": []
+      }
+    },
+    {
+      "stage": "10_geom_check.js",
+      "ok": true,
+      "value": {
+        "stage": "geom-check",
+        "ok": true,
+        "padCount": 118,
+        "componentCount": 30,
+        "trackCount": 0,
+        "trackCrossCount": 0,
+        "trackTieCount": 0,
+        "minClearanceMm": 0.244,
+        "minClearancePair": [
+          "U3.4",
+          "R1.1"
+        ],
+        "isolationClearanceMm": 12.44,
+        "isolationClearancePair": [
+          "K1.2",
+          "D1.1"
+        ],
+        "zones": {
+          "acMaxX": 42,
+          "bandMin": 42,
+          "bandMax": 50,
+          "dcMinX": 52,
+          "antennaKeepoutMinX": 94
+        },
+        "issues": [],
+        "issueCount": 0
+      }
+    },
+    {
+      "stage": "11_export.js",
+      "ok": true,
+      "value": {
+        "stage": "export",
+        "ok": true,
+        "outDir": "D:\\wifi-relay-smt-agent\\outputs\\case01-wifi-relay-smt\\v2-98x68\\manufacture",
+        "savedFiles": [
+          "gerber.zip",
+          "pick-and-place.xlsx",
+          "bom.xlsx",
+          "netlist.net"
+        ],
+        "failedFiles": []
+      }
+    },
+    {
+      "stage": "assert",
+      "ok": true,
+      "items": [
+        {
+          "metric": "boardWmm",
+          "expected": 98.0,
+          "actual": 97.993,
+          "pass": true,
+          "note": "板框宽度按补丁尺寸"
+        },
+        {
+          "metric": "boardHmm",
+          "expected": 68.0,
+          "actual": 67.996,
+          "pass": true,
+          "note": "板框高度按补丁尺寸"
+        },
+        {
+          "metric": "componentCount",
+          "expected": 30,
+          "actual": 30,
+          "pass": true,
+          "note": "改版不动器件数量"
+        },
+        {
+          "metric": "codeFingerprint",
+          "expected": "7063c71b",
+          "actual": "7063c71b",
+          "pass": true,
+          "note": "料号集合逐字一致（锁未被触碰）"
+        },
+        {
+          "metric": "netCount",
+          "expected": 27,
+          "actual": 27,
+          "pass": true,
+          "note": "网络数不变"
+        },
+        {
+          "metric": "netFingerprint",
+          "expected": "8f5dcefa",
+          "actual": "8f5dcefa",
+          "pass": true,
+          "note": "网表文本逐字一致 ⇒ 0 条网络变动"
+        },
+        {
+          "metric": "padCount",
+          "expected": 118,
+          "actual": 118,
+          "pass": true,
+          "note": "焊盘数不变"
+        },
+        {
+          "metric": "drcPhysicalViolations",
+          "expected": 0,
+          "actual": 0,
+          "pass": true,
+          "note": "第二级：原生 DRC 无物理违规"
+        },
+        {
+          "metric": "geomIssueCount",
+          "expected": 0,
+          "actual": 0,
+          "pass": true,
+          "note": "第三级：独立几何自检 0 问题"
+        },
+        {
+          "metric": "minPadClearanceMmAtLeast",
+          "expected": 0.2,
+          "actual": 0.244,
+          "pass": true,
+          "note": "焊盘最小间距"
+        },
+        {
+          "metric": "isolationClearanceMmAtLeast",
+          "expected": 3.0,
+          "actual": 12.44,
+          "pass": true,
+          "note": "强弱电间距 ≥3mm"
+        },
+        {
+          "metric": "exportFiles",
+          "expected": 4,
+          "actual": 4,
+          "pass": true,
+          "note": "制造文件四件齐全"
+        }
+      ]
+    }
+  ],
+  "assertions": [
+    {
+      "metric": "boardWmm",
+      "expected": 98.0,
+      "actual": 97.993,
+      "pass": true,
+      "note": "板框宽度按补丁尺寸"
+    },
+    {
+      "metric": "boardHmm",
+      "expected": 68.0,
+      "actual": 67.996,
+      "pass": true,
+      "note": "板框高度按补丁尺寸"
+    },
+    {
+      "metric": "componentCount",
+      "expected": 30,
+      "actual": 30,
+      "pass": true,
+      "note": "改版不动器件数量"
+    },
+    {
+      "metric": "codeFingerprint",
+      "expected": "7063c71b",
+      "actual": "7063c71b",
+      "pass": true,
+      "note": "料号集合逐字一致（锁未被触碰）"
+    },
+    {
+      "metric": "netCount",
+      "expected": 27,
+      "actual": 27,
+      "pass": true,
+      "note": "网络数不变"
+    },
+    {
+      "metric": "netFingerprint",
+      "expected": "8f5dcefa",
+      "actual": "8f5dcefa",
+      "pass": true,
+      "note": "网表文本逐字一致 ⇒ 0 条网络变动"
+    },
+    {
+      "metric": "padCount",
+      "expected": 118,
+      "actual": 118,
+      "pass": true,
+      "note": "焊盘数不变"
+    },
+    {
+      "metric": "drcPhysicalViolations",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "note": "第二级：原生 DRC 无物理违规"
+    },
+    {
+      "metric": "geomIssueCount",
+      "expected": 0,
+      "actual": 0,
+      "pass": true,
+      "note": "第三级：独立几何自检 0 问题"
+    },
+    {
+      "metric": "minPadClearanceMmAtLeast",
+      "expected": 0.2,
+      "actual": 0.244,
+      "pass": true,
+      "note": "焊盘最小间距"
+    },
+    {
+      "metric": "isolationClearanceMmAtLeast",
+      "expected": 3.0,
+      "actual": 12.44,
+      "pass": true,
+      "note": "强弱电间距 ≥3mm"
+    },
+    {
+      "metric": "exportFiles",
+      "expected": 4,
+      "actual": 4,
+      "pass": true,
+      "note": "制造文件四件齐全"
+    }
+  ],
+  "changes": {
+    "boardFrame": {
+      "before": "100x70.002mm",
+      "after": "97.993x67.996mm",
+      "changed": true,
+      "clause": "CL-23 板框上限（只缩不放，非锁定项）"
+    },
+    "components": {
+      "before": 30,
+      "after": 30,
+      "changed": false,
+      "changedList": [],
+      "unchangedList": [
+        "C1",
+        "C2",
+        "C3",
+        "C4",
+        "C5",
+        "C6",
+        "D1",
+        "F1",
+        "J1",
+        "J2",
+        "J3",
+        "K1",
+        "LED1",
+        "LED2",
+        "Q1",
+        "R1",
+        "R2",
+        "R3",
+        "R4",
+        "R5",
+        "R6",
+        "R7",
+        "R8",
+        "R9",
+        "RV1",
+        "U1",
+        "U2",
+        "U3",
+        "U4",
+        "U5"
+      ]
+    },
+    "nets": {
+      "before": 27,
+      "after": 27,
+      "changed": false,
+      "changedList": [],
+      "unchangedCount": 27,
+      "unchangedNote": "网表文本指纹一致（Fingerprint before/after 相同），全部网络未变动"
+    },
+    "padCount": {
+      "before": 118,
+      "after": 118,
+      "changed": false
+    },
+    "lockedItems": {
+      "checked": 3,
+      "violations": 0,
+      "designators": [
+        "U1",
+        "U2",
+        "U3"
+      ]
+    },
+    "slot": {
+      "before": "43.002,8.001-46.99,64.008",
+      "after": "43.002,8.001-46.99,64.008",
+      "changed": false
+    },
+    "outlinePrimitiveId": {
+      "before": "ce0b40c7aa5c561e",
+      "after": "ce0b40c7aa5c561e",
+      "changed": false
+    }
+  },
+  "verdict": "PASS",
+  "cli": {
+    "endpoint": "JLCEDAPro81c78dfb",
+    "connected": true,
+    "bridgeVersion": "4.1.128.eafc08c8",
+    "versionMatch": true,
+    "resultChannel": true
+  },
+  "endedAt": "2026-12-25 19:10:28"
+}

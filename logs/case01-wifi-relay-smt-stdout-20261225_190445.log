@@ -1,0 +1,4 @@
+[2026-12-25 19:04:46.819] FAIL> The term 'lceda-pro' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+[2026-12-25 19:04:46.871] report.json / report.md -> D:\wifi-relay-smt-agent\outputs\case01-wifi-relay-smt
+[2026-12-25 19:04:46.877] verdict=FAIL steps=0 asserts=1 failed=1

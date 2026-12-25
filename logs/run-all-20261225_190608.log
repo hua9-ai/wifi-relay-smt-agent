@@ -1,0 +1,17 @@
+[2026-12-25 19:06:08] [run ] case01-wifi-relay-smt
+[2026-12-25 19:07:47]   -> PASS (asserts=18 failed=0, stdout=case01-wifi-relay-smt-stdout-20261225_190608.log)
+[2026-12-25 19:07:47] [run ] case02-stm32f103-20x30
+[2026-12-25 19:08:34]   -> PASS (asserts=11 failed=0, stdout=case02-stm32f103-20x30-stdout-20261225_190608.log)
+[2026-12-25 19:08:34] [run ] case03-555-breath-led
+[2026-12-25 19:09:22]   -> PASS (asserts=11 failed=0, stdout=case03-555-breath-led-stdout-20261225_190608.log)
+[2026-12-25 19:09:22] [run ] case01 负面测试（锁破坏 + 几何短路）
+[2026-12-25 19:09:58]   -> PASS (stdout=case01-negative-stdout-20261225_190608.log)
+[2026-12-25 19:09:58] [run ] case01 增量改版（A5：加载旧 eprj3 + 局部补丁 + 逐条复验锁）
+[2026-12-25 19:10:29]   -> PASS (asserts=12, stdout=case01-incremental-stdout-20261225_190608.log)
+[2026-12-25 19:10:29] 
+[2026-12-25 19:10:29] ===== 汇总 =====
+[2026-12-25 19:10:29] - case01-wifi-relay-smt：PASS
+[2026-12-25 19:10:29] - case02-stm32f103-20x30：PASS
+[2026-12-25 19:10:29] - case03-555-breath-led：PASS
+[2026-12-25 19:10:29] - case01-wifi-relay-smt (negative)：PASS
+[2026-12-25 19:10:29] - case01-wifi-relay-smt (incremental)：PASS

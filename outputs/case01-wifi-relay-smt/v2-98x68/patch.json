@@ -1,0 +1,28 @@
+{
+  "stage": "incr-patch",
+  "ok": true,
+  "patch": {
+    "kind": "BOARD_OUTLINE_SHRINK",
+    "lockedItem": false,
+    "clause": "CL-23 板框上限（只缩不放）"
+  },
+  "outlinePrimitiveId": "ce0b40c7aa5c561e",
+  "beforeMm": {
+    "w": 100,
+    "h": 70.002
+  },
+  "afterMm": {
+    "w": 97.993,
+    "h": 67.996
+  },
+  "slotMm": {
+    "x1": 43.002,
+    "y1": 8.001,
+    "x2": 46.99,
+    "y2": 64.008
+  },
+  "slotUnchanged": true,
+  "outlinePrimitiveIdStable": true,
+  "primitiveCountBefore": 2,
+  "primitiveCountAfter": 2
+}

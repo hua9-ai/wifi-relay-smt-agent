@@ -1,0 +1,5 @@
+[2026-12-25 19:04:48.735] spec 锁定项=8 禁止项=5
+[2026-12-25 19:04:49.180] FAIL> The term 'lceda-pro' is not recognized as a name of a cmdlet, function, script file, or executable program.
+Check the spelling of the name, or if a path was included, verify that the path is correct and try again.
+[2026-12-25 19:04:49.221] report.json / report.md -> D:\wifi-relay-smt-agent\outputs\case03-555-breath-led
+[2026-12-25 19:04:49.229] verdict=FAIL steps=1 asserts=0 failed=0

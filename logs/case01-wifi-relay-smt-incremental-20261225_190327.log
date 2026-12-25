@@ -1,0 +1,13 @@
+[2026-12-25 19:03:28.092] CLI> lceda-pro doctor
+[2026-12-25 19:03:28.106] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/190327.674:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"endpoint":"JLCEDAPro81c78dfb","connected":true,"bridgeVersion":"4.1.128.eafc08c8","versionMatch":true,"resultChannel":true},"logs":[],"durationMs":4} |
+[2026-12-25 19:03:28.121] 工作副本已存在，重建：D:\LCEDA-Pro\projects\WiFi远程控制灯开关设置_SMT版 v2 20261225
+[2026-12-25 19:03:28.196] 基线复制完成：D:\LCEDA-Pro\projects\WiFi远程控制灯开关设置_SMT版 v2 20261225\WiFi远程控制灯开关设置_SMT版 v2 20261225.eprj3
+[2026-12-25 19:03:29.909] CLI> lceda-pro open --path D:\LCEDA-Pro\projects\WiFi远程控制灯开关设置_SMT版 v2 20261225\WiFi远程控制灯开关设置_SMT版 v2 20261225.eprj3
+[2026-12-25 19:03:29.913] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/190328.803:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"sessionId":"bb343880-216e-4359-ab46-abc9f22efd20","renderId":16,"path":"D:\\LCEDA-Pro\\projects\\WiFi远程控制灯开关设置_SMT版 v2 20261225\\WiFi远程控制灯开关设置_SMT版 v2 20261225.eprj3","headless":false},"log
+[2026-12-25 19:03:29.918] session=bb343880-216e-4359-ab46-abc9f22efd20（打开既有工程，非新建）
+[2026-12-25 19:03:31.769] CLI> lceda-pro invoke --session bb343880-216e-4359-ab46-abc9f22efd20 --code-file D:\wifi-relay-smt-agent\skill\agent\30_incr_open.js --timeout 240000 --args {"expect_components":30,"tag":"before"}
+[2026-12-25 19:03:31.772] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/190330.643:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":false,"error":{"code":"EXECUTION_ERROR","message":"ASSERT_FAIL INCR_NO_SCHEMATIC_PAGE","cause":{"name":"Error"}}} | EXECUTION_ERROR: ASSERT_FAIL INCR_NO_SCHEMATIC_PAGE |
+[2026-12-25 19:03:31.798] FAIL> stage 30_incr_open.js 失败: ASSERT_FAIL INCR_NO_SCHEMATIC_PAGE
+[2026-12-25 19:03:31.843] verdict=FAIL steps=1 asserts=0 failed=0
+[2026-12-25 19:03:33.344] CLI> lceda-pro session close --session bb343880-216e-4359-ab46-abc9f22efd20 --destroy true
+[2026-12-25 19:03:33.345] OUT> | 'chcp' �����ڲ����ⲿ���Ҳ���ǿ����еĳ��� | ���������ļ��� | [1225/190332.642:ERROR:third_party\crashpad\crashpad\util\win\registration_protocol_win.cc:136] TransactNamedPipe: 有更多数据可用。 (0xEA) | {"ok":true,"value":{"sessionId":"bb343880-216e-4359-ab46-abc9f22efd20","status":"closed","headless":false},"logs":[],"durationMs":13} |

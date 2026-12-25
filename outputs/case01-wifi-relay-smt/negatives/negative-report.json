@@ -1,6 +1,6 @@
 {
   "case": "case01-wifi-relay-smt",
-  "startedAt": "2026-12-24 22:19:20",
+  "startedAt": "2026-12-25 19:09:22",
   "scenarios": [
     {
       "id": "NEG-1",
@@ -20,7 +20,7 @@
       ],
       "noManufactureFiles": true,
       "report": "D:\\wifi-relay-smt-agent\\outputs\\case01-wifi-relay-smt\\negatives\\lock-broken-report.md",
-      "log": "D:\\wifi-relay-smt-agent\\logs\\case01-broken-lock-20261224_221920.log"
+      "log": "D:\\wifi-relay-smt-agent\\logs\\case01-broken-lock-20261225_190922.log"
     },
     {
       "id": "NEG-2",
@@ -37,10 +37,10 @@
       ],
       "minClearanceMm": -0.864,
       "report": "D:\\wifi-relay-smt-agent\\outputs\\case01-wifi-relay-smt\\negatives\\geom-short-report.md",
-      "log": "D:\\wifi-relay-smt-agent\\logs\\case01-broken-geom-20261224_221920.log"
+      "log": "D:\\wifi-relay-smt-agent\\logs\\case01-broken-geom-20261225_190922.log"
     }
   ],
   "verdict": "PASS",
-  "endedAt": "2026-12-24 22:19:56",
+  "endedAt": "2026-12-25 19:09:58",
   "failures": []
 }
