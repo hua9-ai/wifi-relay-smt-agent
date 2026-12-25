@@ -1,0 +1,2980 @@
+{
+  "case": "case01-wifi-relay-smt-linked",
+  "route": "B-board-import",
+  "startedAt": "20261226_062159",
+  "cli": {
+    "endpoint": "JLCEDAPro81c78dfb",
+    "connected": true,
+    "bridgeVersion": "4.1.128.eafc08c8",
+    "versionMatch": true,
+    "resultChannel": null
+  },
+  "steps": [
+    {
+      "stage": "open",
+      "ok": true,
+      "session": "12c0d608-9202-4a59-8118-7da36ece6736"
+    },
+    {
+      "stage": "00b_bootstrap_board.js",
+      "ok": true,
+      "value": {
+        "stage": "bootstrap-board",
+        "ok": true,
+        "projectUuid": "dfcc7c8b6a1589a31f0b7193db128627f93f4416c579fb5ab8f9f8ec58f576de",
+        "boardName": "Board1",
+        "schUuid": "0e3fccb5b7be4eee",
+        "pcbUuid": "8c81186e3671f98e",
+        "projectNameUsed": "wifi-relay-smt-case01",
+        "friendlyNameUsed": "WiFi远程控制灯开关设置_SMT版",
+        "fileFormat": "eprj3",
+        "pageUuid": "37bdf63ec5614c4c",
+        "pageName": "P1",
+        "docReady": true,
+        "schematicCount": 2,
+        "projectPaths": [
+          "D:\\LCEDA-Pro\\projects",
+          "D:\\LCEDA-Pro\\example-projects"
+        ]
+      }
+    },
+    {
+      "stage": "01_place.js",
+      "ok": true,
+      "value": {
+        "stage": "place",
+        "ok": true,
+        "expected": 13,
+        "placedCount": 13,
+        "frame": {
+          "minX": 20,
+          "minY": 20,
+          "maxX": 1150,
+          "maxY": 760
+        },
+        "overlaps": 0,
+        "placed": [
+          {
+            "d": "U1",
+            "code": "C82891",
+            "ref": "ESP-12F",
+            "x": 500,
+            "y": 290,
+            "matchedSupplierId": "C82891",
+            "matchedName": "ESP-12F(ESP8266MOD)",
+            "via": "getByLcscIds",
+            "primitiveId": "d609e73322c31af3",
+            "designatorAfter": "U1"
+          },
+          {
+            "d": "U2",
+            "code": "C84681",
+            "ref": "CH340C",
+            "x": 120,
+            "y": 450,
+            "matchedSupplierId": "C84681",
+            "matchedName": "CH340C",
+            "via": "getByLcscIds",
+            "primitiveId": "8d40ed6525a1e842",
+            "designatorAfter": "U2"
+          },
+          {
+            "d": "U3",
+            "code": "C3025164",
+            "ref": "PC817C",
+            "x": 660,
+            "y": 290,
+            "matchedSupplierId": "C3025164",
+            "matchedName": "PC817C_C3025164",
+            "via": "getByLcscIds",
+            "primitiveId": "8bb12268f7f261dd",
+            "designatorAfter": "U3"
+          },
+          {
+            "d": "U4",
+            "code": "C6186",
+            "ref": "AMS1117-3.3",
+            "x": 90,
+            "y": 320,
+            "matchedSupplierId": "C6186",
+            "matchedName": "AMS1117-3.3_C6186",
+            "via": "getByLcscIds",
+            "primitiveId": "3c64fcad4f621645",
+            "designatorAfter": "U4"
+          },
+          {
+            "d": "U5",
+            "code": "C55020127",
+            "ref": "HAW6-220S05B2",
+            "x": 90,
+            "y": 190,
+            "matchedSupplierId": "C55020127",
+            "matchedName": "HAW6-220S05B2",
+            "via": "getByLcscIds",
+            "primitiveId": "a5512df8ff8cbfbc",
+            "designatorAfter": "U5"
+          },
+          {
+            "d": "K1",
+            "code": "C35449",
+            "ref": "SRD-05VDC-SL-C",
+            "x": 200,
+            "y": 190,
+            "matchedSupplierId": "C35449",
+            "matchedName": "SRD-05VDC-SL-C",
+            "via": "getByLcscIds",
+            "primitiveId": "2a87a60aeb7b6232",
+            "designatorAfter": "K1"
+          },
+          {
+            "d": "Q1",
+            "code": "C2150",
+            "ref": "SS8050",
+            "x": 200,
+            "y": 580,
+            "matchedSupplierId": "C2150",
+            "matchedName": "SS8050(RANGE:200-350)_C2150",
+            "via": "getByLcscIds",
+            "primitiveId": "61c0b64588a23989",
+            "designatorAfter": "Q1"
+          },
+          {
+            "d": "J1",
+            "code": "C9900216560",
+            "ref": "Type-C-16P",
+            "x": 980,
+            "y": 590,
+            "matchedSupplierId": "C9900216560",
+            "matchedName": "Type-C-16P",
+            "via": "getByLcscIds",
+            "primitiveId": "25a76bce947ea420",
+            "designatorAfter": "J1"
+          },
+          {
+            "d": "J2",
+            "code": "C430594",
+            "ref": "DB129V-5.08-2P",
+            "x": 340,
+            "y": 190,
+            "matchedSupplierId": "C430594",
+            "matchedName": "DB129V-5.08-2P-GN-S",
+            "via": "getByLcscIds",
+            "primitiveId": "9a2975f68c89777b",
+            "designatorAfter": "J2"
+          },
+          {
+            "d": "J3",
+            "code": "C430594",
+            "ref": "DB129V-5.08-2P",
+            "x": 60,
+            "y": 60,
+            "matchedSupplierId": "C430594",
+            "matchedName": "DB129V-5.08-2P-GN-S",
+            "via": "getByLcscIds",
+            "primitiveId": "4e4ddf235e7fb303",
+            "designatorAfter": "J3"
+          },
+          {
+            "d": "D1",
+            "code": "C3014005",
+            "ref": "SS14",
+            "x": 340,
+            "y": 580,
+            "matchedSupplierId": "C3014005",
+            "matchedName": "SS14_C3014005",
+            "via": "getByLcscIds",
+            "primitiveId": "632b0b05d7a55df6",
+            "designatorAfter": "D1"
+          },
+          {
+            "d": "F1",
+            "code": "C19712546",
+            "ref": "SCT6125 T1A/250V",
+            "x": 200,
+            "y": 60,
+            "matchedSupplierId": "C19712546",
+            "matchedName": "SCT6125T1A250V",
+            "via": "getByLcscIds",
+            "primitiveId": "f8bfa00472812285",
+            "designatorAfter": "F1"
+          },
+          {
+            "d": "RV1",
+            "code": "C49072860",
+            "ref": "07D471K",
+            "x": 340,
+            "y": 60,
+            "matchedSupplierId": "C49072860",
+            "matchedName": "07D471K_C49072860",
+            "via": "getByLcscIds",
+            "primitiveId": "cd7564531a7e4d08",
+            "designatorAfter": "RV1"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "03_place_passives.js",
+      "ok": true,
+      "value": {
+        "stage": "passives",
+        "ok": true,
+        "frameChecked": 30,
+        "overlaps": 0,
+        "expected": 17,
+        "placedCount": 17,
+        "dupDesignators": [],
+        "placed": [
+          {
+            "d": "C1",
+            "desc": "CH340 V3 去耦",
+            "q": "100nF 0603",
+            "x": 200,
+            "y": 320,
+            "matchedSupplierId": "C188621",
+            "matchedName": "CGA3E2X5R1E104K080AA",
+            "matchedFootprint": "C0603",
+            "class": "Extended Part",
+            "designatorBefore": "C?",
+            "designatorAfter": "C1",
+            "primitiveId": "465297afe3b3b21f"
+          },
+          {
+            "d": "C2",
+            "desc": "5V 储能",
+            "q": "10uF 0805",
+            "x": 340,
+            "y": 320,
+            "matchedSupplierId": "C396737",
+            "matchedName": "0805X106K100CT_C396737",
+            "matchedFootprint": "C0805",
+            "class": "Extended Part",
+            "designatorBefore": "C?",
+            "designatorAfter": "C2",
+            "primitiveId": "078d0cf015666585"
+          },
+          {
+            "d": "C3",
+            "desc": "3.3V 储能",
+            "q": "22uF 0805",
+            "x": 240,
+            "y": 450,
+            "matchedSupplierId": "C19704",
+            "matchedName": "22uF ±20% 10V",
+            "matchedFootprint": "C0805",
+            "class": "Extended Part",
+            "designatorBefore": "C?",
+            "designatorAfter": "C3",
+            "primitiveId": "328f85134c415f39"
+          },
+          {
+            "d": "C4",
+            "desc": "ESP 去耦",
+            "q": "100nF 0603",
+            "x": 500,
+            "y": 430,
+            "matchedSupplierId": "C41398818",
+            "matchedName": "DT063X7R104KNTD",
+            "matchedFootprint": "C0603",
+            "class": "-",
+            "designatorBefore": "C?",
+            "designatorAfter": "C4",
+            "primitiveId": "3328159a887922ae"
+          },
+          {
+            "d": "C5",
+            "desc": "ESP 储能",
+            "q": "10uF 0805",
+            "x": 340,
+            "y": 450,
+            "matchedSupplierId": "C396737",
+            "matchedName": "0805X106K100CT_C396737",
+            "matchedFootprint": "C0805",
+            "class": "Extended Part",
+            "designatorBefore": "C?",
+            "designatorAfter": "C5",
+            "primitiveId": "f1cb14f71b694075"
+          },
+          {
+            "d": "C6",
+            "desc": "LDO 输出",
+            "q": "100nF 0603",
+            "x": 60,
+            "y": 580,
+            "matchedSupplierId": "C188621",
+            "matchedName": "CGA3E2X5R1E104K080AA",
+            "matchedFootprint": "C0603",
+            "class": "Extended Part",
+            "designatorBefore": "C?",
+            "designatorAfter": "C6",
+            "primitiveId": "7d2e176bdf083174"
+          },
+          {
+            "d": "R1",
+            "desc": "光耦 LED 限流",
+            "q": "1k 0603",
+            "x": 820,
+            "y": 290,
+            "matchedSupplierId": "C705897",
+            "matchedName": "RT0603CRD071KL",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R1",
+            "primitiveId": "b58fa4e08670d591"
+          },
+          {
+            "d": "R2",
+            "desc": "基极限流",
+            "q": "1k 0603",
+            "x": 660,
+            "y": 590,
+            "matchedSupplierId": "C2913953",
+            "matchedName": "SY0603BD1KP",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R2",
+            "primitiveId": "62c444de20e8e0d3"
+          },
+          {
+            "d": "R3",
+            "desc": "基极下拉",
+            "q": "10k 0603",
+            "x": 820,
+            "y": 590,
+            "matchedSupplierId": "C5879572",
+            "matchedName": "RT0603WRA0710KL",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R3",
+            "primitiveId": "83626fc4ff8bfdd6"
+          },
+          {
+            "d": "R4",
+            "desc": "EN 上拉",
+            "q": "10k 0603",
+            "x": 660,
+            "y": 430,
+            "matchedSupplierId": "C5879572",
+            "matchedName": "RT0603WRA0710KL",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R4",
+            "primitiveId": "324cd9b245490d09"
+          },
+          {
+            "d": "R5",
+            "desc": "GPIO0 上拉",
+            "q": "10k 0603",
+            "x": 500,
+            "y": 680,
+            "matchedSupplierId": "C5879572",
+            "matchedName": "RT0603WRA0710KL",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R5",
+            "primitiveId": "159b6c5039869b94"
+          },
+          {
+            "d": "R6",
+            "desc": "LED1 限流",
+            "q": "1k 0603",
+            "x": 60,
+            "y": 700,
+            "matchedSupplierId": "C2913953",
+            "matchedName": "SY0603BD1KP",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R6",
+            "primitiveId": "6ca00d77536375b1"
+          },
+          {
+            "d": "R7",
+            "desc": "LED2 限流",
+            "q": "1k 0603",
+            "x": 660,
+            "y": 680,
+            "matchedSupplierId": "C705897",
+            "matchedName": "RT0603CRD071KL",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R7",
+            "primitiveId": "49eed844be2ace86"
+          },
+          {
+            "d": "R8",
+            "desc": "CC1 下拉",
+            "q": "5.1k 0603",
+            "x": 820,
+            "y": 430,
+            "matchedSupplierId": "C269696",
+            "matchedName": "RMC06035.1K5%N",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R8",
+            "primitiveId": "aac0091997b2f381"
+          },
+          {
+            "d": "R9",
+            "desc": "CC2 下拉",
+            "q": "5.1k 0603",
+            "x": 500,
+            "y": 590,
+            "matchedSupplierId": "C5123614",
+            "matchedName": "HoARG0603-1/10W-5.1KR-0.1%-TCR25",
+            "matchedFootprint": "R0603",
+            "class": "Extended Part",
+            "designatorBefore": "R?",
+            "designatorAfter": "R9",
+            "primitiveId": "95ac1b9630db97f8"
+          },
+          {
+            "d": "LED1",
+            "desc": "电源指示",
+            "q": "red LED 0805",
+            "x": 820,
+            "y": 680,
+            "matchedSupplierId": "C9900020303",
+            "matchedName": "0805 SF-Red",
+            "matchedFootprint": "LED0805-RD_RED",
+            "class": "Extended Part",
+            "designatorBefore": "U?",
+            "designatorAfter": "LED1",
+            "primitiveId": "1ddc201b78eb524b"
+          },
+          {
+            "d": "LED2",
+            "desc": "继电器状态",
+            "q": "green LED 0805",
+            "x": 980,
+            "y": 430,
+            "matchedSupplierId": "C9900003727",
+            "matchedName": "0805-LED[绿]",
+            "matchedFootprint": "LED0805-RD_GREEN",
+            "class": "Extended Part",
+            "designatorBefore": "LED?",
+            "designatorAfter": "LED2",
+            "primitiveId": "b6e0070df03b3dce"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "02_pinmap.js",
+      "ok": true,
+      "value": {
+        "stage": "pinmap",
+        "ok": true,
+        "componentCount": 31,
+        "componentsWithPins": 30,
+        "anomalies": [
+          {
+            "primitiveId": "7da5591d9879edaa",
+            "designator": "",
+            "name": "",
+            "reason": "pinCount=0"
+          }
+        ],
+        "pinmap": [
+          {
+            "designator": "U1",
+            "name": "={Value}",
+            "primitiveId": "d609e73322c31af3",
+            "pinCount": 22,
+            "pins": [
+              {
+                "number": "1",
+                "name": "RST",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "ADC",
+                "type": "Undefined"
+              },
+              {
+                "number": "3",
+                "name": "EN",
+                "type": "Undefined"
+              },
+              {
+                "number": "4",
+                "name": "GPIO16",
+                "type": "Undefined"
+              },
+              {
+                "number": "5",
+                "name": "GPIO14",
+                "type": "Undefined"
+              },
+              {
+                "number": "6",
+                "name": "GPIO12",
+                "type": "Undefined"
+              },
+              {
+                "number": "7",
+                "name": "GPIO13",
+                "type": "Undefined"
+              },
+              {
+                "number": "8",
+                "name": "VCC",
+                "type": "Undefined"
+              },
+              {
+                "number": "9",
+                "name": "GND",
+                "type": "Undefined"
+              },
+              {
+                "number": "10",
+                "name": "GPIO15",
+                "type": "Undefined"
+              },
+              {
+                "number": "11",
+                "name": "GPIO2",
+                "type": "Undefined"
+              },
+              {
+                "number": "12",
+                "name": "GPIO0",
+                "type": "Undefined"
+              },
+              {
+                "number": "13",
+                "name": "GPIO4",
+                "type": "Undefined"
+              },
+              {
+                "number": "14",
+                "name": "GPIO5",
+                "type": "Undefined"
+              },
+              {
+                "number": "15",
+                "name": "RXD0",
+                "type": "Undefined"
+              },
+              {
+                "number": "16",
+                "name": "TXD0",
+                "type": "Undefined"
+              },
+              {
+                "number": "17",
+                "name": "CS0",
+                "type": "Undefined"
+              },
+              {
+                "number": "18",
+                "name": "MISO",
+                "type": "Undefined"
+              },
+              {
+                "number": "19",
+                "name": "GPIO9",
+                "type": "Undefined"
+              },
+              {
+                "number": "20",
+                "name": "GPIO10",
+                "type": "Undefined"
+              },
+              {
+                "number": "21",
+                "name": "MOSI",
+                "type": "Undefined"
+              },
+              {
+                "number": "22",
+                "name": "SCLK",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "U2",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "8d40ed6525a1e842",
+            "pinCount": 16,
+            "pins": [
+              {
+                "number": "1",
+                "name": "GND",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "TXD",
+                "type": "Undefined"
+              },
+              {
+                "number": "3",
+                "name": "RXD",
+                "type": "Undefined"
+              },
+              {
+                "number": "4",
+                "name": "V3",
+                "type": "Undefined"
+              },
+              {
+                "number": "5",
+                "name": "D+",
+                "type": "Undefined"
+              },
+              {
+                "number": "6",
+                "name": "D-",
+                "type": "Undefined"
+              },
+              {
+                "number": "7",
+                "name": "NC.",
+                "type": "Undefined"
+              },
+              {
+                "number": "8",
+                "name": "OUT#",
+                "type": "Undefined"
+              },
+              {
+                "number": "9",
+                "name": "CTS#",
+                "type": "Undefined"
+              },
+              {
+                "number": "10",
+                "name": "DSR#",
+                "type": "Undefined"
+              },
+              {
+                "number": "11",
+                "name": "RI#",
+                "type": "Undefined"
+              },
+              {
+                "number": "12",
+                "name": "DCD#",
+                "type": "Undefined"
+              },
+              {
+                "number": "13",
+                "name": "DTR#",
+                "type": "Undefined"
+              },
+              {
+                "number": "14",
+                "name": "RTS#",
+                "type": "Undefined"
+              },
+              {
+                "number": "15",
+                "name": "R232",
+                "type": "Undefined"
+              },
+              {
+                "number": "16",
+                "name": "VCC",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "U3",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "8bb12268f7f261dd",
+            "pinCount": 4,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "3",
+                "name": "3",
+                "type": "Undefined"
+              },
+              {
+                "number": "4",
+                "name": "4",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "U4",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "3c64fcad4f621645",
+            "pinCount": 4,
+            "pins": [
+              {
+                "number": "1",
+                "name": "GND",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "VOUT",
+                "type": "Undefined"
+              },
+              {
+                "number": "3",
+                "name": "VIN",
+                "type": "Undefined"
+              },
+              {
+                "number": "4",
+                "name": "VOUT",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "U5",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "a5512df8ff8cbfbc",
+            "pinCount": 4,
+            "pins": [
+              {
+                "number": "5",
+                "name": "-VO",
+                "type": "Undefined"
+              },
+              {
+                "number": "3",
+                "name": "+VO",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "ACN",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "ACL",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "K1",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "2a87a60aeb7b6232",
+            "pinCount": 5,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "IN"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "IN"
+              },
+              {
+                "number": "3",
+                "name": "3",
+                "type": "IN"
+              },
+              {
+                "number": "4",
+                "name": "4",
+                "type": "IN"
+              },
+              {
+                "number": "5",
+                "name": "5",
+                "type": "IN"
+              }
+            ]
+          },
+          {
+            "designator": "Q1",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "61c0b64588a23989",
+            "pinCount": 3,
+            "pins": [
+              {
+                "number": "3",
+                "name": "C",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "B",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "E",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "J1",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "25a76bce947ea420",
+            "pinCount": 16,
+            "pins": [
+              {
+                "number": "3",
+                "name": "3",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "4",
+                "name": "4",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "B8",
+                "name": "SBU2",
+                "type": "Undefined"
+              },
+              {
+                "number": "B7",
+                "name": "DN2",
+                "type": "Undefined"
+              },
+              {
+                "number": "B6",
+                "name": "DP2",
+                "type": "Undefined"
+              },
+              {
+                "number": "B5",
+                "name": "CC2",
+                "type": "Undefined"
+              },
+              {
+                "number": "A8",
+                "name": "SBU1",
+                "type": "Undefined"
+              },
+              {
+                "number": "A7",
+                "name": "DN1",
+                "type": "Undefined"
+              },
+              {
+                "number": "A6",
+                "name": "DP1",
+                "type": "Undefined"
+              },
+              {
+                "number": "A5",
+                "name": "CC1",
+                "type": "Undefined"
+              },
+              {
+                "number": "B1A12",
+                "name": "GND",
+                "type": "Undefined"
+              },
+              {
+                "number": "B4A9",
+                "name": "VBUS",
+                "type": "Undefined"
+              },
+              {
+                "number": "A4B9",
+                "name": "VBUS",
+                "type": "Undefined"
+              },
+              {
+                "number": "A1B12",
+                "name": "GND",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "J2",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "9a2975f68c89777b",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "J3",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "4e4ddf235e7fb303",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "D1",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "632b0b05d7a55df6",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "A",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "K",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "F1",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "f8bfa00472812285",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "RV1",
+            "name": "={Value}",
+            "primitiveId": "cd7564531a7e4d08",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "C1",
+            "name": "={Value}",
+            "primitiveId": "465297afe3b3b21f",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "C2",
+            "name": "={Value}",
+            "primitiveId": "078d0cf015666585",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "C3",
+            "name": "={Value}",
+            "primitiveId": "328f85134c415f39",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "C4",
+            "name": "={Value}",
+            "primitiveId": "3328159a887922ae",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "C5",
+            "name": "={Value}",
+            "primitiveId": "f1cb14f71b694075",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "C6",
+            "name": "={Value}",
+            "primitiveId": "7d2e176bdf083174",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R1",
+            "name": "={Value}",
+            "primitiveId": "b58fa4e08670d591",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R2",
+            "name": "={Value}",
+            "primitiveId": "62c444de20e8e0d3",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R3",
+            "name": "={Value}",
+            "primitiveId": "83626fc4ff8bfdd6",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R4",
+            "name": "={Value}",
+            "primitiveId": "324cd9b245490d09",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R5",
+            "name": "={Value}",
+            "primitiveId": "159b6c5039869b94",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R6",
+            "name": "={Value}",
+            "primitiveId": "6ca00d77536375b1",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R7",
+            "name": "={Value}",
+            "primitiveId": "49eed844be2ace86",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R8",
+            "name": "={Value}",
+            "primitiveId": "aac0091997b2f381",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "R9",
+            "name": "={Value}",
+            "primitiveId": "95ac1b9630db97f8",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "2",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "1",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "LED1",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "1ddc201b78eb524b",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "2",
+                "name": "A",
+                "type": "Undefined"
+              },
+              {
+                "number": "1",
+                "name": "K",
+                "type": "Undefined"
+              }
+            ]
+          },
+          {
+            "designator": "LED2",
+            "name": "={Manufacturer Part}",
+            "primitiveId": "b6e0070df03b3dce",
+            "pinCount": 2,
+            "pins": [
+              {
+                "number": "1",
+                "name": "-",
+                "type": "Undefined"
+              },
+              {
+                "number": "2",
+                "name": "+",
+                "type": "Undefined"
+              }
+            ]
+          }
+        ]
+      }
+    },
+    {
+      "stage": "04_netlist.js",
+      "ok": true,
+      "value": {
+        "stage": "netlist",
+        "ok": true,
+        "netCount": 27,
+        "pinRefCount": 88,
+        "netNames": [
+          "AC_L_IN",
+          "AC_L_F",
+          "PGND",
+          "LAMP_L",
+          "LAMP_SW",
+          "NC_SPARE",
+          "V5_ISO",
+          "GND_S",
+          "V3_3",
+          "CH340_V3",
+          "VBUS",
+          "USB_DP",
+          "USB_DN",
+          "CC1",
+          "CC2",
+          "ESP_RX",
+          "ESP_TX",
+          "EN_NET",
+          "BOOT_NET",
+          "RELAY_CTRL",
+          "OPTO_LED",
+          "Q1_BASE",
+          "Q1_B",
+          "COIL_L",
+          "LED1_PWR",
+          "RELAY_LED",
+          "LED2_A"
+        ],
+        "isolation": {
+          "pgndPins": 3,
+          "gndSPins": 18,
+          "intersection": 0,
+          "cl15": "PASS",
+          "ng09": "PASS"
+        },
+        "importApplied": false,
+        "importStatus": "REJECTED_BY_CLIENT",
+        "importDetail": null,
+        "readbackNetCount": 0,
+        "componentSectionBytes": 28008
+      }
+    },
+    {
+      "stage": "05_connect.js",
+      "ok": true,
+      "value": {
+        "stage": "connect",
+        "ok": true,
+        "pageUuid": "37bdf63ec5614c4c",
+        "labelPlanned": 88,
+        "labelCreated": 88,
+        "labelFailed": [],
+        "designatorCount": 30,
+        "anomalies": [
+          {
+            "pid": "7da5591d9879edaa",
+            "pinCount": 0,
+            "page": "37bdf63ec5614c4c"
+          },
+          {
+            "pid": "e83907f12c6c0a3d",
+            "pinCount": 0,
+            "page": "75409a6b6460755c"
+          }
+        ],
+        "netCount": 27,
+        "readbackNetCount": 27,
+        "netNames": [
+          "AC_L_IN",
+          "AC_L_F",
+          "PGND",
+          "LAMP_L",
+          "LAMP_SW",
+          "NC_SPARE",
+          "V5_ISO",
+          "GND_S",
+          "V3_3",
+          "CH340_V3",
+          "VBUS",
+          "USB_DP",
+          "USB_DN",
+          "CC1",
+          "CC2",
+          "ESP_RX",
+          "ESP_TX",
+          "EN_NET",
+          "BOOT_NET",
+          "RELAY_CTRL",
+          "OPTO_LED",
+          "Q1_BASE",
+          "Q1_B",
+          "COIL_L",
+          "LED1_PWR",
+          "RELAY_LED",
+          "LED2_A"
+        ],
+        "isolation": {
+          "cl15": "PASS",
+          "ng09": "PASS",
+          "pgndPins": 3,
+          "gndSPins": 18
+        }
+      }
+    },
+    {
+      "stage": "13_lock_check.js",
+      "ok": true,
+      "value": {
+        "stage": "lock-check",
+        "ok": true,
+        "project": "wifi-relay-smt-case01-linked",
+        "checkedDesignators": [
+          "U1",
+          "U2",
+          "U3"
+        ],
+        "checkedCount": 3,
+        "observedDesignators": 30,
+        "violations": [],
+        "anomalies": [
+          {
+            "page": "37bdf63ec5614c4c",
+            "reason": "no designator"
+          },
+          {
+            "page": "75409a6b6460755c",
+            "reason": "no designator"
+          }
+        ]
+      }
+    },
+    {
+      "stage": "06b_pcb_import.js",
+      "ok": true,
+      "value": {
+        "stage": "pcb-import",
+        "ok": true,
+        "boardName": "Board1",
+        "schUuid": "0e3fccb5b7be4eee",
+        "pcbUuid": "8c81186e3671f98e",
+        "imported": true,
+        "before": {
+          "comps": 0,
+          "pads": 0,
+          "padsWithNet": 0,
+          "nets": 0
+        },
+        "after": {
+          "comps": 30,
+          "pads": 118,
+          "padsWithNet": 88,
+          "nets": 27
+        },
+        "checks": [
+          {
+            "metric": "pcbComponents",
+            "expected": 30,
+            "actual": 30,
+            "pass": true
+          },
+          {
+            "metric": "pcbPadsWithNet",
+            "expected": 88,
+            "actual": 88,
+            "pass": true
+          },
+          {
+            "metric": "pcbNets",
+            "expected": 27,
+            "actual": 27,
+            "pass": true
+          }
+        ]
+      }
+    },
+    {
+      "stage": "07b_pcb_place_imported.js",
+      "ok": true,
+      "value": {
+        "stage": "pcb-place-imported",
+        "ok": true,
+        "placedCount": 30,
+        "boardOutlineMm": {
+          "w": 100,
+          "h": 70
+        },
+        "zones": {
+          "acMaxX": 42,
+          "keepoutMinX": 42,
+          "keepoutMaxX": 50,
+          "dcMinX": 52,
+          "antennaKeepoutX": 94
+        },
+        "moved": [
+          "J3",
+          "F1",
+          "RV1",
+          "U5",
+          "K1",
+          "J2",
+          "U4",
+          "C2",
+          "C3",
+          "C5",
+          "C6",
+          "C1",
+          "C4",
+          "J1",
+          "R8",
+          "R9",
+          "U2",
+          "R4",
+          "R5",
+          "U1",
+          "U3",
+          "R1",
+          "R2",
+          "R3",
+          "Q1",
+          "D1",
+          "R6",
+          "LED1",
+          "R7",
+          "LED2"
+        ]
+      }
+    },
+    {
+      "stage": "38_nudge_component.js",
+      "ok": true,
+      "value": {
+        "stage": "nudge-component",
+        "ok": true,
+        "before": {
+          "x": 65,
+          "y": 30
+        },
+        "after": {
+          "x": 65.7,
+          "y": 30
+        },
+        "pads": [
+          {
+            "pad": "2",
+            "net": "OPTO_LED"
+          },
+          {
+            "pad": "1",
+            "net": "RELAY_CTRL"
+          }
+        ],
+        "saved": true
+      }
+    },
+    {
+      "stage": "08_pcb_outline.js",
+      "ok": true,
+      "value": {
+        "stage": "pcb-outline",
+        "ok": true,
+        "boardMm": {
+          "w": 100,
+          "h": 70
+        },
+        "slotMm": {
+          "x1": 43,
+          "y1": 8,
+          "x2": 47,
+          "y2": 64
+        },
+        "outlinePrimitivesOnLayer11": 2,
+        "lineWidthMm": 0.15,
+        "antennaKeepoutMm": {
+          "minX": 94
+        },
+        "componentIntruders": 0
+      }
+    },
+    {
+      "stage": "09_drc.js",
+      "ok": true,
+      "value": {
+        "stage": "drc",
+        "ok": true,
+        "checkedAt": 1798237407462,
+        "state": "failed",
+        "totalCount": 87,
+        "structuralErrors": [],
+        "structuralNote": "",
+        "unconnectedCount": 87,
+        "unconnectedSample": [
+          "Common",
+          "Common",
+          "Common",
+          "Common",
+          "Common",
+          "Common",
+          "Common",
+          "Common",
+          "Common",
+          "Common"
+        ],
+        "physicalViolationCount": 0,
+        "physicalViolations": []
+      }
+    },
+    {
+      "stage": "10_geom_check.js",
+      "ok": true,
+      "value": {
+        "stage": "geom-check",
+        "ok": true,
+        "padCount": 118,
+        "componentCount": 30,
+        "trackCount": 0,
+        "trackCrossCount": 0,
+        "trackTieCount": 0,
+        "minClearanceMm": 0.391,
+        "minClearancePair": [
+          "J1.3",
+          "R8.1"
+        ],
+        "isolationClearanceMm": 12.44,
+        "isolationClearancePair": [
+          "K1.2",
+          "D1.1"
+        ],
+        "zones": {
+          "acMaxX": 42,
+          "bandMin": 42,
+          "bandMax": 50,
+          "dcMinX": 52,
+          "antennaKeepoutMinX": 94
+        },
+        "issues": [],
+        "issueCount": 0
+      }
+    },
+    {
+      "stage": "11_export.js",
+      "ok": true,
+      "value": {
+        "stage": "export",
+        "ok": true,
+        "outDir": "D:\\wifi-relay-smt-agent\\outputs\\case01-wifi-relay-smt-linked\\manufacture",
+        "savedFiles": [
+          "gerber.zip",
+          "pick-and-place.xlsx",
+          "bom.xlsx",
+          "netlist.net"
+        ],
+        "failedFiles": []
+      }
+    },
+    {
+      "stage": "12_sch_png.js",
+      "ok": true,
+      "value": {
+        "stage": "sch-png",
+        "ok": true,
+        "saved": "schematic.png",
+        "pageCount": 2,
+        "pageUuid": "37bdf63ec5614c4c"
+      }
+    },
+    {
+      "stage": "format-validate",
+      "ok": true,
+      "fileCount": 20,
+      "files": [
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版\\pcb\\PCB1.epcb2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"preferenceConfig\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "preferenceConfig",
+              "docIndex": 54,
+              "docUuid": "087d40f0c08a103f",
+              "docType": "PCB",
+              "recordIndex": 1832,
+              "fileLine": 1833,
+              "offset": 667256,
+              "type": "PREFERENCE",
+              "id": "PREFERENCE"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 54,
+              "docUuid": "087d40f0c08a103f",
+              "docType": "PCB",
+              "recordIndex": 1837,
+              "fileLine": 1838,
+              "offset": 669227,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"DRC\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 54,
+              "docUuid": "087d40f0c08a103f",
+              "docType": "PCB",
+              "recordIndex": 1838,
+              "fileLine": 1839,
+              "offset": 669316,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 54,
+              "docUuid": "087d40f0c08a103f",
+              "docType": "PCB",
+              "recordIndex": 1839,
+              "fileLine": 1840,
+              "offset": 669418,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.board=\"8f9d96a6cafcf7f8\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "board",
+              "value": "8f9d96a6cafcf7f8",
+              "docIndex": 54,
+              "docUuid": "087d40f0c08a103f",
+              "docType": "PCB",
+              "recordIndex": 1700,
+              "fileLine": 1701,
+              "offset": 638983,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版\\sch\\Schematic1\\P1.esch2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"strikeout\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "strikeout",
+              "docIndex": 56,
+              "docUuid": "eac824c8c55646f0",
+              "docType": "SCH_PAGE",
+              "recordIndex": 2895,
+              "fileLine": 2896,
+              "offset": 909809,
+              "type": "TEXT",
+              "id": "5c1e8de83c1a652d"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"strikeout\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "strikeout",
+              "docIndex": 56,
+              "docUuid": "eac824c8c55646f0",
+              "docType": "SCH_PAGE",
+              "recordIndex": 2896,
+              "fileLine": 2897,
+              "offset": 910088,
+              "type": "TEXT",
+              "id": "2fbd1e4cf7aeb486"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"strikeout\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "strikeout",
+              "docIndex": 56,
+              "docUuid": "eac824c8c55646f0",
+              "docType": "SCH_PAGE",
+              "recordIndex": 2897,
+              "fileLine": 2898,
+              "offset": 910369,
+              "type": "TEXT",
+              "id": "8f006cc229067ddb"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"strikeout\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "strikeout",
+              "docIndex": 56,
+              "docUuid": "eac824c8c55646f0",
+              "docType": "SCH_PAGE",
+              "recordIndex": 2898,
+              "fileLine": 2899,
+              "offset": 910648,
+              "type": "TEXT",
+              "id": "630ebbe4140061c2"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"strikeout\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "strikeout",
+              "docIndex": 56,
+              "docUuid": "eac824c8c55646f0",
+              "docType": "SCH_PAGE",
+              "recordIndex": 2899,
+              "fileLine": 2900,
+              "offset": 910926,
+              "type": "TEXT",
+              "id": "c693c9f613836e6e"
+            },
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "SCH_PAGE 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 56,
+              "docUuid": "eac824c8c55646f0",
+              "docType": "SCH_PAGE"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.schematic=\"7628355ead1015f7\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "schematic",
+              "value": "7628355ead1015f7",
+              "docIndex": 56,
+              "docUuid": "eac824c8c55646f0",
+              "docType": "SCH_PAGE",
+              "recordIndex": 1749,
+              "fileLine": 1750,
+              "offset": 546884,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226055919\\pcb\\PCB1.epcb2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "PCB 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 0,
+              "docUuid": "8d2b68fe760c6285",
+              "docType": "PCB"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.board=\"78ac27672506bd67\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "board",
+              "value": "78ac27672506bd67",
+              "docIndex": 0,
+              "docUuid": "8d2b68fe760c6285",
+              "docType": "PCB",
+              "recordIndex": 1,
+              "fileLine": 2,
+              "offset": 191,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226055919\\sch\\Schematic1\\P1.esch2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "SCH_PAGE 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 66,
+              "docUuid": "dcc25500ce70686e",
+              "docType": "SCH_PAGE"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.schematic=\"d7027aa9b1a94d90\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "schematic",
+              "value": "d7027aa9b1a94d90",
+              "docIndex": 66,
+              "docUuid": "dcc25500ce70686e",
+              "docType": "SCH_PAGE",
+              "recordIndex": 1961,
+              "fileLine": 1962,
+              "offset": 609917,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226060521\\pcb\\PCB1.epcb2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"preferenceConfig\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "preferenceConfig",
+              "docIndex": 65,
+              "docUuid": "33e12f9715af3ccf",
+              "docType": "PCB",
+              "recordIndex": 2058,
+              "fileLine": 2059,
+              "offset": 579542,
+              "type": "PREFERENCE",
+              "id": "PREFERENCE"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 65,
+              "docUuid": "33e12f9715af3ccf",
+              "docType": "PCB",
+              "recordIndex": 2063,
+              "fileLine": 2064,
+              "offset": 581518,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"DRC\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 65,
+              "docUuid": "33e12f9715af3ccf",
+              "docType": "PCB",
+              "recordIndex": 2064,
+              "fileLine": 2065,
+              "offset": 581608,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 65,
+              "docUuid": "33e12f9715af3ccf",
+              "docType": "PCB",
+              "recordIndex": 2065,
+              "fileLine": 2066,
+              "offset": 581711,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.board=\"1ac061e00382dd56\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "board",
+              "value": "1ac061e00382dd56",
+              "docIndex": 65,
+              "docUuid": "33e12f9715af3ccf",
+              "docType": "PCB",
+              "recordIndex": 1926,
+              "fileLine": 1927,
+              "offset": 551138,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226060521\\sch\\Schematic1\\P1.esch2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "SCH_PAGE 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 68,
+              "docUuid": "f31d690f9a78fca7",
+              "docType": "SCH_PAGE"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.schematic=\"423ce1f012ac4310\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "schematic",
+              "value": "423ce1f012ac4310",
+              "docIndex": 68,
+              "docUuid": "f31d690f9a78fca7",
+              "docType": "SCH_PAGE",
+              "recordIndex": 1981,
+              "fileLine": 1982,
+              "offset": 616656,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226061306\\pcb\\PCB1.epcb2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"preferenceConfig\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "preferenceConfig",
+              "docIndex": 63,
+              "docUuid": "018f1b098be6ea70",
+              "docType": "PCB",
+              "recordIndex": 2042,
+              "fileLine": 2043,
+              "offset": 574064,
+              "type": "PREFERENCE",
+              "id": "PREFERENCE"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 63,
+              "docUuid": "018f1b098be6ea70",
+              "docType": "PCB",
+              "recordIndex": 2047,
+              "fileLine": 2048,
+              "offset": 576040,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"DRC\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 63,
+              "docUuid": "018f1b098be6ea70",
+              "docType": "PCB",
+              "recordIndex": 2048,
+              "fileLine": 2049,
+              "offset": 576130,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 63,
+              "docUuid": "018f1b098be6ea70",
+              "docType": "PCB",
+              "recordIndex": 2049,
+              "fileLine": 2050,
+              "offset": 576233,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.board=\"0eec62acd81b8c00\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "board",
+              "value": "0eec62acd81b8c00",
+              "docIndex": 63,
+              "docUuid": "018f1b098be6ea70",
+              "docType": "PCB",
+              "recordIndex": 1910,
+              "fileLine": 1911,
+              "offset": 545660,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226061306\\sch\\Schematic1\\P1.esch2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "SCH_PAGE 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 66,
+              "docUuid": "721050a9f7ec6c7f",
+              "docType": "SCH_PAGE"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.schematic=\"3167edb956c955b3\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "schematic",
+              "value": "3167edb956c955b3",
+              "docIndex": 66,
+              "docUuid": "721050a9f7ec6c7f",
+              "docType": "SCH_PAGE",
+              "recordIndex": 1965,
+              "fileLine": 1966,
+              "offset": 611178,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226061611\\pcb\\PCB1.epcb2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"preferenceConfig\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "preferenceConfig",
+              "docIndex": 63,
+              "docUuid": "ed1344369c8707ea",
+              "docType": "PCB",
+              "recordIndex": 2038,
+              "fileLine": 2039,
+              "offset": 572811,
+              "type": "PREFERENCE",
+              "id": "PREFERENCE"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 63,
+              "docUuid": "ed1344369c8707ea",
+              "docType": "PCB",
+              "recordIndex": 2043,
+              "fileLine": 2044,
+              "offset": 574787,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"DRC\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 63,
+              "docUuid": "ed1344369c8707ea",
+              "docType": "PCB",
+              "recordIndex": 2044,
+              "fileLine": 2045,
+              "offset": 574877,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 63,
+              "docUuid": "ed1344369c8707ea",
+              "docType": "PCB",
+              "recordIndex": 2045,
+              "fileLine": 2046,
+              "offset": 574980,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.board=\"699ec7425b17b765\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "board",
+              "value": "699ec7425b17b765",
+              "docIndex": 63,
+              "docUuid": "ed1344369c8707ea",
+              "docType": "PCB",
+              "recordIndex": 1906,
+              "fileLine": 1907,
+              "offset": 544407,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226061611\\sch\\Schematic1\\P1.esch2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "SCH_PAGE 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 66,
+              "docUuid": "cd53fea8432a00ac",
+              "docType": "SCH_PAGE"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.schematic=\"9d89083085c19501\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "schematic",
+              "value": "9d89083085c19501",
+              "docIndex": 66,
+              "docUuid": "cd53fea8432a00ac",
+              "docType": "SCH_PAGE",
+              "recordIndex": 1961,
+              "fileLine": 1962,
+              "offset": 609924,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226061921\\pcb\\PCB1.epcb2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"preferenceConfig\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "preferenceConfig",
+              "docIndex": 61,
+              "docUuid": "990a364566f2ba05",
+              "docType": "PCB",
+              "recordIndex": 2018,
+              "fileLine": 2019,
+              "offset": 566558,
+              "type": "PREFERENCE",
+              "id": "PREFERENCE"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 61,
+              "docUuid": "990a364566f2ba05",
+              "docType": "PCB",
+              "recordIndex": 2023,
+              "fileLine": 2024,
+              "offset": 568534,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"DRC\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 61,
+              "docUuid": "990a364566f2ba05",
+              "docType": "PCB",
+              "recordIndex": 2024,
+              "fileLine": 2025,
+              "offset": 568624,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 61,
+              "docUuid": "990a364566f2ba05",
+              "docType": "PCB",
+              "recordIndex": 2025,
+              "fileLine": 2026,
+              "offset": 568727,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.board=\"944a8024eea45fa2\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "board",
+              "value": "944a8024eea45fa2",
+              "docIndex": 61,
+              "docUuid": "990a364566f2ba05",
+              "docType": "PCB",
+              "recordIndex": 1886,
+              "fileLine": 1887,
+              "offset": 538154,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226061921\\sch\\Schematic1\\P1.esch2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "SCH_PAGE 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 64,
+              "docUuid": "673043133876d86b",
+              "docType": "SCH_PAGE"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.schematic=\"e9c2b30324f642cd\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "schematic",
+              "value": "e9c2b30324f642cd",
+              "docIndex": 64,
+              "docUuid": "673043133876d86b",
+              "docType": "SCH_PAGE",
+              "recordIndex": 1941,
+              "fileLine": 1942,
+              "offset": 603672,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226062205\\pcb\\PCB1.epcb2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"preferenceConfig\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "preferenceConfig",
+              "docIndex": 63,
+              "docUuid": "8c81186e3671f98e",
+              "docType": "PCB",
+              "recordIndex": 2038,
+              "fileLine": 2039,
+              "offset": 572883,
+              "type": "PREFERENCE",
+              "id": "PREFERENCE"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 63,
+              "docUuid": "8c81186e3671f98e",
+              "docType": "PCB",
+              "recordIndex": 2043,
+              "fileLine": 2044,
+              "offset": 574859,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"DRC\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 63,
+              "docUuid": "8c81186e3671f98e",
+              "docType": "PCB",
+              "recordIndex": 2044,
+              "fileLine": 2045,
+              "offset": 574949,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 63,
+              "docUuid": "8c81186e3671f98e",
+              "docType": "PCB",
+              "recordIndex": 2045,
+              "fileLine": 2046,
+              "offset": 575052,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.board=\"5165c45166b4daca\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "board",
+              "value": "5165c45166b4daca",
+              "docIndex": 63,
+              "docUuid": "8c81186e3671f98e",
+              "docType": "PCB",
+              "recordIndex": 1906,
+              "fileLine": 1907,
+              "offset": 544479,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226062205\\sch\\Schematic1\\P1.esch2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "SCH_PAGE 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 66,
+              "docUuid": "37bdf63ec5614c4c",
+              "docType": "SCH_PAGE"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.schematic=\"0e3fccb5b7be4eee\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "schematic",
+              "value": "0e3fccb5b7be4eee",
+              "docIndex": 66,
+              "docUuid": "37bdf63ec5614c4c",
+              "docType": "SCH_PAGE",
+              "recordIndex": 1961,
+              "fileLine": 1962,
+              "offset": 609997,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 v2 20261225\\pcb\\PCB1.epcb2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"preferenceConfig\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "preferenceConfig",
+              "docIndex": 65,
+              "docUuid": "0625592b92d4e38f",
+              "docType": "PCB",
+              "recordIndex": 2062,
+              "fileLine": 2063,
+              "offset": 580234,
+              "type": "PREFERENCE",
+              "id": "PREFERENCE"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 65,
+              "docUuid": "0625592b92d4e38f",
+              "docType": "PCB",
+              "recordIndex": 2067,
+              "fileLine": 2068,
+              "offset": 582210,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"DRC\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 65,
+              "docUuid": "0625592b92d4e38f",
+              "docType": "PCB",
+              "recordIndex": 2068,
+              "fileLine": 2069,
+              "offset": 582300,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 65,
+              "docUuid": "0625592b92d4e38f",
+              "docType": "PCB",
+              "recordIndex": 2069,
+              "fileLine": 2070,
+              "offset": 582403,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.board=\"2170f60d9fa9ac8d\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "board",
+              "value": "2170f60d9fa9ac8d",
+              "docIndex": 65,
+              "docUuid": "0625592b92d4e38f",
+              "docType": "PCB",
+              "recordIndex": 1930,
+              "fileLine": 1931,
+              "offset": 551830,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 v2 20261225\\sch\\Schematic1\\P1.esch2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "SCH_PAGE 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 64,
+              "docUuid": "58604916724f3816",
+              "docType": "SCH_PAGE"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.schematic=\"f66a40bae000bd6f\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "schematic",
+              "value": "f66a40bae000bd6f",
+              "docIndex": 64,
+              "docUuid": "58604916724f3816",
+              "docType": "SCH_PAGE",
+              "recordIndex": 1940,
+              "fileLine": 1941,
+              "offset": 603387,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 v2 20261225\\sch\\Schematic1_1\\P1.esch2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "SCH_PAGE 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 3,
+              "docUuid": "e753da823b8e03a1",
+              "docType": "SCH_PAGE"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.schematic=\"f384079e3f4dbeb9\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "schematic",
+              "value": "f384079e3f4dbeb9",
+              "docIndex": 3,
+              "docUuid": "e753da823b8e03a1",
+              "docType": "SCH_PAGE",
+              "recordIndex": 56,
+              "fileLine": 57,
+              "offset": 65731,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 v3 20261225\\pcb\\PCB1.epcb2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"preferenceConfig\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "preferenceConfig",
+              "docIndex": 65,
+              "docUuid": "0625592b92d4e38f",
+              "docType": "PCB",
+              "recordIndex": 2062,
+              "fileLine": 2063,
+              "offset": 580234,
+              "type": "PREFERENCE",
+              "id": "PREFERENCE"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 65,
+              "docUuid": "0625592b92d4e38f",
+              "docType": "PCB",
+              "recordIndex": 2067,
+              "fileLine": 2068,
+              "offset": 582210,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"DRC\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 65,
+              "docUuid": "0625592b92d4e38f",
+              "docType": "PCB",
+              "recordIndex": 2068,
+              "fileLine": 2069,
+              "offset": 582300,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 65,
+              "docUuid": "0625592b92d4e38f",
+              "docType": "PCB",
+              "recordIndex": 2069,
+              "fileLine": 2070,
+              "offset": 582403,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.board=\"2170f60d9fa9ac8d\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "board",
+              "value": "2170f60d9fa9ac8d",
+              "docIndex": 65,
+              "docUuid": "0625592b92d4e38f",
+              "docType": "PCB",
+              "recordIndex": 1930,
+              "fileLine": 1931,
+              "offset": 551830,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 v3 20261225\\sch\\Schematic1\\P1.esch2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "SCH_PAGE 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 64,
+              "docUuid": "58604916724f3816",
+              "docType": "SCH_PAGE"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.schematic=\"f66a40bae000bd6f\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "schematic",
+              "value": "f66a40bae000bd6f",
+              "docIndex": 64,
+              "docUuid": "58604916724f3816",
+              "docType": "SCH_PAGE",
+              "recordIndex": 1940,
+              "fileLine": 1941,
+              "offset": 603387,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 v3 20261225\\sch\\Schematic1_1\\P1.esch2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "SCH_PAGE 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 3,
+              "docUuid": "e753da823b8e03a1",
+              "docType": "SCH_PAGE"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.schematic=\"f384079e3f4dbeb9\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "schematic",
+              "value": "f384079e3f4dbeb9",
+              "docIndex": 3,
+              "docUuid": "e753da823b8e03a1",
+              "docType": "SCH_PAGE",
+              "recordIndex": 56,
+              "fileLine": 57,
+              "offset": 65731,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "stage": "assert-connect",
+      "ok": true,
+      "items": [
+        {
+          "metric": "labelPlanned",
+          "expected": 88,
+          "actual": 88,
+          "pass": true
+        },
+        {
+          "metric": "readbackNets",
+          "expected": 27,
+          "actual": 27,
+          "pass": true
+        },
+        {
+          "metric": "isolationCl15",
+          "expected": "PASS",
+          "actual": "PASS",
+          "pass": true
+        },
+        {
+          "metric": "isolationNg09",
+          "expected": "PASS",
+          "actual": "PASS",
+          "pass": true
+        }
+      ]
+    },
+    {
+      "stage": "assert-drc",
+      "ok": true,
+      "items": [
+        {
+          "metric": "drcPhysicalViolations",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "metric": "drcStructuralErrors",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "metric": "drcUnconnectedBeforeRouting",
+          "expected": "recorded",
+          "actual": 87,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "stage": "assert-geom",
+      "ok": true,
+      "items": [
+        {
+          "metric": "geomIssueCount",
+          "expected": 0,
+          "actual": 0,
+          "pass": true
+        },
+        {
+          "metric": "minPadClearanceMmAtLeast",
+          "expected": 0.2,
+          "actual": 0.391,
+          "pass": true
+        },
+        {
+          "metric": "isolationClearanceMmAtLeast",
+          "expected": 3.0,
+          "actual": 12.44,
+          "pass": true
+        }
+      ]
+    },
+    {
+      "stage": "assert-export",
+      "ok": true,
+      "items": [
+        {
+          "metric": "file:gerber.zip",
+          "expected": ">0 bytes",
+          "actual": "55033 bytes",
+          "pass": true
+        },
+        {
+          "metric": "file:pick-and-place.xlsx",
+          "expected": ">0 bytes",
+          "actual": "10198 bytes",
+          "pass": true
+        },
+        {
+          "metric": "file:bom.xlsx",
+          "expected": ">0 bytes",
+          "actual": "8730 bytes",
+          "pass": true
+        },
+        {
+          "metric": "file:netlist.net",
+          "expected": ">0 bytes",
+          "actual": "35435 bytes",
+          "pass": true
+        }
+      ]
+    }
+  ],
+  "verdict": "PASS",
+  "assertions": [
+    {
+      "metric": "labelPlanned",
+      "expected": 88,
+      "actual": 88,
+      "pass": true
+    },
+    {
+      "metric": "readbackNets",
+      "expected": 27,
+      "actual": 27,
+      "pass": true
+    },
+    {
+      "metric": "isolationCl15",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true
+    },
+    {
+      "metric": "isolationNg09",
+      "expected": "PASS",
+      "actual": "PASS",
+      "pass": true
+    },
+    {
+      "metric": "drcPhysicalViolations",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "metric": "drcStructuralErrors",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "metric": "drcUnconnectedBeforeRouting",
+      "expected": "recorded",
+      "actual": 87,
+      "pass": true
+    },
+    {
+      "metric": "geomIssueCount",
+      "expected": 0,
+      "actual": 0,
+      "pass": true
+    },
+    {
+      "metric": "minPadClearanceMmAtLeast",
+      "expected": 0.2,
+      "actual": 0.391,
+      "pass": true
+    },
+    {
+      "metric": "isolationClearanceMmAtLeast",
+      "expected": 3.0,
+      "actual": 12.44,
+      "pass": true
+    },
+    {
+      "metric": "file:gerber.zip",
+      "expected": ">0 bytes",
+      "actual": "55033 bytes",
+      "pass": true
+    },
+    {
+      "metric": "file:pick-and-place.xlsx",
+      "expected": ">0 bytes",
+      "actual": "10198 bytes",
+      "pass": true
+    },
+    {
+      "metric": "file:bom.xlsx",
+      "expected": ">0 bytes",
+      "actual": "8730 bytes",
+      "pass": true
+    },
+    {
+      "metric": "file:netlist.net",
+      "expected": ">0 bytes",
+      "actual": "35435 bytes",
+      "pass": true
+    }
+  ],
+  "endedAt": "2026-12-26 06:24:25"
+}

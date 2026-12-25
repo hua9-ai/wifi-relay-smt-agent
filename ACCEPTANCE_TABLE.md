@@ -31,7 +31,7 @@
 |---|---|---|---|---|---|
 | C1 | 器件数 | 30（SMT 25 / 后焊 5） | expected.json | report.json（componentsWithPins=30、placedPrimaryParts=13、passivePlaced=17、PCB 落位 30/30） | PASS |
 | C2 | 网络数 | 27（设计级网表） | expected.json stage2.netCount | report.json assert netCount=27 | PASS |
-| C2b | 网表写回画布 | importApplied=true | report.json steps.04_netlist.importStatus | REJECTED_BY_CLIENT（`sch_Netlist.setNetlist` 客户端硬限制），改由网络标签法实现，网表落盘 `outputs/netlist-Protel2.txt` | WIP（已记录替代方案） |
+| C2b | 网表写回画布 | 原理图网表真正导入 PCB（`importChanges` 成功，EDA 自算网表，PCB 侧无 `Netlist Error`） | `cases/case01-wifi-relay-smt/run-linked.ps1` + `skill/agent/00b_bootstrap_board.js`、`06b_pcb_import.js`、`07b_pcb_place_imported.js` | **route B 实测 PASS**：`outputs/case01-wifi-relay-smt-linked/report.json` → `imported=true`、`pcbComponents=30`、`pcbPadsWithNet=88`、`pcbNets=27`、`drc.structuralErrors=0`。旧 route A（`sch_Netlist.setNetlist`）为 `REJECTED_BY_CLIENT` 客户端硬限制，已改用网络标签法兜底（`outputs/case01-wifi-relay-smt/netlist-Protel2.txt`） | PASS（route B） |
 | C2c | EDA 网表回读网络数 | 27 | expected.json stage2.connect.readbackNets | `05_connect.js` 标签 88 个 → 回读 27 条网络 | PASS |
 | C2d | 隔离约束复核（EDA 侧） | PGND 与 GND_S 无交集 / VBUS 与 V5_ISO 分离 | `05_connect.js` | isolationCl15 / isolationNg09 = PASS | PASS |
 | C3 | DRC 报错数 | 非结构性违规 0 | expected.json stage2.drcPhysicalViolations | report.json assert-drc PASS | PASS |

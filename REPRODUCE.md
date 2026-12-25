@@ -86,7 +86,12 @@ lceda-pro format validate --file <工程目录>\xxx.esch2 --fail-on-problem
 ## 五、已知限制（当前 stage-3 全绿：摆件 + 板框 + 三段校验 + 制造文件）
 
 0. **本版 PCB 尚未布线**（无铜走线、无铺铜），因此 `飞线数=0` 这一项以「网表连通性 + 几何间距」替代度量，C4 在验收表里仍是 WIP；DRC 只覆盖已落下的焊盘与板框/开槽几何。
-0b. **DRC 会报一条 `Import Changes` 结构性错误**：PCB 器件由 `PCB_PrimitiveComponent.create` 直接按料号落下（因为 `pcb_Document.importChanges` 在本工程的多图页/单图页两种结构下都不可用），于是 EDA 认为 PCB 未与原理图 import 同步。`09_drc.js` 把这条单列为 `structuralErrors`，判定只看非结构性违规（实测为 0）。
+0b. **DRC 那条 `Import Changes` 已经被 route B 打通（2026-12-26）**：主链 `run.ps1` 用的是 route A —— PCB 器件由 `PCB_PrimitiveComponent.create` 直接按料号落下，`pcb_Document.importChanges` 恒 `false`，EDA 因此始终挂着一条 `Import Changes`（`36_route_audit` 分组视图叫 `Netlist Error`）。根因已定位并验证：`00_bootstrap.js` 建的是「游离原理图 + 游离 PCB」，两者不属于同一个 Board，游离 PCB 没有关联原理图，所以 importChanges 拿不到源。改用 **route B**（`cases\case01-wifi-relay-smt\run-linked.ps1`）即可彻底消除：
+   - `00b_bootstrap_board.js` 用 `dmt_Board.createBoard()` 建出**成对**的原理图/PCB（同属 Board1）；
+   - `06b_pcb_import.js` 用 `pcb_Document.importChanges(<原理图UUID>, true)` 让 EDA 自己算网表导入 → 实测 `comps=30 / pads=118 / padsWithNet=88 / nets=27`；
+   - `07b_pcb_place_imported.js` 只 `modify` 坐标（不重建器件），保留器件与原理图的关联；随后 `38_nudge_component.js` R1 +0.7mm 修焊盘间距，`08_pcb_outline.js` 落板框。
+   - 实测结果（`outputs\case01-wifi-relay-smt-linked\report.json`，verdict=PASS / 21 步 / 14 条断言）：`drc.structuralErrors=0`（Import Changes 消失）、`drc.physicalViolationCount=0`、`drc.unconnectedCount=87`（**布线前的正常状态**，单列上报不计违规）、`geom.minClearanceMm=0.391`、`isolationClearanceMm=12.44`、四件制造文件非空。
+   - 注意：route B 跑出来的是**未布线的板**；要拿到与 v3 成品同等完成度的干净板，必须接着跑 `route_*` / A6 开槽 / `36_route_audit` 重新布线（见 `docs\pcb-routing.md`）。v3 成品板仍属 route A，其 DRC 保留那 1 条结构性差异，`09_drc.js` 已把它单列为 `structuralErrors` 而不混入电气违规。
 0c. **PDF 导出很慢**：`getPdfFile` 单次超过 180s 被 CLI 超时，故不放进 `run.ps1` 主链；需要装配 PDF 时单独跑 `--timeout 600000` 长超时调用（或编辑器里手动导出），属可选产物。
 0d. **制造文件写入方式**：CLI 会话里不能用弹窗式的 `sys_FileSystem.saveFile`（它会弹保存框），改用 `sys_FileSystem.saveFileToFileSystem(<绝对路径>, <File>)`；该接口不创建目录，所以 `run.ps1` 会先建 `outputs\...\manufacture`。
 0e. **`pcb_Drc.stopRealTimeDrc()` 是同步接口**，`await`/`.catch` 会报 "not a function"；`07_pcb_place.js` 用 try/catch 包住。

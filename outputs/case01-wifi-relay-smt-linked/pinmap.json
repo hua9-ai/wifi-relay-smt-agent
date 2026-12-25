@@ -1,0 +1,846 @@
+{
+  "stage": "pinmap",
+  "ok": true,
+  "componentCount": 31,
+  "componentsWithPins": 30,
+  "anomalies": [
+    {
+      "primitiveId": "7da5591d9879edaa",
+      "designator": "",
+      "name": "",
+      "reason": "pinCount=0"
+    }
+  ],
+  "pinmap": [
+    {
+      "designator": "U1",
+      "name": "={Value}",
+      "primitiveId": "d609e73322c31af3",
+      "pinCount": 22,
+      "pins": [
+        {
+          "number": "1",
+          "name": "RST",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "ADC",
+          "type": "Undefined"
+        },
+        {
+          "number": "3",
+          "name": "EN",
+          "type": "Undefined"
+        },
+        {
+          "number": "4",
+          "name": "GPIO16",
+          "type": "Undefined"
+        },
+        {
+          "number": "5",
+          "name": "GPIO14",
+          "type": "Undefined"
+        },
+        {
+          "number": "6",
+          "name": "GPIO12",
+          "type": "Undefined"
+        },
+        {
+          "number": "7",
+          "name": "GPIO13",
+          "type": "Undefined"
+        },
+        {
+          "number": "8",
+          "name": "VCC",
+          "type": "Undefined"
+        },
+        {
+          "number": "9",
+          "name": "GND",
+          "type": "Undefined"
+        },
+        {
+          "number": "10",
+          "name": "GPIO15",
+          "type": "Undefined"
+        },
+        {
+          "number": "11",
+          "name": "GPIO2",
+          "type": "Undefined"
+        },
+        {
+          "number": "12",
+          "name": "GPIO0",
+          "type": "Undefined"
+        },
+        {
+          "number": "13",
+          "name": "GPIO4",
+          "type": "Undefined"
+        },
+        {
+          "number": "14",
+          "name": "GPIO5",
+          "type": "Undefined"
+        },
+        {
+          "number": "15",
+          "name": "RXD0",
+          "type": "Undefined"
+        },
+        {
+          "number": "16",
+          "name": "TXD0",
+          "type": "Undefined"
+        },
+        {
+          "number": "17",
+          "name": "CS0",
+          "type": "Undefined"
+        },
+        {
+          "number": "18",
+          "name": "MISO",
+          "type": "Undefined"
+        },
+        {
+          "number": "19",
+          "name": "GPIO9",
+          "type": "Undefined"
+        },
+        {
+          "number": "20",
+          "name": "GPIO10",
+          "type": "Undefined"
+        },
+        {
+          "number": "21",
+          "name": "MOSI",
+          "type": "Undefined"
+        },
+        {
+          "number": "22",
+          "name": "SCLK",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "U2",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "8d40ed6525a1e842",
+      "pinCount": 16,
+      "pins": [
+        {
+          "number": "1",
+          "name": "GND",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "TXD",
+          "type": "Undefined"
+        },
+        {
+          "number": "3",
+          "name": "RXD",
+          "type": "Undefined"
+        },
+        {
+          "number": "4",
+          "name": "V3",
+          "type": "Undefined"
+        },
+        {
+          "number": "5",
+          "name": "D+",
+          "type": "Undefined"
+        },
+        {
+          "number": "6",
+          "name": "D-",
+          "type": "Undefined"
+        },
+        {
+          "number": "7",
+          "name": "NC.",
+          "type": "Undefined"
+        },
+        {
+          "number": "8",
+          "name": "OUT#",
+          "type": "Undefined"
+        },
+        {
+          "number": "9",
+          "name": "CTS#",
+          "type": "Undefined"
+        },
+        {
+          "number": "10",
+          "name": "DSR#",
+          "type": "Undefined"
+        },
+        {
+          "number": "11",
+          "name": "RI#",
+          "type": "Undefined"
+        },
+        {
+          "number": "12",
+          "name": "DCD#",
+          "type": "Undefined"
+        },
+        {
+          "number": "13",
+          "name": "DTR#",
+          "type": "Undefined"
+        },
+        {
+          "number": "14",
+          "name": "RTS#",
+          "type": "Undefined"
+        },
+        {
+          "number": "15",
+          "name": "R232",
+          "type": "Undefined"
+        },
+        {
+          "number": "16",
+          "name": "VCC",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "U3",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "8bb12268f7f261dd",
+      "pinCount": 4,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "3",
+          "name": "3",
+          "type": "Undefined"
+        },
+        {
+          "number": "4",
+          "name": "4",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "U4",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "3c64fcad4f621645",
+      "pinCount": 4,
+      "pins": [
+        {
+          "number": "1",
+          "name": "GND",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "VOUT",
+          "type": "Undefined"
+        },
+        {
+          "number": "3",
+          "name": "VIN",
+          "type": "Undefined"
+        },
+        {
+          "number": "4",
+          "name": "VOUT",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "U5",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "a5512df8ff8cbfbc",
+      "pinCount": 4,
+      "pins": [
+        {
+          "number": "5",
+          "name": "-VO",
+          "type": "Undefined"
+        },
+        {
+          "number": "3",
+          "name": "+VO",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "ACN",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "ACL",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "K1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "2a87a60aeb7b6232",
+      "pinCount": 5,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "IN"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "IN"
+        },
+        {
+          "number": "3",
+          "name": "3",
+          "type": "IN"
+        },
+        {
+          "number": "4",
+          "name": "4",
+          "type": "IN"
+        },
+        {
+          "number": "5",
+          "name": "5",
+          "type": "IN"
+        }
+      ]
+    },
+    {
+      "designator": "Q1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "61c0b64588a23989",
+      "pinCount": 3,
+      "pins": [
+        {
+          "number": "3",
+          "name": "C",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "B",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "E",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "J1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "25a76bce947ea420",
+      "pinCount": 16,
+      "pins": [
+        {
+          "number": "3",
+          "name": "3",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "4",
+          "name": "4",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "B8",
+          "name": "SBU2",
+          "type": "Undefined"
+        },
+        {
+          "number": "B7",
+          "name": "DN2",
+          "type": "Undefined"
+        },
+        {
+          "number": "B6",
+          "name": "DP2",
+          "type": "Undefined"
+        },
+        {
+          "number": "B5",
+          "name": "CC2",
+          "type": "Undefined"
+        },
+        {
+          "number": "A8",
+          "name": "SBU1",
+          "type": "Undefined"
+        },
+        {
+          "number": "A7",
+          "name": "DN1",
+          "type": "Undefined"
+        },
+        {
+          "number": "A6",
+          "name": "DP1",
+          "type": "Undefined"
+        },
+        {
+          "number": "A5",
+          "name": "CC1",
+          "type": "Undefined"
+        },
+        {
+          "number": "B1A12",
+          "name": "GND",
+          "type": "Undefined"
+        },
+        {
+          "number": "B4A9",
+          "name": "VBUS",
+          "type": "Undefined"
+        },
+        {
+          "number": "A4B9",
+          "name": "VBUS",
+          "type": "Undefined"
+        },
+        {
+          "number": "A1B12",
+          "name": "GND",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "J2",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "9a2975f68c89777b",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "J3",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "4e4ddf235e7fb303",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "D1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "632b0b05d7a55df6",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "A",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "K",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "F1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "f8bfa00472812285",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "RV1",
+      "name": "={Value}",
+      "primitiveId": "cd7564531a7e4d08",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "C1",
+      "name": "={Value}",
+      "primitiveId": "465297afe3b3b21f",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "C2",
+      "name": "={Value}",
+      "primitiveId": "078d0cf015666585",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "C3",
+      "name": "={Value}",
+      "primitiveId": "328f85134c415f39",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "C4",
+      "name": "={Value}",
+      "primitiveId": "3328159a887922ae",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "C5",
+      "name": "={Value}",
+      "primitiveId": "f1cb14f71b694075",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "C6",
+      "name": "={Value}",
+      "primitiveId": "7d2e176bdf083174",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R1",
+      "name": "={Value}",
+      "primitiveId": "b58fa4e08670d591",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R2",
+      "name": "={Value}",
+      "primitiveId": "62c444de20e8e0d3",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R3",
+      "name": "={Value}",
+      "primitiveId": "83626fc4ff8bfdd6",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R4",
+      "name": "={Value}",
+      "primitiveId": "324cd9b245490d09",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R5",
+      "name": "={Value}",
+      "primitiveId": "159b6c5039869b94",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R6",
+      "name": "={Value}",
+      "primitiveId": "6ca00d77536375b1",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R7",
+      "name": "={Value}",
+      "primitiveId": "49eed844be2ace86",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R8",
+      "name": "={Value}",
+      "primitiveId": "aac0091997b2f381",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "R9",
+      "name": "={Value}",
+      "primitiveId": "95ac1b9630db97f8",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "2",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "1",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "LED1",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "1ddc201b78eb524b",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "2",
+          "name": "A",
+          "type": "Undefined"
+        },
+        {
+          "number": "1",
+          "name": "K",
+          "type": "Undefined"
+        }
+      ]
+    },
+    {
+      "designator": "LED2",
+      "name": "={Manufacturer Part}",
+      "primitiveId": "b6e0070df03b3dce",
+      "pinCount": 2,
+      "pins": [
+        {
+          "number": "1",
+          "name": "-",
+          "type": "Undefined"
+        },
+        {
+          "number": "2",
+          "name": "+",
+          "type": "Undefined"
+        }
+      ]
+    }
+  ]
+}

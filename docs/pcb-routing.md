@@ -50,6 +50,8 @@ PCB 从原理图导入时只落了封装，**118 个焊盘全部 net 为空**。
 
 实测（R1 挪位 + COMPLETION 重布后）：`ratline=0`、`slotCrossing=0`、`antennaHits=0`，`DRC` 只剩 1 条 Netlist Error。
 
+> **2026-12-26 补充：那条 Netlist Error 是 route A 的结构性产物，已可消除。** 根因是 route A 的「游离原理图 + 游离 PCB」不在同一个 Board，`pcb_Document.importChanges` 拿不到源原理图，PCB 器件只能由 API 直落，EDA 便一直报 `Import Changes`。新路线 `cases/case01-wifi-relay-smt/run-linked.ps1`（`dmt_Board.createBoard()` 建成对文档 → `importChanges(schUuid, true)`）实测 `drc.structuralErrors=0`。代价是 route B 跑出来是未布线的板，要拿到同等完成度需在本节流程上重跑布线；v3 成品板暂保留 route A 与那 1 条结构性差异。
+
 ## 5. 挂网后才暴露的两个真问题
 
 - **R1 与 U3 焊盘间距 0.346mm**（要求 0.598mm）：`R1.1(RELAY_CTRL)` ↔ `U3.4/pad3`。这是排版阶段留下的，只有焊盘有网络后 DRC 才会查"异网焊盘间距"。用 `38_nudge_component.js` 把 R1 沿 +x 挪 0.7mm 后该违规消失。
