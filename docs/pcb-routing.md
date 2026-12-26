@@ -85,7 +85,7 @@ PCB 从原理图导入时只落了封装，**118 个焊盘全部 net 为空**。
 
 | 指标 | 改造前（三轮择优） | 改造后 |
 | --- | --- | --- |
-| 强弱电最小间距 `hvToLv` | 2.341 / -0.254 / 1.545mm | **8.231mm**（要求 2.5mm，内部目标 3.0mm，`violations=0`，`blocked=true`，最近的一对由 `SLOT1` 物理隔断） |
+| 强弱电最小间距 `hvToLv` | 2.341 / -0.254 / 1.545mm | **11.745mm**（要求 2.5mm，内部目标 3.0mm，`violations=0`，`blocked=true`，最近一对 `LAMP_L`↔`COIL_L` 由 `SLOT1` 物理隔断；布线有随机性，实测落在 8.231~11.745mm 之间，均远高于 2.5mm） |
 | 穿槽 `slotCrossing` | 0 | 0 |
 | 天线净空 `antennaHits` | 0 | 0 |
 | 飞线 `ratlines` | 0 | 0 |
@@ -128,7 +128,7 @@ pwsh -File scripts\route_best_of.ps1 -Attempts 3
 
 ## 8. 板面取景：为什么录制时画布是黑的
 
-布线跑完，工程里确实有 255 条走线 / 23 个过孔，但录屏切到 EDA 时经常是一片黑底网格——因为**画布视口不会跟随文档走**，脚本建/导的板子默认停在板框外的空坐标区。要拍「整板长什么样」，必须显式做一次取景。
+布线跑完，工程里确实有 266 条走线 / 22 个过孔，但录屏切到 EDA 时经常是一片黑底网格——因为**画布视口不会跟随文档走**，脚本建/导的板子默认停在板框外的空坐标区。要拍「整板长什么样」，必须显式做一次取景。
 
 排查结论（都实测过，别再重踩）：
 
@@ -160,14 +160,23 @@ pwsh -NoProfile -File scripts\board_cameo.ps1 -Session <sid> -PcbUuid <pcbUuid> 
 
 `board_cameo.ps1` 的返回值里 `fitBy=hotkey-K-适应全部`、`zoomApi=true`、`bringFront=true` 三项同时成立，才算取景成功；产物见 `outputs/demo/D3-demo-board-cameo-20261226.mp4`（整板 + 走线 + 两条铣槽同框）。
 
-接进全长片（片子 1600×1000@4.202fps，cameo 1520×720@4.202fps，帧率一致才能直接 concat；画幅不同要补黑边而不是 `-c copy`）：
+接进全长片有两种做法，**现在用的是第一种（单条实录，不拼接）**：
+
+**A. 单条实录（当前主成片，推荐）** —— 抓帧流从头到尾不停，控制台跑完 7 段后直接把本次工程的 EDA 窗口最大化 + 按「适应全部」再持 12 秒，所以片尾板面与前面是同一串帧：
+
+```powershell
+pwsh -NoProfile -File .\scripts\demo_full_onetake.ps1 -Compose -HoldSec 12
+# 产物：outputs\demo\D3-demo-onetake-<日期>.mp4（全屏 2048×1280 抓帧 → scale 1600×1000，4.202fps）
+```
+
+选窗这一步有个坑：`session list` 里 alive 会话的 `path` 是 `null`，项目名只能从 `title` 取（形如 `<工程目录名> | 嘉立创EDA(专业版) - V4.1.128`）；靠标题 `Contains('WiFi远程控制灯开关设置_SMT版')` 会串到上一次同名工程的窗口——第一次就拍成了上一轮的板子，只能删片重录。正解：从 `run-linked.ps1 -KeepSession` 的日志里取 sid，再用它查 `title`，拿 `' | '` 前的部分精确匹配。
+
+**B. 事后拼接（分段录制时才用）** —— 片子 1600×1000@4.202fps、cameo 1520×720@4.202fps，帧率一致才能直接 `concat`；画幅不同要补黑边，不能 `-c copy`：
 
 ```powershell
 & D:\geshigongchang\FormatFactory\ffmpeg.exe -y `
-  -i outputs\demo\D3-demo-full-20261226.mp4 `
-  -i outputs\demo\D3-demo-board-cameo-20261226.mp4 `
+  -i outputs\demo\D3-demo-full-<主片>.mp4 `
+  -i outputs\demo\<cameo>.mp4 `
   -filter_complex "[0:v]setsar=1,fps=4.202[f0];[1:v]scale=1600:-2,pad=1600:1000:0:121:black,setsar=1,fps=4.202[f1];[f0][f1]concat=n=2:v=1:a=0[v]" `
   -map "[v]" -c:v libx264 -pix_fmt yuv420p -crf 26 -preset medium outputs\demo\D3-demo-full-20261226.mp4
 ```
-
-结果：1541 + 48 = 1589 帧 → 6:18 / 1600×1000，接缝为硬切（终端结论 → 板面），内容与数值未变。

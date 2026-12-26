@@ -3,8 +3,8 @@
   "ok": true,
   "unit": "mm",
   "docReadyFlag": true,
-  "trackCount": 255,
-  "viaCount": 23,
+  "trackCount": 266,
+  "viaCount": 22,
   "boardBoxMm": {
     "x0": 0,
     "y0": 0,
@@ -18,7 +18,7 @@
       "y0": 24,
       "x1": 22.5,
       "y1": 40.01,
-      "id": "b8f8e7e4dceda656"
+      "id": "22b4e767fd9127b9"
     },
     {
       "name": "SLOT1",
@@ -26,7 +26,7 @@
       "y0": 54.18,
       "x1": 41,
       "y1": 55.78,
-      "id": "ea565dbee96f3c89"
+      "id": "f193c2b5f552ac90"
     }
   ],
   "isoSlot": {
@@ -37,7 +37,7 @@
         "y0": 24,
         "x1": 22.5,
         "y1": 40.01,
-        "id": "b8f8e7e4dceda656"
+        "id": "22b4e767fd9127b9"
       },
       {
         "name": "SLOT1",
@@ -45,7 +45,7 @@
         "y0": 54.18,
         "x1": 41,
         "y1": 55.78,
-        "id": "ea565dbee96f3c89"
+        "id": "f193c2b5f552ac90"
       }
     ],
     "crossingTracks": 0,
@@ -57,17 +57,17 @@
     "sample": []
   },
   "hvToLv": {
-    "minClearanceMm": 8.231,
+    "minClearanceMm": 11.745,
     "requiredMm": 2.5,
     "internalTargetMm": 3,
     "pair": {
       "a": {
-        "id": "a08a248cd135b0d0",
-        "net": "LAMP_SW"
+        "id": "245600ae0eb16eb6",
+        "net": "LAMP_L"
       },
       "b": {
-        "id": "21369bd09431fcf5",
-        "net": "V5_ISO"
+        "id": "37fae75ef0256b05",
+        "net": "COIL_L"
       }
     },
     "separatedBySlot": "SLOT1",
@@ -76,16 +76,16 @@
     "shortOfInternalTarget": 0
   },
   "sameLayerMin": {
-    "minClearanceMm": 0.115,
+    "minClearanceMm": 0.106,
     "pair": {
-      "d": 0.11455370914983454,
+      "d": 0.10642572978666609,
       "a": {
-        "id": "a708fef568eb1561",
+        "id": "bc4dbd53c83aa08d",
         "net": "GND_S"
       },
       "b": {
-        "id": "3677f63dd779e551",
-        "net": "Q1_B"
+        "id": "3aa4e2315c2471e9",
+        "net": "VBUS"
       },
       "layer": 1
     }
@@ -99,7 +99,7 @@
     "state": "passed",
     "totalCount": 0,
     "failedItems": 0,
-    "checkedAt": 1798284925024,
+    "checkedAt": 1798294764240,
     "staleRefCount": 0,
     "groups": [
       {
