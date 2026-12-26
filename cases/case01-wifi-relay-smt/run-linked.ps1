@@ -15,6 +15,7 @@ param(
   [string]$CaseId   = '',
   [switch]$Route,
   [int]$Attempts = 3,
+  [switch]$KeepSession,
   [switch]$Headless
 )
 if (-not $CaseId) { $CaseId = if ($Route) { 'case01-wifi-relay-smt-linked-routed' } else { 'case01-wifi-relay-smt-linked' } }
@@ -342,7 +343,10 @@ finally {
   Log "report.json / report.md -> $OutDir"
   Log ("verdict={0} steps={1} asserts={2} failed={3}" -f $report.verdict, @($report.steps).Count, @($report.assertions).Count, @($report.assertions | Where-Object { -not $_.pass }).Count)
   if ($sid) {
-    try { Run-Lceda @('session', 'close', '--session', "$sid", '--destroy', 'true') | Out-Null; Log "session closed (destroy): $sid" } catch { Log "session close 失败（忽略）: $($_.Exception.Message)" }
+    if ($KeepSession) { Log "session kept (KeepSession): $sid  （录屏收尾要用这块板的窗口，用完手动 session close）" }
+    else {
+      try { Run-Lceda @('session', 'close', '--session', "$sid", '--destroy', 'true') | Out-Null; Log "session closed (destroy): $sid" } catch { Log "session close 失败（忽略）: $($_.Exception.Message)" }
+    }
   }
 }
 exit $exit
