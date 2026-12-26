@@ -15,3 +15,4 @@ desktop.ini
 **/node_modules/
 
 # 注意：logs/ 与 outputs/ 是评审证据，必须提交，不要写进忽略
+logs/push-*.log
