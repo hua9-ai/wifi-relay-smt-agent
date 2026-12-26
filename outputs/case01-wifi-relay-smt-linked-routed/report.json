@@ -1,7 +1,7 @@
 {
   "case": "case01-wifi-relay-smt-linked-routed",
   "route": "B-board-import",
-  "startedAt": "20261226_191941",
+  "startedAt": "20261226_193131",
   "cli": {
     "endpoint": "JLCEDAPro81c78dfb",
     "connected": true,
@@ -13,7 +13,7 @@
     {
       "stage": "open",
       "ok": true,
-      "session": "1d095c9c-5126-413f-86f2-d015acabb041"
+      "session": "1e0d09b3-c859-4fd4-9763-593427494fb9"
     },
     {
       "stage": "00b_bootstrap_board.js",
@@ -21,14 +21,14 @@
       "value": {
         "stage": "bootstrap-board",
         "ok": true,
-        "projectUuid": "4dbb3ab2007687f23faf340796028551ac14303690f0c931358731f297ea57bc",
+        "projectUuid": "dc8b8ab2009c6f32c0fc4e1ffe73cee29eaff310e952b1759403cabad57c778b",
         "boardName": "Board1",
-        "schUuid": "113a42940fac42ff",
-        "pcbUuid": "2273733958ba475b",
+        "schUuid": "4df0adb83d8af74a",
+        "pcbUuid": "0af03209ed44805d",
         "projectNameUsed": "wifi-relay-smt-case01",
         "friendlyNameUsed": "WiFi远程控制灯开关设置_SMT版",
         "fileFormat": "eprj3",
-        "pageUuid": "6d8546ca515d24f0",
+        "pageUuid": "787c2b3e0ceefc39",
         "pageName": "P1",
         "docReady": true,
         "schematicCount": 2,
@@ -63,7 +63,7 @@
             "matchedSupplierId": "C82891",
             "matchedName": "ESP-12F(ESP8266MOD)",
             "via": "getByLcscIds",
-            "primitiveId": "d6112e33da62acba",
+            "primitiveId": "424c9f8225623fc8",
             "designatorAfter": "U1"
           },
           {
@@ -75,7 +75,7 @@
             "matchedSupplierId": "C84681",
             "matchedName": "CH340C",
             "via": "getByLcscIds",
-            "primitiveId": "9a19c94753b94789",
+            "primitiveId": "df3adc70aba88aa7",
             "designatorAfter": "U2"
           },
           {
@@ -87,7 +87,7 @@
             "matchedSupplierId": "C3025164",
             "matchedName": "PC817C_C3025164",
             "via": "getByLcscIds",
-            "primitiveId": "5b529c01e8a97bcb",
+            "primitiveId": "e3fac24a08663846",
             "designatorAfter": "U3"
           },
           {
@@ -99,7 +99,7 @@
             "matchedSupplierId": "C6186",
             "matchedName": "AMS1117-3.3_C6186",
             "via": "getByLcscIds",
-            "primitiveId": "d8370dc00bb07e15",
+            "primitiveId": "fda55538226ba258",
             "designatorAfter": "U4"
           },
           {
@@ -111,7 +111,7 @@
             "matchedSupplierId": "C55020127",
             "matchedName": "HAW6-220S05B2",
             "via": "getByLcscIds",
-            "primitiveId": "c35a29aeec2d9aaf",
+            "primitiveId": "b0d15800cc11f5b1",
             "designatorAfter": "U5"
           },
           {
@@ -123,7 +123,7 @@
             "matchedSupplierId": "C35449",
             "matchedName": "SRD-05VDC-SL-C",
             "via": "getByLcscIds",
-            "primitiveId": "65e5274b751dafd5",
+            "primitiveId": "eb4df23eb5bb0226",
             "designatorAfter": "K1"
           },
           {
@@ -135,7 +135,7 @@
             "matchedSupplierId": "C2150",
             "matchedName": "SS8050(RANGE:200-350)_C2150",
             "via": "getByLcscIds",
-            "primitiveId": "52881e48a6bd951a",
+            "primitiveId": "e4467d0bd2955afc",
             "designatorAfter": "Q1"
           },
           {
@@ -147,7 +147,7 @@
             "matchedSupplierId": "C9900216560",
             "matchedName": "Type-C-16P",
             "via": "getByLcscIds",
-            "primitiveId": "221a3a527bf79013",
+            "primitiveId": "fb5798665b43063a",
             "designatorAfter": "J1"
           },
           {
@@ -159,7 +159,7 @@
             "matchedSupplierId": "C430594",
             "matchedName": "DB129V-5.08-2P-GN-S",
             "via": "getByLcscIds",
-            "primitiveId": "4b70e27995145870",
+            "primitiveId": "bb4a611ae32d38b4",
             "designatorAfter": "J2"
           },
           {
@@ -171,7 +171,7 @@
             "matchedSupplierId": "C430594",
             "matchedName": "DB129V-5.08-2P-GN-S",
             "via": "getByLcscIds",
-            "primitiveId": "692596a91259f6ff",
+            "primitiveId": "d22a75b60c407638",
             "designatorAfter": "J3"
           },
           {
@@ -183,7 +183,7 @@
             "matchedSupplierId": "C3014005",
             "matchedName": "SS14_C3014005",
             "via": "getByLcscIds",
-            "primitiveId": "d27ee2e4876b0219",
+            "primitiveId": "1eca7ff8a81cad52",
             "designatorAfter": "D1"
           },
           {
@@ -195,7 +195,7 @@
             "matchedSupplierId": "C19712546",
             "matchedName": "SCT6125T1A250V",
             "via": "getByLcscIds",
-            "primitiveId": "2376086165b6777f",
+            "primitiveId": "1aeee9ad8dee405c",
             "designatorAfter": "F1"
           },
           {
@@ -207,7 +207,7 @@
             "matchedSupplierId": "C49072860",
             "matchedName": "07D471K_C49072860",
             "via": "getByLcscIds",
-            "primitiveId": "2a26ed38a5c8cec1",
+            "primitiveId": "4226c97598bcf76f",
             "designatorAfter": "RV1"
           }
         ]
@@ -237,7 +237,7 @@
             "class": "-",
             "designatorBefore": "C?",
             "designatorAfter": "C1",
-            "primitiveId": "0807e7063fd39995"
+            "primitiveId": "e7b674157518b58c"
           },
           {
             "d": "C2",
@@ -251,7 +251,7 @@
             "class": "Extended Part",
             "designatorBefore": "C?",
             "designatorAfter": "C2",
-            "primitiveId": "a102c2f938b1a0e9"
+            "primitiveId": "8598e1038ce1b17c"
           },
           {
             "d": "C3",
@@ -265,7 +265,7 @@
             "class": "Extended Part",
             "designatorBefore": "C?",
             "designatorAfter": "C3",
-            "primitiveId": "6080209f0273a635"
+            "primitiveId": "9b310376d3871f22"
           },
           {
             "d": "C4",
@@ -273,13 +273,13 @@
             "q": "100nF 0603",
             "x": 500,
             "y": 430,
-            "matchedSupplierId": "C41398818",
-            "matchedName": "DT063X7R104KNTD",
+            "matchedSupplierId": "C188621",
+            "matchedName": "CGA3E2X5R1E104K080AA",
             "matchedFootprint": "C0603",
-            "class": "-",
+            "class": "Extended Part",
             "designatorBefore": "C?",
             "designatorAfter": "C4",
-            "primitiveId": "1703fca2f8aafdb6"
+            "primitiveId": "60757bdc1705ff5f"
           },
           {
             "d": "C5",
@@ -293,7 +293,7 @@
             "class": "Extended Part",
             "designatorBefore": "C?",
             "designatorAfter": "C5",
-            "primitiveId": "73755fe55f105a74"
+            "primitiveId": "a49129c108f1bdd5"
           },
           {
             "d": "C6",
@@ -301,13 +301,13 @@
             "q": "100nF 0603",
             "x": 60,
             "y": 580,
-            "matchedSupplierId": "C41398818",
-            "matchedName": "DT063X7R104KNTD",
+            "matchedSupplierId": "C188621",
+            "matchedName": "CGA3E2X5R1E104K080AA",
             "matchedFootprint": "C0603",
-            "class": "-",
+            "class": "Extended Part",
             "designatorBefore": "C?",
             "designatorAfter": "C6",
-            "primitiveId": "89112b7545669232"
+            "primitiveId": "9c341b57662090a2"
           },
           {
             "d": "R1",
@@ -315,13 +315,13 @@
             "q": "1k 0603",
             "x": 820,
             "y": 290,
-            "matchedSupplierId": "C705897",
-            "matchedName": "RT0603CRD071KL",
+            "matchedSupplierId": "C2913953",
+            "matchedName": "SY0603BD1KP",
             "matchedFootprint": "R0603",
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R1",
-            "primitiveId": "c05b29ac2adeb7a6"
+            "primitiveId": "2191e47ed7f7f1e8"
           },
           {
             "d": "R2",
@@ -329,13 +329,13 @@
             "q": "1k 0603",
             "x": 660,
             "y": 590,
-            "matchedSupplierId": "C705897",
-            "matchedName": "RT0603CRD071KL",
+            "matchedSupplierId": "C2913953",
+            "matchedName": "SY0603BD1KP",
             "matchedFootprint": "R0603",
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R2",
-            "primitiveId": "dc51755d4d838f12"
+            "primitiveId": "6ef67a68fd453d2a"
           },
           {
             "d": "R3",
@@ -343,13 +343,13 @@
             "q": "10k 0603",
             "x": 820,
             "y": 590,
-            "matchedSupplierId": "C2073738",
-            "matchedName": "TNPU060310K0AZEN00",
+            "matchedSupplierId": "C5879572",
+            "matchedName": "RT0603WRA0710KL",
             "matchedFootprint": "R0603",
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R3",
-            "primitiveId": "b2ce8b026e28a80c"
+            "primitiveId": "03da912ec1dfda0f"
           },
           {
             "d": "R4",
@@ -357,13 +357,13 @@
             "q": "10k 0603",
             "x": 660,
             "y": 430,
-            "matchedSupplierId": "C2073738",
-            "matchedName": "TNPU060310K0AZEN00",
+            "matchedSupplierId": "C5879572",
+            "matchedName": "RT0603WRA0710KL",
             "matchedFootprint": "R0603",
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R4",
-            "primitiveId": "cf3a2646305a04c1"
+            "primitiveId": "26a67922b72fa616"
           },
           {
             "d": "R5",
@@ -371,13 +371,13 @@
             "q": "10k 0603",
             "x": 500,
             "y": 680,
-            "matchedSupplierId": "C5879572",
-            "matchedName": "RT0603WRA0710KL",
+            "matchedSupplierId": "C2073738",
+            "matchedName": "TNPU060310K0AZEN00",
             "matchedFootprint": "R0603",
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R5",
-            "primitiveId": "54ef22d845dc3a65"
+            "primitiveId": "f98b240062fa370e"
           },
           {
             "d": "R6",
@@ -385,13 +385,13 @@
             "q": "1k 0603",
             "x": 60,
             "y": 700,
-            "matchedSupplierId": "C2913953",
-            "matchedName": "SY0603BD1KP",
+            "matchedSupplierId": "C705897",
+            "matchedName": "RT0603CRD071KL",
             "matchedFootprint": "R0603",
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R6",
-            "primitiveId": "0ca94848fd2d67ec"
+            "primitiveId": "78cf104f673e3e1b"
           },
           {
             "d": "R7",
@@ -399,13 +399,13 @@
             "q": "1k 0603",
             "x": 660,
             "y": 680,
-            "matchedSupplierId": "C705897",
-            "matchedName": "RT0603CRD071KL",
+            "matchedSupplierId": "C2913953",
+            "matchedName": "SY0603BD1KP",
             "matchedFootprint": "R0603",
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R7",
-            "primitiveId": "794fb4fadaa687aa"
+            "primitiveId": "48b38504e770cf4f"
           },
           {
             "d": "R8",
@@ -413,13 +413,13 @@
             "q": "5.1k 0603",
             "x": 820,
             "y": 430,
-            "matchedSupplierId": "C269696",
-            "matchedName": "RMC06035.1K5%N",
+            "matchedSupplierId": "C5123614",
+            "matchedName": "HoARG0603-1/10W-5.1KR-0.1%-TCR25",
             "matchedFootprint": "R0603",
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R8",
-            "primitiveId": "45836a9826896dea"
+            "primitiveId": "03645006228ea89d"
           },
           {
             "d": "R9",
@@ -427,13 +427,13 @@
             "q": "5.1k 0603",
             "x": 500,
             "y": 590,
-            "matchedSupplierId": "C5123614",
-            "matchedName": "HoARG0603-1/10W-5.1KR-0.1%-TCR25",
+            "matchedSupplierId": "C269696",
+            "matchedName": "RMC06035.1K5%N",
             "matchedFootprint": "R0603",
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R9",
-            "primitiveId": "a62cb38ac312b97d"
+            "primitiveId": "1e38ed7050bdd162"
           },
           {
             "d": "LED1",
@@ -447,7 +447,7 @@
             "class": "Extended Part",
             "designatorBefore": "U?",
             "designatorAfter": "LED1",
-            "primitiveId": "6ba85bbf86686a92"
+            "primitiveId": "c9a8a574195f7dd4"
           },
           {
             "d": "LED2",
@@ -461,7 +461,7 @@
             "class": "Extended Part",
             "designatorBefore": "LED?",
             "designatorAfter": "LED2",
-            "primitiveId": "4966a67f4633bb73"
+            "primitiveId": "4790e28fd3f7925c"
           }
         ]
       }
@@ -476,7 +476,7 @@
         "componentsWithPins": 30,
         "anomalies": [
           {
-            "primitiveId": "9b01ad1eb47d05fe",
+            "primitiveId": "790c73a908256b00",
             "designator": "",
             "name": "",
             "reason": "pinCount=0"
@@ -486,7 +486,7 @@
           {
             "designator": "U1",
             "name": "={Value}",
-            "primitiveId": "d6112e33da62acba",
+            "primitiveId": "424c9f8225623fc8",
             "pinCount": 22,
             "pins": [
               {
@@ -604,7 +604,7 @@
           {
             "designator": "U2",
             "name": "={Manufacturer Part}",
-            "primitiveId": "9a19c94753b94789",
+            "primitiveId": "df3adc70aba88aa7",
             "pinCount": 16,
             "pins": [
               {
@@ -692,7 +692,7 @@
           {
             "designator": "U3",
             "name": "={Manufacturer Part}",
-            "primitiveId": "5b529c01e8a97bcb",
+            "primitiveId": "e3fac24a08663846",
             "pinCount": 4,
             "pins": [
               {
@@ -720,7 +720,7 @@
           {
             "designator": "U4",
             "name": "={Manufacturer Part}",
-            "primitiveId": "d8370dc00bb07e15",
+            "primitiveId": "fda55538226ba258",
             "pinCount": 4,
             "pins": [
               {
@@ -748,7 +748,7 @@
           {
             "designator": "U5",
             "name": "={Manufacturer Part}",
-            "primitiveId": "c35a29aeec2d9aaf",
+            "primitiveId": "b0d15800cc11f5b1",
             "pinCount": 4,
             "pins": [
               {
@@ -776,7 +776,7 @@
           {
             "designator": "K1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "65e5274b751dafd5",
+            "primitiveId": "eb4df23eb5bb0226",
             "pinCount": 5,
             "pins": [
               {
@@ -809,7 +809,7 @@
           {
             "designator": "Q1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "52881e48a6bd951a",
+            "primitiveId": "e4467d0bd2955afc",
             "pinCount": 3,
             "pins": [
               {
@@ -832,7 +832,7 @@
           {
             "designator": "J1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "221a3a527bf79013",
+            "primitiveId": "fb5798665b43063a",
             "pinCount": 16,
             "pins": [
               {
@@ -920,7 +920,7 @@
           {
             "designator": "J2",
             "name": "={Manufacturer Part}",
-            "primitiveId": "4b70e27995145870",
+            "primitiveId": "bb4a611ae32d38b4",
             "pinCount": 2,
             "pins": [
               {
@@ -938,7 +938,7 @@
           {
             "designator": "J3",
             "name": "={Manufacturer Part}",
-            "primitiveId": "692596a91259f6ff",
+            "primitiveId": "d22a75b60c407638",
             "pinCount": 2,
             "pins": [
               {
@@ -956,7 +956,7 @@
           {
             "designator": "D1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "d27ee2e4876b0219",
+            "primitiveId": "1eca7ff8a81cad52",
             "pinCount": 2,
             "pins": [
               {
@@ -974,7 +974,7 @@
           {
             "designator": "F1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "2376086165b6777f",
+            "primitiveId": "1aeee9ad8dee405c",
             "pinCount": 2,
             "pins": [
               {
@@ -992,7 +992,7 @@
           {
             "designator": "RV1",
             "name": "={Value}",
-            "primitiveId": "2a26ed38a5c8cec1",
+            "primitiveId": "4226c97598bcf76f",
             "pinCount": 2,
             "pins": [
               {
@@ -1010,7 +1010,7 @@
           {
             "designator": "C1",
             "name": "={Value}",
-            "primitiveId": "0807e7063fd39995",
+            "primitiveId": "e7b674157518b58c",
             "pinCount": 2,
             "pins": [
               {
@@ -1028,7 +1028,7 @@
           {
             "designator": "C2",
             "name": "={Value}",
-            "primitiveId": "a102c2f938b1a0e9",
+            "primitiveId": "8598e1038ce1b17c",
             "pinCount": 2,
             "pins": [
               {
@@ -1046,7 +1046,7 @@
           {
             "designator": "C3",
             "name": "={Value}",
-            "primitiveId": "6080209f0273a635",
+            "primitiveId": "9b310376d3871f22",
             "pinCount": 2,
             "pins": [
               {
@@ -1064,7 +1064,7 @@
           {
             "designator": "C4",
             "name": "={Value}",
-            "primitiveId": "1703fca2f8aafdb6",
+            "primitiveId": "60757bdc1705ff5f",
             "pinCount": 2,
             "pins": [
               {
@@ -1082,7 +1082,7 @@
           {
             "designator": "C5",
             "name": "={Value}",
-            "primitiveId": "73755fe55f105a74",
+            "primitiveId": "a49129c108f1bdd5",
             "pinCount": 2,
             "pins": [
               {
@@ -1100,7 +1100,7 @@
           {
             "designator": "C6",
             "name": "={Value}",
-            "primitiveId": "89112b7545669232",
+            "primitiveId": "9c341b57662090a2",
             "pinCount": 2,
             "pins": [
               {
@@ -1118,7 +1118,7 @@
           {
             "designator": "R1",
             "name": "={Value}",
-            "primitiveId": "c05b29ac2adeb7a6",
+            "primitiveId": "2191e47ed7f7f1e8",
             "pinCount": 2,
             "pins": [
               {
@@ -1136,7 +1136,7 @@
           {
             "designator": "R2",
             "name": "={Value}",
-            "primitiveId": "dc51755d4d838f12",
+            "primitiveId": "6ef67a68fd453d2a",
             "pinCount": 2,
             "pins": [
               {
@@ -1154,7 +1154,7 @@
           {
             "designator": "R3",
             "name": "={Value}",
-            "primitiveId": "b2ce8b026e28a80c",
+            "primitiveId": "03da912ec1dfda0f",
             "pinCount": 2,
             "pins": [
               {
@@ -1172,7 +1172,7 @@
           {
             "designator": "R4",
             "name": "={Value}",
-            "primitiveId": "cf3a2646305a04c1",
+            "primitiveId": "26a67922b72fa616",
             "pinCount": 2,
             "pins": [
               {
@@ -1190,7 +1190,7 @@
           {
             "designator": "R5",
             "name": "={Value}",
-            "primitiveId": "54ef22d845dc3a65",
+            "primitiveId": "f98b240062fa370e",
             "pinCount": 2,
             "pins": [
               {
@@ -1208,7 +1208,7 @@
           {
             "designator": "R6",
             "name": "={Value}",
-            "primitiveId": "0ca94848fd2d67ec",
+            "primitiveId": "78cf104f673e3e1b",
             "pinCount": 2,
             "pins": [
               {
@@ -1226,7 +1226,7 @@
           {
             "designator": "R7",
             "name": "={Value}",
-            "primitiveId": "794fb4fadaa687aa",
+            "primitiveId": "48b38504e770cf4f",
             "pinCount": 2,
             "pins": [
               {
@@ -1244,7 +1244,7 @@
           {
             "designator": "R8",
             "name": "={Value}",
-            "primitiveId": "45836a9826896dea",
+            "primitiveId": "03645006228ea89d",
             "pinCount": 2,
             "pins": [
               {
@@ -1262,7 +1262,7 @@
           {
             "designator": "R9",
             "name": "={Value}",
-            "primitiveId": "a62cb38ac312b97d",
+            "primitiveId": "1e38ed7050bdd162",
             "pinCount": 2,
             "pins": [
               {
@@ -1280,7 +1280,7 @@
           {
             "designator": "LED1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "6ba85bbf86686a92",
+            "primitiveId": "c9a8a574195f7dd4",
             "pinCount": 2,
             "pins": [
               {
@@ -1298,7 +1298,7 @@
           {
             "designator": "LED2",
             "name": "={Manufacturer Part}",
-            "primitiveId": "4966a67f4633bb73",
+            "primitiveId": "4790e28fd3f7925c",
             "pinCount": 2,
             "pins": [
               {
@@ -1364,7 +1364,7 @@
         "importStatus": "REJECTED_BY_CLIENT",
         "importDetail": null,
         "readbackNetCount": 0,
-        "componentSectionBytes": 28049
+        "componentSectionBytes": 28069
       }
     },
     {
@@ -1373,21 +1373,21 @@
       "value": {
         "stage": "connect",
         "ok": true,
-        "pageUuid": "6d8546ca515d24f0",
+        "pageUuid": "787c2b3e0ceefc39",
         "labelPlanned": 88,
         "labelCreated": 88,
         "labelFailed": [],
         "designatorCount": 30,
         "anomalies": [
           {
-            "pid": "9b01ad1eb47d05fe",
+            "pid": "790c73a908256b00",
             "pinCount": 0,
-            "page": "6d8546ca515d24f0"
+            "page": "787c2b3e0ceefc39"
           },
           {
-            "pid": "1dd211be035e300d",
+            "pid": "02bf2c343bf10179",
             "pinCount": 0,
-            "page": "573453ef762d837c"
+            "page": "dbc52d87736d4b88"
           }
         ],
         "netCount": 27,
@@ -1446,11 +1446,11 @@
         "violations": [],
         "anomalies": [
           {
-            "page": "6d8546ca515d24f0",
+            "page": "787c2b3e0ceefc39",
             "reason": "no designator"
           },
           {
-            "page": "573453ef762d837c",
+            "page": "dbc52d87736d4b88",
             "reason": "no designator"
           }
         ]
@@ -1463,8 +1463,8 @@
         "stage": "pcb-import",
         "ok": true,
         "boardName": "Board1",
-        "schUuid": "113a42940fac42ff",
-        "pcbUuid": "2273733958ba475b",
+        "schUuid": "4df0adb83d8af74a",
+        "pcbUuid": "0af03209ed44805d",
         "imported": true,
         "before": {
           "comps": 0,
@@ -1609,7 +1609,7 @@
       "value": {
         "stage": "drc",
         "ok": true,
-        "checkedAt": 1798284086560,
+        "checkedAt": 1798284798709,
         "state": "failed",
         "totalCount": 87,
         "structuralErrors": [],
@@ -1723,7 +1723,7 @@
           {
             "deletedGlobalSlot": [
               {
-                "id": "eb408b228cf29a48",
+                "id": "0c1170c1b687454f",
                 "box": {
                   "x0": 43.002200043862246,
                   "y0": 8.00100000816102,
@@ -1737,7 +1737,7 @@
             "createdSlots": [
               {
                 "name": "U5_PRIMARY_SECONDARY",
-                "id": "0627780821e54f0c",
+                "id": "b8f8e7e4dceda656",
                 "mil": [
                   768,
                   945,
@@ -1747,7 +1747,7 @@
               },
               {
                 "name": "K1_COIL_CONTACT",
-                "id": "ebac2cc6257cc830",
+                "id": "ea565dbee96f3c89",
                 "mil": [
                   906,
                   2133,
@@ -1771,13 +1771,13 @@
         "ratline": 0,
         "slotCrossing": 0,
         "antennaHits": 0,
-        "hvToLvMm": 11.745,
+        "hvToLvMm": 8.231,
         "hvToLvViolations": 0,
         "hvBlockedBySlot": true,
-        "sameLayerMm": 0.105,
+        "sameLayerMm": 0.115,
         "drcTotal": 0,
-        "trackCount": 259,
-        "viaCount": 17
+        "trackCount": 255,
+        "viaCount": 23
       }
     },
     {
@@ -1786,7 +1786,7 @@
       "value": {
         "stage": "drc",
         "ok": true,
-        "checkedAt": 1798284206294,
+        "checkedAt": 1798284927133,
         "state": "passed",
         "totalCount": 0,
         "structuralErrors": [],
@@ -1821,202 +1821,16 @@
         "ok": true,
         "saved": "schematic.png",
         "pageCount": 2,
-        "pageUuid": "6d8546ca515d24f0"
+        "pageUuid": "787c2b3e0ceefc39"
       }
     },
     {
       "stage": "format-validate",
       "ok": true,
-      "fileCount": 44,
+      "fileCount": 3,
       "files": [
         {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"preferenceConfig\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "preferenceConfig",
-              "docIndex": 54,
-              "docUuid": "087d40f0c08a103f",
-              "docType": "PCB",
-              "recordIndex": 1832,
-              "fileLine": 1833,
-              "offset": 667256,
-              "type": "PREFERENCE",
-              "id": "PREFERENCE"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 54,
-              "docUuid": "087d40f0c08a103f",
-              "docType": "PCB",
-              "recordIndex": 1837,
-              "fileLine": 1838,
-              "offset": 669227,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"DRC\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 54,
-              "docUuid": "087d40f0c08a103f",
-              "docType": "PCB",
-              "recordIndex": 1838,
-              "fileLine": 1839,
-              "offset": 669316,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 54,
-              "docUuid": "087d40f0c08a103f",
-              "docType": "PCB",
-              "recordIndex": 1839,
-              "fileLine": 1840,
-              "offset": 669418,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"8f9d96a6cafcf7f8\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "8f9d96a6cafcf7f8",
-              "docIndex": 54,
-              "docUuid": "087d40f0c08a103f",
-              "docType": "PCB",
-              "recordIndex": 1700,
-              "fileLine": 1701,
-              "offset": 638983,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"strikeout\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "strikeout",
-              "docIndex": 56,
-              "docUuid": "eac824c8c55646f0",
-              "docType": "SCH_PAGE",
-              "recordIndex": 2895,
-              "fileLine": 2896,
-              "offset": 909809,
-              "type": "TEXT",
-              "id": "5c1e8de83c1a652d"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"strikeout\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "strikeout",
-              "docIndex": 56,
-              "docUuid": "eac824c8c55646f0",
-              "docType": "SCH_PAGE",
-              "recordIndex": 2896,
-              "fileLine": 2897,
-              "offset": 910088,
-              "type": "TEXT",
-              "id": "2fbd1e4cf7aeb486"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"strikeout\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "strikeout",
-              "docIndex": 56,
-              "docUuid": "eac824c8c55646f0",
-              "docType": "SCH_PAGE",
-              "recordIndex": 2897,
-              "fileLine": 2898,
-              "offset": 910369,
-              "type": "TEXT",
-              "id": "8f006cc229067ddb"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"strikeout\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "strikeout",
-              "docIndex": 56,
-              "docUuid": "eac824c8c55646f0",
-              "docType": "SCH_PAGE",
-              "recordIndex": 2898,
-              "fileLine": 2899,
-              "offset": 910648,
-              "type": "TEXT",
-              "id": "630ebbe4140061c2"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"strikeout\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "strikeout",
-              "docIndex": 56,
-              "docUuid": "eac824c8c55646f0",
-              "docType": "SCH_PAGE",
-              "recordIndex": 2899,
-              "fileLine": 2900,
-              "offset": 910926,
-              "type": "TEXT",
-              "id": "c693c9f613836e6e"
-            },
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 56,
-              "docUuid": "eac824c8c55646f0",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"7628355ead1015f7\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "7628355ead1015f7",
-              "docIndex": 56,
-              "docUuid": "eac824c8c55646f0",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1749,
-              "fileLine": 1750,
-              "offset": 546884,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226055919\\pcb\\PCB1.epcb2",
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226193138\\pcb\\PCB1_1.epcb2",
           "ok": true,
           "problems": [
             {
@@ -2025,17 +1839,17 @@
               "message": "PCB 文档段缺少 CANVAS",
               "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
               "docIndex": 0,
-              "docUuid": "8d2b68fe760c6285",
+              "docUuid": "ee517d266735573e",
               "docType": "PCB"
             },
             {
               "severity": "info",
               "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"78ac27672506bd67\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "message": "META.board=\"c50c92e0eb481559\" 指向工程内另一份文档；本文件不含该文档，无法校验",
               "field": "board",
-              "value": "78ac27672506bd67",
+              "value": "c50c92e0eb481559",
               "docIndex": 0,
-              "docUuid": "8d2b68fe760c6285",
+              "docUuid": "ee517d266735573e",
               "docType": "PCB",
               "recordIndex": 1,
               "fileLine": 2,
@@ -2046,37 +1860,7 @@
           ]
         },
         {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226055919\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 66,
-              "docUuid": "dcc25500ce70686e",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"d7027aa9b1a94d90\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "d7027aa9b1a94d90",
-              "docIndex": 66,
-              "docUuid": "dcc25500ce70686e",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1961,
-              "fileLine": 1962,
-              "offset": 609917,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226060521\\pcb\\PCB1.epcb2",
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226193138\\pcb\\PCB1.epcb2",
           "ok": true,
           "problems": [
             {
@@ -2086,11 +1870,11 @@
               "expected": "该字段必填（类型里没有 ? 或 | undefined）",
               "field": "preferenceConfig",
               "docIndex": 65,
-              "docUuid": "33e12f9715af3ccf",
+              "docUuid": "0af03209ed44805d",
               "docType": "PCB",
               "recordIndex": 2058,
               "fileLine": 2059,
-              "offset": 579542,
+              "offset": 579438,
               "type": "PREFERENCE",
               "id": "PREFERENCE"
             },
@@ -2101,11 +1885,11 @@
               "expected": "该字段必填（类型里没有 ? 或 | undefined）",
               "field": "display",
               "docIndex": 65,
-              "docUuid": "33e12f9715af3ccf",
+              "docUuid": "0af03209ed44805d",
               "docType": "PCB",
               "recordIndex": 2063,
               "fileLine": 2064,
-              "offset": 581518,
+              "offset": 581414,
               "type": "PRIMITIVE",
               "id": "[\"PRIMITIVE\",\"DRC\",0]"
             },
@@ -2116,11 +1900,11 @@
               "expected": "该字段必填（类型里没有 ? 或 | undefined）",
               "field": "display",
               "docIndex": 65,
-              "docUuid": "33e12f9715af3ccf",
+              "docUuid": "0af03209ed44805d",
               "docType": "PCB",
               "recordIndex": 2064,
               "fileLine": 2065,
-              "offset": 581608,
+              "offset": 581504,
               "type": "PRIMITIVE",
               "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
             },
@@ -2131,33 +1915,33 @@
               "expected": "该字段必填（类型里没有 ? 或 | undefined）",
               "field": "display",
               "docIndex": 65,
-              "docUuid": "33e12f9715af3ccf",
+              "docUuid": "0af03209ed44805d",
               "docType": "PCB",
               "recordIndex": 2065,
               "fileLine": 2066,
-              "offset": 581711,
+              "offset": 581607,
               "type": "PRIMITIVE",
               "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
             },
             {
               "severity": "info",
               "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"1ac061e00382dd56\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "message": "META.board=\"f3deec73ad00c356\" 指向工程内另一份文档；本文件不含该文档，无法校验",
               "field": "board",
-              "value": "1ac061e00382dd56",
+              "value": "f3deec73ad00c356",
               "docIndex": 65,
-              "docUuid": "33e12f9715af3ccf",
+              "docUuid": "0af03209ed44805d",
               "docType": "PCB",
               "recordIndex": 1926,
               "fileLine": 1927,
-              "offset": 551138,
+              "offset": 551034,
               "type": "META",
               "id": "META"
             }
           ]
         },
         {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226060521\\sch\\Schematic1\\P1.esch2",
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226193138\\sch\\Schematic1\\P1.esch2",
           "ok": true,
           "problems": [
             {
@@ -2166,1926 +1950,21 @@
               "message": "SCH_PAGE 文档段缺少 CANVAS",
               "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
               "docIndex": 68,
-              "docUuid": "f31d690f9a78fca7",
+              "docUuid": "787c2b3e0ceefc39",
               "docType": "SCH_PAGE"
             },
             {
               "severity": "info",
               "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"423ce1f012ac4310\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "message": "META.schematic=\"4df0adb83d8af74a\" 指向工程内另一份文档；本文件不含该文档，无法校验",
               "field": "schematic",
-              "value": "423ce1f012ac4310",
+              "value": "4df0adb83d8af74a",
               "docIndex": 68,
-              "docUuid": "f31d690f9a78fca7",
+              "docUuid": "787c2b3e0ceefc39",
               "docType": "SCH_PAGE",
               "recordIndex": 1981,
               "fileLine": 1982,
-              "offset": 616656,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226061306\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"preferenceConfig\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "preferenceConfig",
-              "docIndex": 63,
-              "docUuid": "018f1b098be6ea70",
-              "docType": "PCB",
-              "recordIndex": 2042,
-              "fileLine": 2043,
-              "offset": 574064,
-              "type": "PREFERENCE",
-              "id": "PREFERENCE"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 63,
-              "docUuid": "018f1b098be6ea70",
-              "docType": "PCB",
-              "recordIndex": 2047,
-              "fileLine": 2048,
-              "offset": 576040,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"DRC\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 63,
-              "docUuid": "018f1b098be6ea70",
-              "docType": "PCB",
-              "recordIndex": 2048,
-              "fileLine": 2049,
-              "offset": 576130,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 63,
-              "docUuid": "018f1b098be6ea70",
-              "docType": "PCB",
-              "recordIndex": 2049,
-              "fileLine": 2050,
-              "offset": 576233,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"0eec62acd81b8c00\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "0eec62acd81b8c00",
-              "docIndex": 63,
-              "docUuid": "018f1b098be6ea70",
-              "docType": "PCB",
-              "recordIndex": 1910,
-              "fileLine": 1911,
-              "offset": 545660,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226061306\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 66,
-              "docUuid": "721050a9f7ec6c7f",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"3167edb956c955b3\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "3167edb956c955b3",
-              "docIndex": 66,
-              "docUuid": "721050a9f7ec6c7f",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1965,
-              "fileLine": 1966,
-              "offset": 611178,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226061611\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"preferenceConfig\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "preferenceConfig",
-              "docIndex": 63,
-              "docUuid": "ed1344369c8707ea",
-              "docType": "PCB",
-              "recordIndex": 2038,
-              "fileLine": 2039,
-              "offset": 572811,
-              "type": "PREFERENCE",
-              "id": "PREFERENCE"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 63,
-              "docUuid": "ed1344369c8707ea",
-              "docType": "PCB",
-              "recordIndex": 2043,
-              "fileLine": 2044,
-              "offset": 574787,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"DRC\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 63,
-              "docUuid": "ed1344369c8707ea",
-              "docType": "PCB",
-              "recordIndex": 2044,
-              "fileLine": 2045,
-              "offset": 574877,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 63,
-              "docUuid": "ed1344369c8707ea",
-              "docType": "PCB",
-              "recordIndex": 2045,
-              "fileLine": 2046,
-              "offset": 574980,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"699ec7425b17b765\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "699ec7425b17b765",
-              "docIndex": 63,
-              "docUuid": "ed1344369c8707ea",
-              "docType": "PCB",
-              "recordIndex": 1906,
-              "fileLine": 1907,
-              "offset": 544407,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226061611\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 66,
-              "docUuid": "cd53fea8432a00ac",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"9d89083085c19501\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "9d89083085c19501",
-              "docIndex": 66,
-              "docUuid": "cd53fea8432a00ac",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1961,
-              "fileLine": 1962,
-              "offset": 609924,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226061921\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"preferenceConfig\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "preferenceConfig",
-              "docIndex": 61,
-              "docUuid": "990a364566f2ba05",
-              "docType": "PCB",
-              "recordIndex": 2018,
-              "fileLine": 2019,
-              "offset": 566558,
-              "type": "PREFERENCE",
-              "id": "PREFERENCE"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 61,
-              "docUuid": "990a364566f2ba05",
-              "docType": "PCB",
-              "recordIndex": 2023,
-              "fileLine": 2024,
-              "offset": 568534,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"DRC\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 61,
-              "docUuid": "990a364566f2ba05",
-              "docType": "PCB",
-              "recordIndex": 2024,
-              "fileLine": 2025,
-              "offset": 568624,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 61,
-              "docUuid": "990a364566f2ba05",
-              "docType": "PCB",
-              "recordIndex": 2025,
-              "fileLine": 2026,
-              "offset": 568727,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"944a8024eea45fa2\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "944a8024eea45fa2",
-              "docIndex": 61,
-              "docUuid": "990a364566f2ba05",
-              "docType": "PCB",
-              "recordIndex": 1886,
-              "fileLine": 1887,
-              "offset": 538154,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226061921\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 64,
-              "docUuid": "673043133876d86b",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"e9c2b30324f642cd\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "e9c2b30324f642cd",
-              "docIndex": 64,
-              "docUuid": "673043133876d86b",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1941,
-              "fileLine": 1942,
-              "offset": 603672,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226062205\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"preferenceConfig\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "preferenceConfig",
-              "docIndex": 63,
-              "docUuid": "8c81186e3671f98e",
-              "docType": "PCB",
-              "recordIndex": 2038,
-              "fileLine": 2039,
-              "offset": 572883,
-              "type": "PREFERENCE",
-              "id": "PREFERENCE"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 63,
-              "docUuid": "8c81186e3671f98e",
-              "docType": "PCB",
-              "recordIndex": 2043,
-              "fileLine": 2044,
-              "offset": 574859,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"DRC\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 63,
-              "docUuid": "8c81186e3671f98e",
-              "docType": "PCB",
-              "recordIndex": 2044,
-              "fileLine": 2045,
-              "offset": 574949,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 63,
-              "docUuid": "8c81186e3671f98e",
-              "docType": "PCB",
-              "recordIndex": 2045,
-              "fileLine": 2046,
-              "offset": 575052,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"5165c45166b4daca\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "5165c45166b4daca",
-              "docIndex": 63,
-              "docUuid": "8c81186e3671f98e",
-              "docType": "PCB",
-              "recordIndex": 1906,
-              "fileLine": 1907,
-              "offset": 544479,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226062205\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 66,
-              "docUuid": "37bdf63ec5614c4c",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"0e3fccb5b7be4eee\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "0e3fccb5b7be4eee",
-              "docIndex": 66,
-              "docUuid": "37bdf63ec5614c4c",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1961,
-              "fileLine": 1962,
-              "offset": 609997,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226183703\\pcb\\PCB1_1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "PCB 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 0,
-              "docUuid": "2d1f2410db485b65",
-              "docType": "PCB"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"f535d8cf8766ea68\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "f535d8cf8766ea68",
-              "docIndex": 0,
-              "docUuid": "2d1f2410db485b65",
-              "docType": "PCB",
-              "recordIndex": 1,
-              "fileLine": 2,
-              "offset": 191,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226183703\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"preferenceConfig\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "preferenceConfig",
-              "docIndex": 65,
-              "docUuid": "9cca134bae3a0ad4",
-              "docType": "PCB",
-              "recordIndex": 2058,
-              "fileLine": 2059,
-              "offset": 579532,
-              "type": "PREFERENCE",
-              "id": "PREFERENCE"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "9cca134bae3a0ad4",
-              "docType": "PCB",
-              "recordIndex": 2063,
-              "fileLine": 2064,
-              "offset": 581508,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"DRC\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "9cca134bae3a0ad4",
-              "docType": "PCB",
-              "recordIndex": 2064,
-              "fileLine": 2065,
-              "offset": 581598,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "9cca134bae3a0ad4",
-              "docType": "PCB",
-              "recordIndex": 2065,
-              "fileLine": 2066,
-              "offset": 581701,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"49223b9404f17974\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "49223b9404f17974",
-              "docIndex": 65,
-              "docUuid": "9cca134bae3a0ad4",
-              "docType": "PCB",
-              "recordIndex": 1926,
-              "fileLine": 1927,
-              "offset": 551128,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226183703\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 65,
-              "docUuid": "bdc3a2b2a792018a",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"9f5f69ac9540214c\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "9f5f69ac9540214c",
-              "docIndex": 65,
-              "docUuid": "bdc3a2b2a792018a",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1926,
-              "fileLine": 1927,
-              "offset": 551133,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226184008\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"preferenceConfig\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "preferenceConfig",
-              "docIndex": 65,
-              "docUuid": "d665e93b2409a8f5",
-              "docType": "PCB",
-              "recordIndex": 2063,
-              "fileLine": 2064,
-              "offset": 580462,
-              "type": "PREFERENCE",
-              "id": "PREFERENCE"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "d665e93b2409a8f5",
-              "docType": "PCB",
-              "recordIndex": 2068,
-              "fileLine": 2069,
-              "offset": 582438,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"DRC\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "d665e93b2409a8f5",
-              "docType": "PCB",
-              "recordIndex": 2069,
-              "fileLine": 2070,
-              "offset": 582528,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "d665e93b2409a8f5",
-              "docType": "PCB",
-              "recordIndex": 2070,
-              "fileLine": 2071,
-              "offset": 582631,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"b7ecc08b8a8f793d\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "b7ecc08b8a8f793d",
-              "docIndex": 65,
-              "docUuid": "d665e93b2409a8f5",
-              "docType": "PCB",
-              "recordIndex": 1931,
-              "fileLine": 1932,
-              "offset": 552058,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226184008\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 68,
-              "docUuid": "e8f1901567ca4cc5",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"4068300f51faa1f2\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "4068300f51faa1f2",
-              "docIndex": 68,
-              "docUuid": "e8f1901567ca4cc5",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1986,
-              "fileLine": 1987,
-              "offset": 617576,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226184200\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"preferenceConfig\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "preferenceConfig",
-              "docIndex": 61,
-              "docUuid": "ee9c7d413f8c0360",
-              "docType": "PCB",
-              "recordIndex": 2013,
-              "fileLine": 2014,
-              "offset": 565332,
-              "type": "PREFERENCE",
-              "id": "PREFERENCE"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 61,
-              "docUuid": "ee9c7d413f8c0360",
-              "docType": "PCB",
-              "recordIndex": 2018,
-              "fileLine": 2019,
-              "offset": 567308,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"DRC\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 61,
-              "docUuid": "ee9c7d413f8c0360",
-              "docType": "PCB",
-              "recordIndex": 2019,
-              "fileLine": 2020,
-              "offset": 567398,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 61,
-              "docUuid": "ee9c7d413f8c0360",
-              "docType": "PCB",
-              "recordIndex": 2020,
-              "fileLine": 2021,
-              "offset": 567501,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"41bde043a2b8e5f8\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "41bde043a2b8e5f8",
-              "docIndex": 61,
-              "docUuid": "ee9c7d413f8c0360",
-              "docType": "PCB",
-              "recordIndex": 1881,
-              "fileLine": 1882,
-              "offset": 536928,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226184200\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 64,
-              "docUuid": "7d2d7087393f9ec4",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"57e8b26ee3128910\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "57e8b26ee3128910",
-              "docIndex": 64,
-              "docUuid": "7d2d7087393f9ec4",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1936,
-              "fileLine": 1937,
-              "offset": 602446,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226184551\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"preferenceConfig\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "preferenceConfig",
-              "docIndex": 65,
-              "docUuid": "79a98ebbf43d0669",
-              "docType": "PCB",
-              "recordIndex": 2063,
-              "fileLine": 2064,
-              "offset": 580184,
-              "type": "PREFERENCE",
-              "id": "PREFERENCE"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "79a98ebbf43d0669",
-              "docType": "PCB",
-              "recordIndex": 2068,
-              "fileLine": 2069,
-              "offset": 582160,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"DRC\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "79a98ebbf43d0669",
-              "docType": "PCB",
-              "recordIndex": 2069,
-              "fileLine": 2070,
-              "offset": 582250,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "79a98ebbf43d0669",
-              "docType": "PCB",
-              "recordIndex": 2070,
-              "fileLine": 2071,
-              "offset": 582353,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"608a482176070538\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "608a482176070538",
-              "docIndex": 65,
-              "docUuid": "79a98ebbf43d0669",
-              "docType": "PCB",
-              "recordIndex": 1931,
-              "fileLine": 1932,
-              "offset": 551780,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226184551\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 68,
-              "docUuid": "ce655dd53b82e8cc",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"e5657dd3239fd0e3\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "e5657dd3239fd0e3",
-              "docIndex": 68,
-              "docUuid": "ce655dd53b82e8cc",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1986,
-              "fileLine": 1987,
-              "offset": 617298,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226184938\\pcb\\PCB1_1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "PCB 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 0,
-              "docUuid": "230edfdd2131029a",
-              "docType": "PCB"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"c78c7ffca940654f\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "c78c7ffca940654f",
-              "docIndex": 0,
-              "docUuid": "230edfdd2131029a",
-              "docType": "PCB",
-              "recordIndex": 1,
-              "fileLine": 2,
-              "offset": 191,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226184938\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"preferenceConfig\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "preferenceConfig",
-              "docIndex": 65,
-              "docUuid": "5ebab9a93e8633e2",
-              "docType": "PCB",
-              "recordIndex": 2063,
-              "fileLine": 2064,
-              "offset": 580198,
-              "type": "PREFERENCE",
-              "id": "PREFERENCE"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "5ebab9a93e8633e2",
-              "docType": "PCB",
-              "recordIndex": 2068,
-              "fileLine": 2069,
-              "offset": 582174,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"DRC\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "5ebab9a93e8633e2",
-              "docType": "PCB",
-              "recordIndex": 2069,
-              "fileLine": 2070,
-              "offset": 582264,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "5ebab9a93e8633e2",
-              "docType": "PCB",
-              "recordIndex": 2070,
-              "fileLine": 2071,
-              "offset": 582367,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"7b0ada1dbb5c6fc9\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "7b0ada1dbb5c6fc9",
-              "docIndex": 65,
-              "docUuid": "5ebab9a93e8633e2",
-              "docType": "PCB",
-              "recordIndex": 1931,
-              "fileLine": 1932,
-              "offset": 551794,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226184938\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 68,
-              "docUuid": "f75f07fe75dad6c3",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"9375119f492b986b\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "9375119f492b986b",
-              "docIndex": 68,
-              "docUuid": "f75f07fe75dad6c3",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1986,
-              "fileLine": 1987,
-              "offset": 617339,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226190208\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"preferenceConfig\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "preferenceConfig",
-              "docIndex": 59,
-              "docUuid": "b9ee96caa63a0a94",
-              "docType": "PCB",
-              "recordIndex": 1993,
-              "fileLine": 1994,
-              "offset": 558593,
-              "type": "PREFERENCE",
-              "id": "PREFERENCE"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 59,
-              "docUuid": "b9ee96caa63a0a94",
-              "docType": "PCB",
-              "recordIndex": 1998,
-              "fileLine": 1999,
-              "offset": 560569,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"DRC\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 59,
-              "docUuid": "b9ee96caa63a0a94",
-              "docType": "PCB",
-              "recordIndex": 1999,
-              "fileLine": 2000,
-              "offset": 560659,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 59,
-              "docUuid": "b9ee96caa63a0a94",
-              "docType": "PCB",
-              "recordIndex": 2000,
-              "fileLine": 2001,
-              "offset": 560762,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"127583b249f3768a\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "127583b249f3768a",
-              "docIndex": 59,
-              "docUuid": "b9ee96caa63a0a94",
-              "docType": "PCB",
-              "recordIndex": 1861,
-              "fileLine": 1862,
-              "offset": 530189,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226190208\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 62,
-              "docUuid": "7d045fc73dba522d",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"bbd5af399de02fc6\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "bbd5af399de02fc6",
-              "docIndex": 62,
-              "docUuid": "7d045fc73dba522d",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1916,
-              "fileLine": 1917,
-              "offset": 595734,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226190718\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "PCB 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 0,
-              "docUuid": "ec9b06ddcbe639aa",
-              "docType": "PCB"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"31ed9720badf0d24\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "31ed9720badf0d24",
-              "docIndex": 0,
-              "docUuid": "ec9b06ddcbe639aa",
-              "docType": "PCB",
-              "recordIndex": 1,
-              "fileLine": 2,
-              "offset": 191,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226190718\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 3,
-              "docUuid": "cade0dc04b539b43",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"d4cca4369f5246b3\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "d4cca4369f5246b3",
-              "docIndex": 3,
-              "docUuid": "cade0dc04b539b43",
-              "docType": "SCH_PAGE",
-              "recordIndex": 513,
-              "fileLine": 514,
-              "offset": 165046,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226190718\\sch\\Schematic1_1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 0,
-              "docUuid": "5409276a0cf8f4cf",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"35489b0f0d3ef797\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "35489b0f0d3ef797",
-              "docIndex": 0,
-              "docUuid": "5409276a0cf8f4cf",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1,
-              "fileLine": 2,
-              "offset": 196,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226190809\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"preferenceConfig\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "preferenceConfig",
-              "docIndex": 3,
-              "docUuid": "6dc8407eaed8609d",
-              "docType": "PCB",
-              "recordIndex": 198,
-              "fileLine": 199,
-              "offset": 45796,
-              "type": "PREFERENCE",
-              "id": "PREFERENCE"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 3,
-              "docUuid": "6dc8407eaed8609d",
-              "docType": "PCB",
-              "recordIndex": 203,
-              "fileLine": 204,
-              "offset": 47767,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"DRC\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 3,
-              "docUuid": "6dc8407eaed8609d",
-              "docType": "PCB",
-              "recordIndex": 204,
-              "fileLine": 205,
-              "offset": 47856,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 3,
-              "docUuid": "6dc8407eaed8609d",
-              "docType": "PCB",
-              "recordIndex": 205,
-              "fileLine": 206,
-              "offset": 47958,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"58f9eaa262571dfa\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "58f9eaa262571dfa",
-              "docIndex": 3,
-              "docUuid": "6dc8407eaed8609d",
-              "docType": "PCB",
-              "recordIndex": 66,
-              "fileLine": 67,
-              "offset": 17523,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226190809\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 3,
-              "docUuid": "e21587fdccac3a6b",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"aa7697879f9d8105\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "aa7697879f9d8105",
-              "docIndex": 3,
-              "docUuid": "e21587fdccac3a6b",
-              "docType": "SCH_PAGE",
-              "recordIndex": 56,
-              "fileLine": 57,
-              "offset": 65705,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226190809\\sch\\Schematic1_1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 3,
-              "docUuid": "afa7c31e814f292d",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"b8777f02e50ce417\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "b8777f02e50ce417",
-              "docIndex": 3,
-              "docUuid": "afa7c31e814f292d",
-              "docType": "SCH_PAGE",
-              "recordIndex": 56,
-              "fileLine": 57,
-              "offset": 65707,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226191221\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"preferenceConfig\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "preferenceConfig",
-              "docIndex": 63,
-              "docUuid": "2339441dc126757f",
-              "docType": "PCB",
-              "recordIndex": 2033,
-              "fileLine": 2034,
-              "offset": 571757,
-              "type": "PREFERENCE",
-              "id": "PREFERENCE"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 63,
-              "docUuid": "2339441dc126757f",
-              "docType": "PCB",
-              "recordIndex": 2038,
-              "fileLine": 2039,
-              "offset": 573733,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"DRC\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 63,
-              "docUuid": "2339441dc126757f",
-              "docType": "PCB",
-              "recordIndex": 2039,
-              "fileLine": 2040,
-              "offset": 573823,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 63,
-              "docUuid": "2339441dc126757f",
-              "docType": "PCB",
-              "recordIndex": 2040,
-              "fileLine": 2041,
-              "offset": 573926,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"9e626672203a3c33\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "9e626672203a3c33",
-              "docIndex": 63,
-              "docUuid": "2339441dc126757f",
-              "docType": "PCB",
-              "recordIndex": 1901,
-              "fileLine": 1902,
-              "offset": 543353,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226191221\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 66,
-              "docUuid": "7acc047bb1fcb389",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"a50a580ecd3cc0a7\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "a50a580ecd3cc0a7",
-              "docIndex": 66,
-              "docUuid": "7acc047bb1fcb389",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1956,
-              "fileLine": 1957,
-              "offset": 608871,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226191948\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"preferenceConfig\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "preferenceConfig",
-              "docIndex": 63,
-              "docUuid": "2273733958ba475b",
-              "docType": "PCB",
-              "recordIndex": 2033,
-              "fileLine": 2034,
-              "offset": 571757,
-              "type": "PREFERENCE",
-              "id": "PREFERENCE"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 63,
-              "docUuid": "2273733958ba475b",
-              "docType": "PCB",
-              "recordIndex": 2038,
-              "fileLine": 2039,
-              "offset": 573733,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"DRC\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 63,
-              "docUuid": "2273733958ba475b",
-              "docType": "PCB",
-              "recordIndex": 2039,
-              "fileLine": 2040,
-              "offset": 573823,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 63,
-              "docUuid": "2273733958ba475b",
-              "docType": "PCB",
-              "recordIndex": 2040,
-              "fileLine": 2041,
-              "offset": 573926,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"c1e6fa06341d126f\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "c1e6fa06341d126f",
-              "docIndex": 63,
-              "docUuid": "2273733958ba475b",
-              "docType": "PCB",
-              "recordIndex": 1901,
-              "fileLine": 1902,
-              "offset": 543353,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226191948\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 66,
-              "docUuid": "6d8546ca515d24f0",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"113a42940fac42ff\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "113a42940fac42ff",
-              "docIndex": 66,
-              "docUuid": "6d8546ca515d24f0",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1956,
-              "fileLine": 1957,
-              "offset": 608871,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 v2 20261225\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"preferenceConfig\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "preferenceConfig",
-              "docIndex": 65,
-              "docUuid": "0625592b92d4e38f",
-              "docType": "PCB",
-              "recordIndex": 2062,
-              "fileLine": 2063,
-              "offset": 580234,
-              "type": "PREFERENCE",
-              "id": "PREFERENCE"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "0625592b92d4e38f",
-              "docType": "PCB",
-              "recordIndex": 2067,
-              "fileLine": 2068,
-              "offset": 582210,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"DRC\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "0625592b92d4e38f",
-              "docType": "PCB",
-              "recordIndex": 2068,
-              "fileLine": 2069,
-              "offset": 582300,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "0625592b92d4e38f",
-              "docType": "PCB",
-              "recordIndex": 2069,
-              "fileLine": 2070,
-              "offset": 582403,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"2170f60d9fa9ac8d\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "2170f60d9fa9ac8d",
-              "docIndex": 65,
-              "docUuid": "0625592b92d4e38f",
-              "docType": "PCB",
-              "recordIndex": 1930,
-              "fileLine": 1931,
-              "offset": 551830,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 v2 20261225\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 64,
-              "docUuid": "58604916724f3816",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"f66a40bae000bd6f\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "f66a40bae000bd6f",
-              "docIndex": 64,
-              "docUuid": "58604916724f3816",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1940,
-              "fileLine": 1941,
-              "offset": 603387,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 v2 20261225\\sch\\Schematic1_1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 3,
-              "docUuid": "e753da823b8e03a1",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"f384079e3f4dbeb9\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "f384079e3f4dbeb9",
-              "docIndex": 3,
-              "docUuid": "e753da823b8e03a1",
-              "docType": "SCH_PAGE",
-              "recordIndex": 56,
-              "fileLine": 57,
-              "offset": 65731,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 v3 20261225\\pcb\\PCB1.epcb2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"preferenceConfig\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "preferenceConfig",
-              "docIndex": 65,
-              "docUuid": "0625592b92d4e38f",
-              "docType": "PCB",
-              "recordIndex": 2062,
-              "fileLine": 2063,
-              "offset": 580234,
-              "type": "PREFERENCE",
-              "id": "PREFERENCE"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "0625592b92d4e38f",
-              "docType": "PCB",
-              "recordIndex": 2067,
-              "fileLine": 2068,
-              "offset": 582210,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"DRC\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "0625592b92d4e38f",
-              "docType": "PCB",
-              "recordIndex": 2068,
-              "fileLine": 2069,
-              "offset": 582300,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
-            },
-            {
-              "severity": "error",
-              "code": "SCHEMA_REQUIRED",
-              "message": "缺少必填字段 \"display\"",
-              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
-              "field": "display",
-              "docIndex": 65,
-              "docUuid": "0625592b92d4e38f",
-              "docType": "PCB",
-              "recordIndex": 2069,
-              "fileLine": 2070,
-              "offset": 582403,
-              "type": "PRIMITIVE",
-              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.board=\"2170f60d9fa9ac8d\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "board",
-              "value": "2170f60d9fa9ac8d",
-              "docIndex": 65,
-              "docUuid": "0625592b92d4e38f",
-              "docType": "PCB",
-              "recordIndex": 1930,
-              "fileLine": 1931,
-              "offset": 551830,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 v3 20261225\\sch\\Schematic1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 64,
-              "docUuid": "58604916724f3816",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"f66a40bae000bd6f\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "f66a40bae000bd6f",
-              "docIndex": 64,
-              "docUuid": "58604916724f3816",
-              "docType": "SCH_PAGE",
-              "recordIndex": 1940,
-              "fileLine": 1941,
-              "offset": 603387,
-              "type": "META",
-              "id": "META"
-            }
-          ]
-        },
-        {
-          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 v3 20261225\\sch\\Schematic1_1\\P1.esch2",
-          "ok": true,
-          "problems": [
-            {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "SCH_PAGE 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 3,
-              "docUuid": "e753da823b8e03a1",
-              "docType": "SCH_PAGE"
-            },
-            {
-              "severity": "info",
-              "code": "REF_UNVERIFIABLE",
-              "message": "META.schematic=\"f384079e3f4dbeb9\" 指向工程内另一份文档；本文件不含该文档，无法校验",
-              "field": "schematic",
-              "value": "f384079e3f4dbeb9",
-              "docIndex": 3,
-              "docUuid": "e753da823b8e03a1",
-              "docType": "SCH_PAGE",
-              "recordIndex": 56,
-              "fileLine": 57,
-              "offset": 65731,
+              "offset": 616551,
               "type": "META",
               "id": "META"
             }
@@ -4208,7 +2087,7 @@
         {
           "metric": "hvToLvMmAtLeast",
           "expected": 2.5,
-          "actual": 11.745,
+          "actual": 8.231,
           "pass": true
         },
         {
@@ -4238,25 +2117,25 @@
         {
           "metric": "file:gerber.zip",
           "expected": ">0 bytes",
-          "actual": "61199 bytes",
+          "actual": "61591 bytes",
           "pass": true
         },
         {
           "metric": "file:pick-and-place.xlsx",
           "expected": ">0 bytes",
-          "actual": "10176 bytes",
+          "actual": "10222 bytes",
           "pass": true
         },
         {
           "metric": "file:bom.xlsx",
           "expected": ">0 bytes",
-          "actual": "8740 bytes",
+          "actual": "8811 bytes",
           "pass": true
         },
         {
           "metric": "file:netlist.net",
           "expected": ">0 bytes",
-          "actual": "35491 bytes",
+          "actual": "35518 bytes",
           "pass": true
         }
       ]
@@ -4271,13 +2150,13 @@
         "ratline": 0,
         "slotCrossing": 0,
         "antennaHits": 0,
-        "hvToLvMm": 11.745,
+        "hvToLvMm": 8.231,
         "hvToLvViolations": 0,
         "hvBlockedBySlot": true,
-        "sameLayerMm": 0.105,
+        "sameLayerMm": 0.115,
         "drcTotal": 0,
-        "trackCount": 259,
-        "viaCount": 17
+        "trackCount": 255,
+        "viaCount": 23
       }
     ],
     "chosen": 1
@@ -4376,7 +2255,7 @@
     {
       "metric": "hvToLvMmAtLeast",
       "expected": 2.5,
-      "actual": 11.745,
+      "actual": 8.231,
       "pass": true
     },
     {
@@ -4400,27 +2279,27 @@
     {
       "metric": "file:gerber.zip",
       "expected": ">0 bytes",
-      "actual": "61199 bytes",
+      "actual": "61591 bytes",
       "pass": true
     },
     {
       "metric": "file:pick-and-place.xlsx",
       "expected": ">0 bytes",
-      "actual": "10176 bytes",
+      "actual": "10222 bytes",
       "pass": true
     },
     {
       "metric": "file:bom.xlsx",
       "expected": ">0 bytes",
-      "actual": "8740 bytes",
+      "actual": "8811 bytes",
       "pass": true
     },
     {
       "metric": "file:netlist.net",
       "expected": ">0 bytes",
-      "actual": "35491 bytes",
+      "actual": "35518 bytes",
       "pass": true
     }
   ],
-  "endedAt": "2026-12-26 19:24:29"
+  "endedAt": "2026-12-26 19:35:39"
 }

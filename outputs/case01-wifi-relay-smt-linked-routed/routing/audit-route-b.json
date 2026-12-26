@@ -3,8 +3,8 @@
   "ok": true,
   "unit": "mm",
   "docReadyFlag": true,
-  "trackCount": 259,
-  "viaCount": 17,
+  "trackCount": 255,
+  "viaCount": 23,
   "boardBoxMm": {
     "x0": 0,
     "y0": 0,
@@ -18,7 +18,7 @@
       "y0": 24,
       "x1": 22.5,
       "y1": 40.01,
-      "id": "0627780821e54f0c"
+      "id": "b8f8e7e4dceda656"
     },
     {
       "name": "SLOT1",
@@ -26,7 +26,7 @@
       "y0": 54.18,
       "x1": 41,
       "y1": 55.78,
-      "id": "ebac2cc6257cc830"
+      "id": "ea565dbee96f3c89"
     }
   ],
   "isoSlot": {
@@ -37,7 +37,7 @@
         "y0": 24,
         "x1": 22.5,
         "y1": 40.01,
-        "id": "0627780821e54f0c"
+        "id": "b8f8e7e4dceda656"
       },
       {
         "name": "SLOT1",
@@ -45,7 +45,7 @@
         "y0": 54.18,
         "x1": 41,
         "y1": 55.78,
-        "id": "ebac2cc6257cc830"
+        "id": "ea565dbee96f3c89"
       }
     ],
     "crossingTracks": 0,
@@ -57,17 +57,17 @@
     "sample": []
   },
   "hvToLv": {
-    "minClearanceMm": 11.745,
+    "minClearanceMm": 8.231,
     "requiredMm": 2.5,
     "internalTargetMm": 3,
     "pair": {
       "a": {
-        "id": "11949e1e4cd3454b",
-        "net": "LAMP_L"
+        "id": "a08a248cd135b0d0",
+        "net": "LAMP_SW"
       },
       "b": {
-        "id": "64f1321c97ad034a",
-        "net": "COIL_L"
+        "id": "21369bd09431fcf5",
+        "net": "V5_ISO"
       }
     },
     "separatedBySlot": "SLOT1",
@@ -76,16 +76,16 @@
     "shortOfInternalTarget": 0
   },
   "sameLayerMin": {
-    "minClearanceMm": 0.105,
+    "minClearanceMm": 0.115,
     "pair": {
-      "d": 0.10464773430095753,
+      "d": 0.11455370914983454,
       "a": {
-        "id": "06bedc2e1a8bc45a",
-        "net": "V3_3"
+        "id": "a708fef568eb1561",
+        "net": "GND_S"
       },
       "b": {
-        "id": "939cfbc0ae3b9ad5",
-        "net": "EN_NET"
+        "id": "3677f63dd779e551",
+        "net": "Q1_B"
       },
       "layer": 1
     }
@@ -99,7 +99,7 @@
     "state": "passed",
     "totalCount": 0,
     "failedItems": 0,
-    "checkedAt": 1798284200217,
+    "checkedAt": 1798284925024,
     "staleRefCount": 0,
     "groups": [
       {

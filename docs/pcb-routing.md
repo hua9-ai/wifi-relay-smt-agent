@@ -50,7 +50,7 @@ PCB 从原理图导入时只落了封装，**118 个焊盘全部 net 为空**。
 
 实测（R1 挪位 + COMPLETION 重布后）：`ratline=0`、`slotCrossing=0`、`antennaHits=0`，`DRC` 只剩 1 条 Netlist Error。
 
-> **2026-12-26 补充：那条 Netlist Error 是 route A 的结构性产物，已消除。** 根因是 route A 的「游离原理图 + 游离 PCB」不在同一个 Board，`pcb_Document.importChanges` 拿不到源原理图，PCB 器件只能由 API 直落，EDA 便一直报 `Import Changes`。新路线（`cases/case01-wifi-relay-smt/run-linked.ps1 -Route`）用 `dmt_Board.createBoard()` 建成对文档 → `importChanges(schUuid, true)` 导入真实网表 → 走本节同样的 A6 开槽 + COMPLETION 布线 + 独立审计，一次到位：`ratline=0`、`slotCrossing=0`、`antennaHits=0`、`hvToLv=11.745mm`（LAMP_L↔COIL_L 由 SLOT1 隔断）、`sameLayerMin=0.117mm`（GND_S↔V5_ISO）、`tracks=270`/`vias=22`，**布线后 DRC 总数 0**（八类分组计数全 0）。`-Attempts` 择优已收紧为「审计 PASS 且原生 DRC=0」才停轮（自动布线结果随机，实测曾出现 2 条 `Safe Spacing`）。证据 `outputs/case01-wifi-relay-smt-linked-routed/routing/audit-route-b.json`。
+> **2026-12-26 补充：那条 Netlist Error 是 route A 的结构性产物，已消除。** 根因是 route A 的「游离原理图 + 游离 PCB」不在同一个 Board，`pcb_Document.importChanges` 拿不到源原理图，PCB 器件只能由 API 直落，EDA 便一直报 `Import Changes`。新路线（`cases/case01-wifi-relay-smt/run-linked.ps1 -Route`）用 `dmt_Board.createBoard()` 建成对文档 → `importChanges(schUuid, true)` 导入真实网表 → 走本节同样的 A6 开槽 + COMPLETION 布线 + 独立审计，一次到位：`ratline=0`、`slotCrossing=0`、`antennaHits=0`、`hvToLv=8.231mm`（LAMP_SW↔V5_ISO 由 SLOT1 隔断）、`sameLayerMin=0.115mm`（GND_S↔Q1_B）、`tracks=255`/`vias=23`，**布线后 DRC 总数 0**（八类分组计数全 0）。`-Attempts` 择优已收紧为「审计 PASS 且原生 DRC=0」才停轮（自动布线结果随机，实测曾出现 2 条 `Safe Spacing`）。证据 `outputs/case01-wifi-relay-smt-linked-routed/routing/audit-route-b.json`。
 
 ## 5. 挂网后才暴露的两个真问题
 
