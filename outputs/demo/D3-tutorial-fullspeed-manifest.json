@@ -1,0 +1,153 @@
+{
+  "output": "D:\\wifi-relay-smt-agent\\outputs\\demo\\D3-tutorial-fullspeed-20261227.mp4",
+  "sourceFrames": "D:\\demo-frames-full",
+  "sourceNote": "2026-12-26 单条实录 1763 帧（同一轮 one-take），本片为教学剪接版",
+  "fpsOut": 30,
+  "resolution": "1920x1200",
+  "pieces": [
+    {
+      "id": "C0",
+      "kind": "card",
+      "durSec": 15,
+      "file": "piece_C0.mp4"
+    },
+    {
+      "id": "C1",
+      "kind": "card",
+      "durSec": 10,
+      "file": "piece_C1.mp4"
+    },
+    {
+      "id": "P1",
+      "kind": "seg",
+      "startFrame": 6,
+      "frames": 72,
+      "speed": 1,
+      "durSec": 17.13,
+      "file": "piece_P1.mp4"
+    },
+    {
+      "id": "C2",
+      "kind": "card",
+      "durSec": 10,
+      "file": "piece_C2.mp4"
+    },
+    {
+      "id": "P2",
+      "kind": "seg",
+      "startFrame": 78,
+      "frames": 122,
+      "speed": 1,
+      "durSec": 29.03,
+      "file": "piece_P2.mp4"
+    },
+    {
+      "id": "C3",
+      "kind": "card",
+      "durSec": 10,
+      "file": "piece_C3.mp4"
+    },
+    {
+      "id": "P3",
+      "kind": "seg",
+      "startFrame": 200,
+      "frames": 78,
+      "speed": 1,
+      "durSec": 18.56,
+      "file": "piece_P3.mp4"
+    },
+    {
+      "id": "C4",
+      "kind": "card",
+      "durSec": 10,
+      "file": "piece_C4.mp4"
+    },
+    {
+      "id": "P4a",
+      "kind": "seg",
+      "startFrame": 278,
+      "frames": 92,
+      "speed": 1,
+      "durSec": 21.89,
+      "file": "piece_P4a.mp4"
+    },
+    {
+      "id": "P4b",
+      "kind": "seg",
+      "startFrame": 370,
+      "frames": 780,
+      "speed": 1,
+      "durSec": 185.63,
+      "file": "piece_P4b.mp4"
+    },
+    {
+      "id": "P4c",
+      "kind": "seg",
+      "startFrame": 1150,
+      "frames": 62,
+      "speed": 1,
+      "durSec": 14.75,
+      "file": "piece_P4c.mp4"
+    },
+    {
+      "id": "C5",
+      "kind": "card",
+      "durSec": 10,
+      "file": "piece_C5.mp4"
+    },
+    {
+      "id": "P5",
+      "kind": "seg",
+      "startFrame": 1212,
+      "frames": 188,
+      "speed": 1,
+      "durSec": 44.74,
+      "file": "piece_P5.mp4"
+    },
+    {
+      "id": "C6",
+      "kind": "card",
+      "durSec": 10,
+      "file": "piece_C6.mp4"
+    },
+    {
+      "id": "P6",
+      "kind": "seg",
+      "startFrame": 1400,
+      "frames": 160,
+      "speed": 1,
+      "durSec": 38.08,
+      "file": "piece_P6.mp4"
+    },
+    {
+      "id": "C7",
+      "kind": "card",
+      "durSec": 10,
+      "file": "piece_C7.mp4"
+    },
+    {
+      "id": "P7",
+      "kind": "seg",
+      "startFrame": 1560,
+      "frames": 133,
+      "speed": 1,
+      "durSec": 31.65,
+      "file": "piece_P7.mp4"
+    },
+    {
+      "id": "P8",
+      "kind": "seg",
+      "startFrame": 1693,
+      "frames": 70,
+      "speed": 1,
+      "durSec": 16.66,
+      "file": "piece_P8.mp4"
+    },
+    {
+      "id": "C8",
+      "kind": "card",
+      "durSec": 15,
+      "file": "piece_C8.mp4"
+    }
+  ]
+}

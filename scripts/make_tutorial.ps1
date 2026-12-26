@@ -3,13 +3,18 @@
 # 输出：outputs\demo\D3-tutorial-20261226.mp4（1920x1200 @30fps，7:07）+ 同名 manifest.json
 # 手法：章节卡（教学信息，非画面声明）+ 连续实时片段（1x，不剪碎）+ 一段布线日志 2x（画面上常驻「2× 加速」标签）+ 字幕按段贴
 # 素材真实性：所有画面帧都来自同一轮 one-take 录制，除 2x 段外均原速，未插任何生成画面
+# 用法：pwsh -NoProfile -File .\scripts\make_tutorial.ps1               # 7:05 教学版（第 4 章中段 2×）
+#       pwsh -NoProfile -File .\scripts\make_tutorial.ps1 -FullSpeed     # 8:58 全原速版（不加速，无角标）
+
+param([switch]$FullSpeed)
 
 $ErrorActionPreference = 'Stop'
 $ff = 'D:\geshigongchang\FormatFactory\ffmpeg.exe'
 $fp = 'D:\demo-frames-full'
 $outDir = 'D:\wifi-relay-smt-agent\outputs\demo'
-$work = 'D:\eda-diag\tut'
-$outMp4 = Join-Path $outDir 'D3-tutorial-20261226.mp4'
+$work = if ($FullSpeed) { 'D:\eda-diag\tut-fullspeed' } else { 'D:\eda-diag\tut' }
+$outMp4 = Join-Path $outDir $(if ($FullSpeed) { 'D3-tutorial-fullspeed-20261227.mp4' } else { 'D3-tutorial-20261226.mp4' })
+$manName = if ($FullSpeed) { 'D3-tutorial-fullspeed-manifest.json' } else { 'D3-tutorial-manifest.json' }
 $fontB = 'C\:/Windows/Fonts/msyhbd.ttc'
 $fontR = 'C\:/Windows/Fonts/msyh.ttc'
 
@@ -44,6 +49,13 @@ function Write-Text($name, $lines) {
   $p = Join-Path $work $name
   [System.IO.File]::WriteAllText($p, ($lines -join "`n"), $utf8)
   return $name
+}
+
+if ($FullSpeed) {
+  foreach ($pc in $pieces) {
+    if ($pc.kind -eq 'seg') { $pc.speed = 1; if ($pc.ContainsKey('hud')) { $pc.Remove('hud') } }
+  }
+  ($pieces | Where-Object { $_.id -eq 'C4' }).head[2] = '全原速版：本段日志不加速，按约 3 分 06 秒原样播放'
 }
 
 Push-Location $work
@@ -106,7 +118,7 @@ $man = [pscustomobject]@{
   fpsOut = 30; resolution = '1920x1200'
   pieces = $manifest
 }
-$manPath = Join-Path $outDir 'D3-tutorial-manifest.json'
+$manPath = Join-Path $outDir $manName
 [System.IO.File]::WriteAllText($manPath, ($man | ConvertTo-Json -Depth 5), $utf8)
 
 $ffprobe = 'D:\geshigongchang\FormatFactory\ffprobe.exe'
