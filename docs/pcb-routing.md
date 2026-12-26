@@ -159,3 +159,15 @@ pwsh -NoProfile -File scripts\board_cameo.ps1 -Session <sid> -PcbUuid <pcbUuid> 
 ```
 
 `board_cameo.ps1` 的返回值里 `fitBy=hotkey-K-适应全部`、`zoomApi=true`、`bringFront=true` 三项同时成立，才算取景成功；产物见 `outputs/demo/D3-demo-board-cameo-20261226.mp4`（整板 + 走线 + 两条铣槽同框）。
+
+接进全长片（片子 1600×1000@4.202fps，cameo 1520×720@4.202fps，帧率一致才能直接 concat；画幅不同要补黑边而不是 `-c copy`）：
+
+```powershell
+& D:\geshigongchang\FormatFactory\ffmpeg.exe -y `
+  -i outputs\demo\D3-demo-full-20261226.mp4 `
+  -i outputs\demo\D3-demo-board-cameo-20261226.mp4 `
+  -filter_complex "[0:v]setsar=1,fps=4.202[f0];[1:v]scale=1600:-2,pad=1600:1000:0:121:black,setsar=1,fps=4.202[f1];[f0][f1]concat=n=2:v=1:a=0[v]" `
+  -map "[v]" -c:v libx264 -pix_fmt yuv420p -crf 26 -preset medium outputs\demo\D3-demo-full-20261226.mp4
+```
+
+结果：1541 + 48 = 1589 帧 → 6:18 / 1600×1000，接缝为硬切（终端结论 → 板面），内容与数值未变。

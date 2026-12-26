@@ -100,17 +100,17 @@ flowchart TD
 
 **演示视频链接**（2026-12-26 重录，route B 口径，三支）：
 
-1. **全流程走查（7 段齐全，6 分 06 秒）** —— `outputs/demo/D3-demo-full-20261226.mp4`
+1. **全流程走查（7 段齐全 + 板面收尾，6 分 18 秒）** —— `outputs/demo/D3-demo-full-20261226.mp4`
    https://github.com/hua9-ai/wifi-relay-smt-agent/blob/main/outputs/demo/D3-demo-full-20261226.mp4
-   段 1 仓库结构与提交历史 → 段 2 需求/立项稿/33 条约束锁/带料号 BOM/脚本序号 → 段 3 `13_lock_check.js` 抛错点 → 段 4 **真跑** `run-linked.ps1 -Route`（25 步，建对文档 → `importChanges` comps=30 / padsWithNet=88 / nets=27 → 摆件 → 板框 → A6 隔离模型 → COMPLETION 布线 → 审计 PASS → 布线后 DRC=0，结尾 `verdict=PASS steps=25 asserts=23 failed=0`）→ 段 5 **真跑** `run-negative.ps1`（U1 C82891→C8734 `PART_CODE_MISMATCH`）→ 段 6 几何短路 + route B 布线审计逐项 + `report.json` 断言清单 → 段 7 制造文件、5/5 全量回归汇总、`git log`/`git status`。
+   段 1 仓库结构与提交历史 → 段 2 需求/立项稿/33 条约束锁/带料号 BOM/脚本序号 → 段 3 `13_lock_check.js` 抛错点 → 段 4 **真跑** `run-linked.ps1 -Route`（25 步，建对文档 → `importChanges` comps=30 / padsWithNet=88 / nets=27 → 摆件 → 板框 → A6 隔离模型 → COMPLETION 布线 → 审计 PASS → 布线后 DRC=0，结尾 `verdict=PASS steps=25 asserts=23 failed=0`）→ 段 5 **真跑** `run-negative.ps1`（U1 C82891→C8734 `PART_CODE_MISMATCH`）→ 段 6 几何短路 + route B 布线审计逐项 + `report.json` 断言清单 → 段 7 制造文件、5/5 全量回归汇总、`git log`/`git status` → **收尾板面镜头 11 秒**（EDA 画布拉前 + 视图「适应全部」，整板 100×70mm 与红蓝走线一次全框）。
 2. **布线审计特写（33 秒）** —— `outputs/demo/D3-demo-routeB-audit-20261226.mp4`
    https://github.com/hua9-ai/wifi-relay-smt-agent/blob/main/outputs/demo/D3-demo-routeB-audit-20261226.mp4
    实录断言逐条落盘：`ratline=0`、`slotCrossing=0`、`antennaHits=0`、`hvToLv=8.231mm`、`drcPostPhysical=0`、四件制造文件非空，结尾 `verdict=PASS steps=25 asserts=23 failed=0`。
-3. **板面成品特写（11 秒）** —— `outputs/demo/D3-demo-board-cameo-20261226.mp4`
+3. **板面成品特写（11 秒，独立版）** —— `outputs/demo/D3-demo-board-cameo-20261226.mp4`
    https://github.com/hua9-ai/wifi-relay-smt-agent/blob/main/outputs/demo/D3-demo-board-cameo-20261226.mp4
-   补上前两支缺的「整板长什么样」：100×70mm 板框、K1 继电器 / J2·J3 端子 / U5 隔离电源（含两条局部铣槽）/ ESP-12F 天线净空区 / CH340 与 Type-C、红蓝双面走线一次全框进窗口（1520×720，4.2 fps 实录）。
+   补上前两支缺的「整板长什么样」：100×70mm 板框、K1 继电器 / J2·J3 端子 / U5 隔离电源（含两条局部铣槽）/ ESP-12F 天线净空区 / CH340 与 Type-C、红蓝双面走线一次全框进窗口（1520×720，4.2 fps 实录）。同一段素材已按 1600×758 居中补黑边并入第 1 支片尾（第 1 支为 1600×1000）。
 
-三支都由现场驱动、4.2 fps 抓帧后原速合成，非剪辑拼接；前两支重录命令 `pwsh -NoProfile -File .\scripts\demo_full.ps1`（route B 全链，含真跑布线约 6 分钟），第三支 `pwsh -NoProfile -File .\scripts\board_cameo.ps1 -Session <sessionId> -CaptureFrames D:\demo-frames-cameo -HoldSec 12`（激活 PCB → 拉前窗口 1520×720 → 视图「适应全部」→ 抓帧）。旧两支 route A 口径视频（`D3-demo-full-20261225.mp4`、`D3-demo-case01-routing-20261225.mp4`）已删除，口径改为「布线后 DRC 总数 0」。
+三支都由现场驱动、4.2 fps 抓帧后原速合成，非剪辑拼接；前两支重录命令 `pwsh -NoProfile -File .\scripts\demo_full.ps1`（route B 全链，含真跑布线约 6 分钟），第三支 `pwsh -NoProfile -File .\scripts\board_cameo.ps1 -Session <sessionId> -CaptureFrames D:\demo-frames-cameo -HoldSec 12`（激活 PCB → 拉前窗口 1520×720 → 视图「适应全部」→ 抓帧）。第 1 支的片尾由这次 cameo 帧拼入（ffmpeg `concat` 重编码，`scale=1600:-2 pad=1600:1000`，接缝为硬切）。旧两支 route A 口径视频（`D3-demo-full-20261225.mp4`、`D3-demo-case01-routing-20261225.mp4`）已删除，口径改为「布线后 DRC 总数 0」。
 ## 五、赛事时间节点
 
 | 节点 | 日期 | 状态 |
@@ -134,7 +134,7 @@ flowchart TD
 - [x] 增量改版（A5）：`cases/case01-wifi-relay-smt/run-incremental.ps1` —— `open --path` 加载旧 eprj3 → 板框图元原地 `modify` 从 100×70 收到 98×68（非锁定项 CL-23）→ 3 条锁定项逐条复验违规 0 → 三段校验重跑全过 → 变更对照表（变动网络 0 / 未变动 27，12 断言 0 失败）
 - [x] 通用脚本与三案例批量回归：`scripts/run_all_cases.ps1 -IncludeNegative -IncludeIncremental`（7 个产物目录 + 负面测试 + 增量改版一次跑完）；2026-12-25 实测 **5/5 PASS**（case01 18 断言 / case02 11 / case03 11 / 负测 2 场景拦截 / 增量改版 12），日志 `logs/run-all-20261225_190608.log`、汇总 `logs/run-all-summary-20261225_190608.json`
 - [x] 全量推送到公开仓库：2026-12-25 通过 SSH（无口令 ed25519）推送，远端 `origin/main` = `0fa9dad` 与本地 HEAD 完全一致，62 条提交 / 224 个跟踪文件（含 12 个二进制：eprj3、Gerber、BOM、坐标、schematic.png）全部落盘，仓库已 public
-- [x] 录像（route B 口径）：全流程 7 段（6:06）+ 布线审计特写（33s）+ 板面成品特写（11s） `outputs/demo/D3-demo-full-20261226.mp4` / `outputs/demo/D3-demo-routeB-audit-20261226.mp4` / `outputs/demo/D3-demo-board-cameo-20261226.mp4`，录制脚本 `scripts/demo_full.ps1`、`scripts/board_cameo.ps1`（4.2 fps 抓帧原速合成）；板面镜头靠 `skill/agent/40_board_zoom.js` 激活 PCB 文档 + 视图「适应全部」取景（API `zoomToBoardOutline` 实测比例偏大，仅作激活用，见 `docs/pcb-routing.md` 第 8 节）
+- [x] 录像（route B 口径）：全流程 7 段 + 板面收尾（6:18）+ 布线审计特写（33s）+ 板面成品特写（11s） `outputs/demo/D3-demo-full-20261226.mp4` / `outputs/demo/D3-demo-routeB-audit-20261226.mp4` / `outputs/demo/D3-demo-board-cameo-20261226.mp4`，录制脚本 `scripts/demo_full.ps1`、`scripts/board_cameo.ps1`（4.2 fps 抓帧原速合成）；板面镜头靠 `skill/agent/40_board_zoom.js` 激活 PCB 文档 + 视图「适应全部」取景（API `zoomToBoardOutline` 实测比例偏大，仅作激活用，见 `docs/pcb-routing.md` 第 8 节）
 
 
 

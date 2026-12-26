@@ -92,7 +92,7 @@ lceda-pro format validate --file <工程目录>\xxx.esch2 --fail-on-problem
 | `v2-98x68\change-report.md` | 同上 | 变更对照表：变动网络 0 条 / 未变动网络 27 条 / 锁定项违规 0 |
 | `v2-98x68\lock-check.json` | 同上 | 改版后约束锁逐条复验结果 |
 | `v2-98x68\manufacture\` | 同上 | 改版后重新导出的 Gerber / 坐标 / BOM / 网表 |
-| `demo\D3-demo-full-20261226.mp4` / `D3-demo-routeB-audit-20261226.mp4` / `D3-demo-board-cameo-20261226.mp4` | `outputs\demo\` | 三支录像：全流程 6:06、布线审计 0:33、板面成品 0:11（4.2 fps 抓帧原速合成） |
+| `demo\D3-demo-full-20261226.mp4` / `D3-demo-routeB-audit-20261226.mp4` / `D3-demo-board-cameo-20261226.mp4` | `outputs\demo\` | 三支录像：全流程 6:18（含片尾 11 秒板面）、布线审计 0:33、板面成品 0:11（4.2 fps 抓帧原速合成） |
 
 ## 五、已知限制（当前 stage-3 全绿：摆件 + 板框 + 三段校验 + 制造文件）
 
