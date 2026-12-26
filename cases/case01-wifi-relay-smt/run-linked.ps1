@@ -48,7 +48,9 @@ function Run-Lceda([string[]]$CliArgs) {
   $res = $null
   if ($jsonLine) { try { $res = $jsonLine | ConvertFrom-Json } catch { $res = $null } }
   Log ('CLI> lceda-pro ' + ($CliArgs -join ' '))
-  Log ('OUT> ' + ((($raw -replace "`r`n", ' | ').Trim()) -replace '(?s)^(.{0,500}).*$', '$1'))
+  # 过滤掉 Chromium crashpad 的 stderr 噪音，日志只留真信封
+  $clean = (($raw -split "`r?`n") | Where-Object { $_ -notmatch 'crashpad|TransactNamedPipe' }) -join ' | '
+  Log ('OUT> ' + ((($clean -replace "`r`n", ' | ').Trim()) -replace '(?s)^(.{0,500}).*$', '$1'))
   if (-not $res) { throw "CLI 未返回 JSON 信封: $raw" }
   return [pscustomobject]@{ raw = $raw; json = $res; ok = ($res.ok -eq $true) }
 }
@@ -211,11 +213,13 @@ try {
   foreach ($p in @($boot.projectPaths)) {
     $pathStr = if ($p -is [string]) { $p } elseif ($p.path) { $p.path } else { $null }
     if (-not $pathStr -or -not (Test-Path -LiteralPath $pathStr)) { continue }
-    foreach ($d in (Get-ChildItem -LiteralPath $pathStr -Directory -ErrorAction SilentlyContinue)) {
-      $hit = $false
-      foreach ($k in $nameKeys) { if ($k -and $d.Name -like "*$k*") { $hit = $true } }
-      if ($hit) { $files += Get-ChildItem -LiteralPath $d.FullName -Recurse -Include *.esch2, *.epcb2 -ErrorAction SilentlyContinue }
-    }
+    # 只校验本次运行新建的那个工程目录（历史上同名的 2026xxxx 残留副本不参与，避免把旧工程一起拉进来）
+    $dirs = Get-ChildItem -LiteralPath $pathStr -Directory -ErrorAction SilentlyContinue | Where-Object {
+      $d = $_; $h = $false
+      foreach ($k in $nameKeys) { if ($k -and $d.Name -like "*$k*") { $h = $true } }
+      $h
+    } | Sort-Object CreationTime -Descending | Select-Object -First 1
+    if ($dirs) { $files += Get-ChildItem -LiteralPath $dirs.FullName -Recurse -Include *.esch2, *.epcb2 -ErrorAction SilentlyContinue }
   }
   $fmt = @()
   foreach ($f in $files) {

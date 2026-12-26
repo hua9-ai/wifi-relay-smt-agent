@@ -1,19 +1,19 @@
 {
   "case": "case01-wifi-relay-smt-linked-routed",
   "route": "B-board-import",
-  "startedAt": "20261226_191213",
+  "startedAt": "20261226_191941",
   "cli": {
     "endpoint": "JLCEDAPro81c78dfb",
     "connected": true,
     "bridgeVersion": "4.1.128.eafc08c8",
     "versionMatch": true,
-    "resultChannel": true
+    "resultChannel": null
   },
   "steps": [
     {
       "stage": "open",
       "ok": true,
-      "session": "ff65161b-fb75-4c86-bf03-04fa2559dd61"
+      "session": "1d095c9c-5126-413f-86f2-d015acabb041"
     },
     {
       "stage": "00b_bootstrap_board.js",
@@ -21,14 +21,14 @@
       "value": {
         "stage": "bootstrap-board",
         "ok": true,
-        "projectUuid": "54c6413564c820333beeb35b917d2c9e8f95e7000fd5d85a5026bff4f3ff91f1",
+        "projectUuid": "4dbb3ab2007687f23faf340796028551ac14303690f0c931358731f297ea57bc",
         "boardName": "Board1",
-        "schUuid": "a50a580ecd3cc0a7",
-        "pcbUuid": "2339441dc126757f",
+        "schUuid": "113a42940fac42ff",
+        "pcbUuid": "2273733958ba475b",
         "projectNameUsed": "wifi-relay-smt-case01",
         "friendlyNameUsed": "WiFi远程控制灯开关设置_SMT版",
         "fileFormat": "eprj3",
-        "pageUuid": "7acc047bb1fcb389",
+        "pageUuid": "6d8546ca515d24f0",
         "pageName": "P1",
         "docReady": true,
         "schematicCount": 2,
@@ -63,7 +63,7 @@
             "matchedSupplierId": "C82891",
             "matchedName": "ESP-12F(ESP8266MOD)",
             "via": "getByLcscIds",
-            "primitiveId": "ee8d07173a4b8c28",
+            "primitiveId": "d6112e33da62acba",
             "designatorAfter": "U1"
           },
           {
@@ -75,7 +75,7 @@
             "matchedSupplierId": "C84681",
             "matchedName": "CH340C",
             "via": "getByLcscIds",
-            "primitiveId": "647c69bcd2b2cc02",
+            "primitiveId": "9a19c94753b94789",
             "designatorAfter": "U2"
           },
           {
@@ -87,7 +87,7 @@
             "matchedSupplierId": "C3025164",
             "matchedName": "PC817C_C3025164",
             "via": "getByLcscIds",
-            "primitiveId": "d4cc1f9a0feb715e",
+            "primitiveId": "5b529c01e8a97bcb",
             "designatorAfter": "U3"
           },
           {
@@ -99,7 +99,7 @@
             "matchedSupplierId": "C6186",
             "matchedName": "AMS1117-3.3_C6186",
             "via": "getByLcscIds",
-            "primitiveId": "04f13ff3fe4d6531",
+            "primitiveId": "d8370dc00bb07e15",
             "designatorAfter": "U4"
           },
           {
@@ -111,7 +111,7 @@
             "matchedSupplierId": "C55020127",
             "matchedName": "HAW6-220S05B2",
             "via": "getByLcscIds",
-            "primitiveId": "b7d010781b718ec9",
+            "primitiveId": "c35a29aeec2d9aaf",
             "designatorAfter": "U5"
           },
           {
@@ -123,7 +123,7 @@
             "matchedSupplierId": "C35449",
             "matchedName": "SRD-05VDC-SL-C",
             "via": "getByLcscIds",
-            "primitiveId": "81ed77ff996fa676",
+            "primitiveId": "65e5274b751dafd5",
             "designatorAfter": "K1"
           },
           {
@@ -135,7 +135,7 @@
             "matchedSupplierId": "C2150",
             "matchedName": "SS8050(RANGE:200-350)_C2150",
             "via": "getByLcscIds",
-            "primitiveId": "b178d63fc766a066",
+            "primitiveId": "52881e48a6bd951a",
             "designatorAfter": "Q1"
           },
           {
@@ -147,7 +147,7 @@
             "matchedSupplierId": "C9900216560",
             "matchedName": "Type-C-16P",
             "via": "getByLcscIds",
-            "primitiveId": "bf1e5026284905ed",
+            "primitiveId": "221a3a527bf79013",
             "designatorAfter": "J1"
           },
           {
@@ -159,7 +159,7 @@
             "matchedSupplierId": "C430594",
             "matchedName": "DB129V-5.08-2P-GN-S",
             "via": "getByLcscIds",
-            "primitiveId": "efa8ed9f61fbb390",
+            "primitiveId": "4b70e27995145870",
             "designatorAfter": "J2"
           },
           {
@@ -171,7 +171,7 @@
             "matchedSupplierId": "C430594",
             "matchedName": "DB129V-5.08-2P-GN-S",
             "via": "getByLcscIds",
-            "primitiveId": "b5e86f6acd62192c",
+            "primitiveId": "692596a91259f6ff",
             "designatorAfter": "J3"
           },
           {
@@ -183,7 +183,7 @@
             "matchedSupplierId": "C3014005",
             "matchedName": "SS14_C3014005",
             "via": "getByLcscIds",
-            "primitiveId": "f973e7886a7739e3",
+            "primitiveId": "d27ee2e4876b0219",
             "designatorAfter": "D1"
           },
           {
@@ -195,7 +195,7 @@
             "matchedSupplierId": "C19712546",
             "matchedName": "SCT6125T1A250V",
             "via": "getByLcscIds",
-            "primitiveId": "00cd0038389ebf7f",
+            "primitiveId": "2376086165b6777f",
             "designatorAfter": "F1"
           },
           {
@@ -207,7 +207,7 @@
             "matchedSupplierId": "C49072860",
             "matchedName": "07D471K_C49072860",
             "via": "getByLcscIds",
-            "primitiveId": "d3c9fcdc5a562657",
+            "primitiveId": "2a26ed38a5c8cec1",
             "designatorAfter": "RV1"
           }
         ]
@@ -237,7 +237,7 @@
             "class": "-",
             "designatorBefore": "C?",
             "designatorAfter": "C1",
-            "primitiveId": "dd46e65384634ec8"
+            "primitiveId": "0807e7063fd39995"
           },
           {
             "d": "C2",
@@ -251,7 +251,7 @@
             "class": "Extended Part",
             "designatorBefore": "C?",
             "designatorAfter": "C2",
-            "primitiveId": "d131a187a2bc84cf"
+            "primitiveId": "a102c2f938b1a0e9"
           },
           {
             "d": "C3",
@@ -265,7 +265,7 @@
             "class": "Extended Part",
             "designatorBefore": "C?",
             "designatorAfter": "C3",
-            "primitiveId": "0140078c0122be9c"
+            "primitiveId": "6080209f0273a635"
           },
           {
             "d": "C4",
@@ -279,7 +279,7 @@
             "class": "-",
             "designatorBefore": "C?",
             "designatorAfter": "C4",
-            "primitiveId": "3628dbcc94e491bb"
+            "primitiveId": "1703fca2f8aafdb6"
           },
           {
             "d": "C5",
@@ -293,7 +293,7 @@
             "class": "Extended Part",
             "designatorBefore": "C?",
             "designatorAfter": "C5",
-            "primitiveId": "f97ef53bad3b9fa4"
+            "primitiveId": "73755fe55f105a74"
           },
           {
             "d": "C6",
@@ -307,7 +307,7 @@
             "class": "-",
             "designatorBefore": "C?",
             "designatorAfter": "C6",
-            "primitiveId": "c40d7623c8607e46"
+            "primitiveId": "89112b7545669232"
           },
           {
             "d": "R1",
@@ -321,7 +321,7 @@
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R1",
-            "primitiveId": "0748d4f0e7a86d50"
+            "primitiveId": "c05b29ac2adeb7a6"
           },
           {
             "d": "R2",
@@ -335,7 +335,7 @@
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R2",
-            "primitiveId": "df2500ea4dac9f4d"
+            "primitiveId": "dc51755d4d838f12"
           },
           {
             "d": "R3",
@@ -343,13 +343,13 @@
             "q": "10k 0603",
             "x": 820,
             "y": 590,
-            "matchedSupplierId": "C5879572",
-            "matchedName": "RT0603WRA0710KL",
+            "matchedSupplierId": "C2073738",
+            "matchedName": "TNPU060310K0AZEN00",
             "matchedFootprint": "R0603",
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R3",
-            "primitiveId": "01222c26ef8b8335"
+            "primitiveId": "b2ce8b026e28a80c"
           },
           {
             "d": "R4",
@@ -363,7 +363,7 @@
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R4",
-            "primitiveId": "d2dcccf1bf59dfbe"
+            "primitiveId": "cf3a2646305a04c1"
           },
           {
             "d": "R5",
@@ -371,13 +371,13 @@
             "q": "10k 0603",
             "x": 500,
             "y": 680,
-            "matchedSupplierId": "C2073738",
-            "matchedName": "TNPU060310K0AZEN00",
+            "matchedSupplierId": "C5879572",
+            "matchedName": "RT0603WRA0710KL",
             "matchedFootprint": "R0603",
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R5",
-            "primitiveId": "a13a9a402b5ee27a"
+            "primitiveId": "54ef22d845dc3a65"
           },
           {
             "d": "R6",
@@ -391,7 +391,7 @@
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R6",
-            "primitiveId": "30a9016236d8c976"
+            "primitiveId": "0ca94848fd2d67ec"
           },
           {
             "d": "R7",
@@ -399,13 +399,13 @@
             "q": "1k 0603",
             "x": 660,
             "y": 680,
-            "matchedSupplierId": "C2913953",
-            "matchedName": "SY0603BD1KP",
+            "matchedSupplierId": "C705897",
+            "matchedName": "RT0603CRD071KL",
             "matchedFootprint": "R0603",
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R7",
-            "primitiveId": "0c2eead2403fd022"
+            "primitiveId": "794fb4fadaa687aa"
           },
           {
             "d": "R8",
@@ -413,13 +413,13 @@
             "q": "5.1k 0603",
             "x": 820,
             "y": 430,
-            "matchedSupplierId": "C5123614",
-            "matchedName": "HoARG0603-1/10W-5.1KR-0.1%-TCR25",
+            "matchedSupplierId": "C269696",
+            "matchedName": "RMC06035.1K5%N",
             "matchedFootprint": "R0603",
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R8",
-            "primitiveId": "e286e4d41d7d9a98"
+            "primitiveId": "45836a9826896dea"
           },
           {
             "d": "R9",
@@ -427,13 +427,13 @@
             "q": "5.1k 0603",
             "x": 500,
             "y": 590,
-            "matchedSupplierId": "C269696",
-            "matchedName": "RMC06035.1K5%N",
+            "matchedSupplierId": "C5123614",
+            "matchedName": "HoARG0603-1/10W-5.1KR-0.1%-TCR25",
             "matchedFootprint": "R0603",
             "class": "Extended Part",
             "designatorBefore": "R?",
             "designatorAfter": "R9",
-            "primitiveId": "397c5d6273460649"
+            "primitiveId": "a62cb38ac312b97d"
           },
           {
             "d": "LED1",
@@ -447,7 +447,7 @@
             "class": "Extended Part",
             "designatorBefore": "U?",
             "designatorAfter": "LED1",
-            "primitiveId": "539e1c70b8d61040"
+            "primitiveId": "6ba85bbf86686a92"
           },
           {
             "d": "LED2",
@@ -461,7 +461,7 @@
             "class": "Extended Part",
             "designatorBefore": "LED?",
             "designatorAfter": "LED2",
-            "primitiveId": "c995281cbca83e4c"
+            "primitiveId": "4966a67f4633bb73"
           }
         ]
       }
@@ -476,7 +476,7 @@
         "componentsWithPins": 30,
         "anomalies": [
           {
-            "primitiveId": "137305eb523453bf",
+            "primitiveId": "9b01ad1eb47d05fe",
             "designator": "",
             "name": "",
             "reason": "pinCount=0"
@@ -486,7 +486,7 @@
           {
             "designator": "U1",
             "name": "={Value}",
-            "primitiveId": "ee8d07173a4b8c28",
+            "primitiveId": "d6112e33da62acba",
             "pinCount": 22,
             "pins": [
               {
@@ -604,7 +604,7 @@
           {
             "designator": "U2",
             "name": "={Manufacturer Part}",
-            "primitiveId": "647c69bcd2b2cc02",
+            "primitiveId": "9a19c94753b94789",
             "pinCount": 16,
             "pins": [
               {
@@ -692,7 +692,7 @@
           {
             "designator": "U3",
             "name": "={Manufacturer Part}",
-            "primitiveId": "d4cc1f9a0feb715e",
+            "primitiveId": "5b529c01e8a97bcb",
             "pinCount": 4,
             "pins": [
               {
@@ -720,7 +720,7 @@
           {
             "designator": "U4",
             "name": "={Manufacturer Part}",
-            "primitiveId": "04f13ff3fe4d6531",
+            "primitiveId": "d8370dc00bb07e15",
             "pinCount": 4,
             "pins": [
               {
@@ -748,7 +748,7 @@
           {
             "designator": "U5",
             "name": "={Manufacturer Part}",
-            "primitiveId": "b7d010781b718ec9",
+            "primitiveId": "c35a29aeec2d9aaf",
             "pinCount": 4,
             "pins": [
               {
@@ -776,7 +776,7 @@
           {
             "designator": "K1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "81ed77ff996fa676",
+            "primitiveId": "65e5274b751dafd5",
             "pinCount": 5,
             "pins": [
               {
@@ -809,7 +809,7 @@
           {
             "designator": "Q1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "b178d63fc766a066",
+            "primitiveId": "52881e48a6bd951a",
             "pinCount": 3,
             "pins": [
               {
@@ -832,7 +832,7 @@
           {
             "designator": "J1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "bf1e5026284905ed",
+            "primitiveId": "221a3a527bf79013",
             "pinCount": 16,
             "pins": [
               {
@@ -920,7 +920,7 @@
           {
             "designator": "J2",
             "name": "={Manufacturer Part}",
-            "primitiveId": "efa8ed9f61fbb390",
+            "primitiveId": "4b70e27995145870",
             "pinCount": 2,
             "pins": [
               {
@@ -938,7 +938,7 @@
           {
             "designator": "J3",
             "name": "={Manufacturer Part}",
-            "primitiveId": "b5e86f6acd62192c",
+            "primitiveId": "692596a91259f6ff",
             "pinCount": 2,
             "pins": [
               {
@@ -956,7 +956,7 @@
           {
             "designator": "D1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "f973e7886a7739e3",
+            "primitiveId": "d27ee2e4876b0219",
             "pinCount": 2,
             "pins": [
               {
@@ -974,7 +974,7 @@
           {
             "designator": "F1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "00cd0038389ebf7f",
+            "primitiveId": "2376086165b6777f",
             "pinCount": 2,
             "pins": [
               {
@@ -992,7 +992,7 @@
           {
             "designator": "RV1",
             "name": "={Value}",
-            "primitiveId": "d3c9fcdc5a562657",
+            "primitiveId": "2a26ed38a5c8cec1",
             "pinCount": 2,
             "pins": [
               {
@@ -1010,7 +1010,7 @@
           {
             "designator": "C1",
             "name": "={Value}",
-            "primitiveId": "dd46e65384634ec8",
+            "primitiveId": "0807e7063fd39995",
             "pinCount": 2,
             "pins": [
               {
@@ -1028,7 +1028,7 @@
           {
             "designator": "C2",
             "name": "={Value}",
-            "primitiveId": "d131a187a2bc84cf",
+            "primitiveId": "a102c2f938b1a0e9",
             "pinCount": 2,
             "pins": [
               {
@@ -1046,7 +1046,7 @@
           {
             "designator": "C3",
             "name": "={Value}",
-            "primitiveId": "0140078c0122be9c",
+            "primitiveId": "6080209f0273a635",
             "pinCount": 2,
             "pins": [
               {
@@ -1064,7 +1064,7 @@
           {
             "designator": "C4",
             "name": "={Value}",
-            "primitiveId": "3628dbcc94e491bb",
+            "primitiveId": "1703fca2f8aafdb6",
             "pinCount": 2,
             "pins": [
               {
@@ -1082,7 +1082,7 @@
           {
             "designator": "C5",
             "name": "={Value}",
-            "primitiveId": "f97ef53bad3b9fa4",
+            "primitiveId": "73755fe55f105a74",
             "pinCount": 2,
             "pins": [
               {
@@ -1100,7 +1100,7 @@
           {
             "designator": "C6",
             "name": "={Value}",
-            "primitiveId": "c40d7623c8607e46",
+            "primitiveId": "89112b7545669232",
             "pinCount": 2,
             "pins": [
               {
@@ -1118,7 +1118,7 @@
           {
             "designator": "R1",
             "name": "={Value}",
-            "primitiveId": "0748d4f0e7a86d50",
+            "primitiveId": "c05b29ac2adeb7a6",
             "pinCount": 2,
             "pins": [
               {
@@ -1136,7 +1136,7 @@
           {
             "designator": "R2",
             "name": "={Value}",
-            "primitiveId": "df2500ea4dac9f4d",
+            "primitiveId": "dc51755d4d838f12",
             "pinCount": 2,
             "pins": [
               {
@@ -1154,7 +1154,7 @@
           {
             "designator": "R3",
             "name": "={Value}",
-            "primitiveId": "01222c26ef8b8335",
+            "primitiveId": "b2ce8b026e28a80c",
             "pinCount": 2,
             "pins": [
               {
@@ -1172,7 +1172,7 @@
           {
             "designator": "R4",
             "name": "={Value}",
-            "primitiveId": "d2dcccf1bf59dfbe",
+            "primitiveId": "cf3a2646305a04c1",
             "pinCount": 2,
             "pins": [
               {
@@ -1190,7 +1190,7 @@
           {
             "designator": "R5",
             "name": "={Value}",
-            "primitiveId": "a13a9a402b5ee27a",
+            "primitiveId": "54ef22d845dc3a65",
             "pinCount": 2,
             "pins": [
               {
@@ -1208,7 +1208,7 @@
           {
             "designator": "R6",
             "name": "={Value}",
-            "primitiveId": "30a9016236d8c976",
+            "primitiveId": "0ca94848fd2d67ec",
             "pinCount": 2,
             "pins": [
               {
@@ -1226,7 +1226,7 @@
           {
             "designator": "R7",
             "name": "={Value}",
-            "primitiveId": "0c2eead2403fd022",
+            "primitiveId": "794fb4fadaa687aa",
             "pinCount": 2,
             "pins": [
               {
@@ -1244,7 +1244,7 @@
           {
             "designator": "R8",
             "name": "={Value}",
-            "primitiveId": "e286e4d41d7d9a98",
+            "primitiveId": "45836a9826896dea",
             "pinCount": 2,
             "pins": [
               {
@@ -1262,7 +1262,7 @@
           {
             "designator": "R9",
             "name": "={Value}",
-            "primitiveId": "397c5d6273460649",
+            "primitiveId": "a62cb38ac312b97d",
             "pinCount": 2,
             "pins": [
               {
@@ -1280,7 +1280,7 @@
           {
             "designator": "LED1",
             "name": "={Manufacturer Part}",
-            "primitiveId": "539e1c70b8d61040",
+            "primitiveId": "6ba85bbf86686a92",
             "pinCount": 2,
             "pins": [
               {
@@ -1298,7 +1298,7 @@
           {
             "designator": "LED2",
             "name": "={Manufacturer Part}",
-            "primitiveId": "c995281cbca83e4c",
+            "primitiveId": "4966a67f4633bb73",
             "pinCount": 2,
             "pins": [
               {
@@ -1364,7 +1364,7 @@
         "importStatus": "REJECTED_BY_CLIENT",
         "importDetail": null,
         "readbackNetCount": 0,
-        "componentSectionBytes": 28050
+        "componentSectionBytes": 28049
       }
     },
     {
@@ -1373,21 +1373,21 @@
       "value": {
         "stage": "connect",
         "ok": true,
-        "pageUuid": "7acc047bb1fcb389",
+        "pageUuid": "6d8546ca515d24f0",
         "labelPlanned": 88,
         "labelCreated": 88,
         "labelFailed": [],
         "designatorCount": 30,
         "anomalies": [
           {
-            "pid": "137305eb523453bf",
+            "pid": "9b01ad1eb47d05fe",
             "pinCount": 0,
-            "page": "7acc047bb1fcb389"
+            "page": "6d8546ca515d24f0"
           },
           {
-            "pid": "dc2e21e2fea12f18",
+            "pid": "1dd211be035e300d",
             "pinCount": 0,
-            "page": "772f30e5b66e2fbc"
+            "page": "573453ef762d837c"
           }
         ],
         "netCount": 27,
@@ -1446,11 +1446,11 @@
         "violations": [],
         "anomalies": [
           {
-            "page": "7acc047bb1fcb389",
+            "page": "6d8546ca515d24f0",
             "reason": "no designator"
           },
           {
-            "page": "772f30e5b66e2fbc",
+            "page": "573453ef762d837c",
             "reason": "no designator"
           }
         ]
@@ -1463,8 +1463,8 @@
         "stage": "pcb-import",
         "ok": true,
         "boardName": "Board1",
-        "schUuid": "a50a580ecd3cc0a7",
-        "pcbUuid": "2339441dc126757f",
+        "schUuid": "113a42940fac42ff",
+        "pcbUuid": "2273733958ba475b",
         "imported": true,
         "before": {
           "comps": 0,
@@ -1609,7 +1609,7 @@
       "value": {
         "stage": "drc",
         "ok": true,
-        "checkedAt": 1798283647443,
+        "checkedAt": 1798284086560,
         "state": "failed",
         "totalCount": 87,
         "structuralErrors": [],
@@ -1723,7 +1723,7 @@
           {
             "deletedGlobalSlot": [
               {
-                "id": "668d0d53bd153250",
+                "id": "eb408b228cf29a48",
                 "box": {
                   "x0": 43.002200043862246,
                   "y0": 8.00100000816102,
@@ -1737,7 +1737,7 @@
             "createdSlots": [
               {
                 "name": "U5_PRIMARY_SECONDARY",
-                "id": "01fcbc984f6c5414",
+                "id": "0627780821e54f0c",
                 "mil": [
                   768,
                   945,
@@ -1747,7 +1747,7 @@
               },
               {
                 "name": "K1_COIL_CONTACT",
-                "id": "f8dcda0b45d5d193",
+                "id": "ebac2cc6257cc830",
                 "mil": [
                   906,
                   2133,
@@ -1774,10 +1774,10 @@
         "hvToLvMm": 11.745,
         "hvToLvViolations": 0,
         "hvBlockedBySlot": true,
-        "sameLayerMm": 0.117,
+        "sameLayerMm": 0.105,
         "drcTotal": 0,
-        "trackCount": 270,
-        "viaCount": 22
+        "trackCount": 259,
+        "viaCount": 17
       }
     },
     {
@@ -1786,7 +1786,7 @@
       "value": {
         "stage": "drc",
         "ok": true,
-        "checkedAt": 1798283773445,
+        "checkedAt": 1798284206294,
         "state": "passed",
         "totalCount": 0,
         "structuralErrors": [],
@@ -1821,13 +1821,13 @@
         "ok": true,
         "saved": "schematic.png",
         "pageCount": 2,
-        "pageUuid": "7acc047bb1fcb389"
+        "pageUuid": "6d8546ca515d24f0"
       }
     },
     {
       "stage": "format-validate",
       "ok": true,
-      "fileCount": 42,
+      "fileCount": 44,
       "files": [
         {
           "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版\\pcb\\PCB1.epcb2",
@@ -3395,7 +3395,7 @@
               "code": "COMPANION_MISSING",
               "message": "SCH_PAGE 文档段缺少 CANVAS",
               "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 0,
+              "docIndex": 3,
               "docUuid": "cade0dc04b539b43",
               "docType": "SCH_PAGE"
             },
@@ -3405,12 +3405,12 @@
               "message": "META.schematic=\"d4cca4369f5246b3\" 指向工程内另一份文档；本文件不含该文档，无法校验",
               "field": "schematic",
               "value": "d4cca4369f5246b3",
-              "docIndex": 0,
+              "docIndex": 3,
               "docUuid": "cade0dc04b539b43",
               "docType": "SCH_PAGE",
-              "recordIndex": 1,
-              "fileLine": 2,
-              "offset": 196,
+              "recordIndex": 513,
+              "fileLine": 514,
+              "offset": 165046,
               "type": "META",
               "id": "META"
             }
@@ -3451,13 +3451,64 @@
           "ok": true,
           "problems": [
             {
-              "severity": "warning",
-              "code": "COMPANION_MISSING",
-              "message": "PCB 文档段缺少 CANVAS",
-              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
-              "docIndex": 0,
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"preferenceConfig\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "preferenceConfig",
+              "docIndex": 3,
               "docUuid": "6dc8407eaed8609d",
-              "docType": "PCB"
+              "docType": "PCB",
+              "recordIndex": 198,
+              "fileLine": 199,
+              "offset": 45796,
+              "type": "PREFERENCE",
+              "id": "PREFERENCE"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 3,
+              "docUuid": "6dc8407eaed8609d",
+              "docType": "PCB",
+              "recordIndex": 203,
+              "fileLine": 204,
+              "offset": 47767,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"DRC\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 3,
+              "docUuid": "6dc8407eaed8609d",
+              "docType": "PCB",
+              "recordIndex": 204,
+              "fileLine": 205,
+              "offset": 47856,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 3,
+              "docUuid": "6dc8407eaed8609d",
+              "docType": "PCB",
+              "recordIndex": 205,
+              "fileLine": 206,
+              "offset": 47958,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
             },
             {
               "severity": "info",
@@ -3465,12 +3516,12 @@
               "message": "META.board=\"58f9eaa262571dfa\" 指向工程内另一份文档；本文件不含该文档，无法校验",
               "field": "board",
               "value": "58f9eaa262571dfa",
-              "docIndex": 0,
+              "docIndex": 3,
               "docUuid": "6dc8407eaed8609d",
               "docType": "PCB",
-              "recordIndex": 1,
-              "fileLine": 2,
-              "offset": 191,
+              "recordIndex": 66,
+              "fileLine": 67,
+              "offset": 17523,
               "type": "META",
               "id": "META"
             }
@@ -3638,6 +3689,117 @@
               "value": "a50a580ecd3cc0a7",
               "docIndex": 66,
               "docUuid": "7acc047bb1fcb389",
+              "docType": "SCH_PAGE",
+              "recordIndex": 1956,
+              "fileLine": 1957,
+              "offset": 608871,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226191948\\pcb\\PCB1.epcb2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"preferenceConfig\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "preferenceConfig",
+              "docIndex": 63,
+              "docUuid": "2273733958ba475b",
+              "docType": "PCB",
+              "recordIndex": 2033,
+              "fileLine": 2034,
+              "offset": 571757,
+              "type": "PREFERENCE",
+              "id": "PREFERENCE"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 63,
+              "docUuid": "2273733958ba475b",
+              "docType": "PCB",
+              "recordIndex": 2038,
+              "fileLine": 2039,
+              "offset": 573733,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"DRC\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 63,
+              "docUuid": "2273733958ba475b",
+              "docType": "PCB",
+              "recordIndex": 2039,
+              "fileLine": 2040,
+              "offset": 573823,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PROHIBITEDREGION\",0]"
+            },
+            {
+              "severity": "error",
+              "code": "SCHEMA_REQUIRED",
+              "message": "缺少必填字段 \"display\"",
+              "expected": "该字段必填（类型里没有 ? 或 | undefined）",
+              "field": "display",
+              "docIndex": 63,
+              "docUuid": "2273733958ba475b",
+              "docType": "PCB",
+              "recordIndex": 2040,
+              "fileLine": 2041,
+              "offset": 573926,
+              "type": "PRIMITIVE",
+              "id": "[\"PRIMITIVE\",\"PARTITION\",0]"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.board=\"c1e6fa06341d126f\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "board",
+              "value": "c1e6fa06341d126f",
+              "docIndex": 63,
+              "docUuid": "2273733958ba475b",
+              "docType": "PCB",
+              "recordIndex": 1901,
+              "fileLine": 1902,
+              "offset": 543353,
+              "type": "META",
+              "id": "META"
+            }
+          ]
+        },
+        {
+          "file": "D:\\lceda-pro\\projects\\WiFi远程控制灯开关设置_SMT版 20261226191948\\sch\\Schematic1\\P1.esch2",
+          "ok": true,
+          "problems": [
+            {
+              "severity": "warning",
+              "code": "COMPANION_MISSING",
+              "message": "SCH_PAGE 文档段缺少 CANVAS",
+              "hint": "生成的格式应包含 DOCHEAD → CANVAS → 其他图元；缺 CANVAS 时编辑器使用缺省画布配置。",
+              "docIndex": 66,
+              "docUuid": "6d8546ca515d24f0",
+              "docType": "SCH_PAGE"
+            },
+            {
+              "severity": "info",
+              "code": "REF_UNVERIFIABLE",
+              "message": "META.schematic=\"113a42940fac42ff\" 指向工程内另一份文档；本文件不含该文档，无法校验",
+              "field": "schematic",
+              "value": "113a42940fac42ff",
+              "docIndex": 66,
+              "docUuid": "6d8546ca515d24f0",
               "docType": "SCH_PAGE",
               "recordIndex": 1956,
               "fileLine": 1957,
@@ -4076,25 +4238,25 @@
         {
           "metric": "file:gerber.zip",
           "expected": ">0 bytes",
-          "actual": "61608 bytes",
+          "actual": "61199 bytes",
           "pass": true
         },
         {
           "metric": "file:pick-and-place.xlsx",
           "expected": ">0 bytes",
-          "actual": "10169 bytes",
+          "actual": "10176 bytes",
           "pass": true
         },
         {
           "metric": "file:bom.xlsx",
           "expected": ">0 bytes",
-          "actual": "8736 bytes",
+          "actual": "8740 bytes",
           "pass": true
         },
         {
           "metric": "file:netlist.net",
           "expected": ">0 bytes",
-          "actual": "35495 bytes",
+          "actual": "35491 bytes",
           "pass": true
         }
       ]
@@ -4112,10 +4274,10 @@
         "hvToLvMm": 11.745,
         "hvToLvViolations": 0,
         "hvBlockedBySlot": true,
-        "sameLayerMm": 0.117,
+        "sameLayerMm": 0.105,
         "drcTotal": 0,
-        "trackCount": 270,
-        "viaCount": 22
+        "trackCount": 259,
+        "viaCount": 17
       }
     ],
     "chosen": 1
@@ -4238,27 +4400,27 @@
     {
       "metric": "file:gerber.zip",
       "expected": ">0 bytes",
-      "actual": "61608 bytes",
+      "actual": "61199 bytes",
       "pass": true
     },
     {
       "metric": "file:pick-and-place.xlsx",
       "expected": ">0 bytes",
-      "actual": "10169 bytes",
+      "actual": "10176 bytes",
       "pass": true
     },
     {
       "metric": "file:bom.xlsx",
       "expected": ">0 bytes",
-      "actual": "8736 bytes",
+      "actual": "8740 bytes",
       "pass": true
     },
     {
       "metric": "file:netlist.net",
       "expected": ">0 bytes",
-      "actual": "35495 bytes",
+      "actual": "35491 bytes",
       "pass": true
     }
   ],
-  "endedAt": "2026-12-26 19:17:31"
+  "endedAt": "2026-12-26 19:24:29"
 }
