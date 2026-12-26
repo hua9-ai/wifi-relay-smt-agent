@@ -14,7 +14,7 @@ param(
   [string]$RepoRoot = (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)),
   [string]$CaseId   = '',
   [switch]$Route,
-  [int]$Attempts = 3,
+  [int]$Attempts = 4,
   [switch]$KeepSession,
   [switch]$Headless
 )
@@ -170,10 +170,14 @@ try {
       $t.viaCount = [int]$auditRes.viaCount
       $routeTries += $t
       Log ("round " + $i + " audit: verdict=" + $t.verdict + " ratline=" + $t.ratline + " slotCross=" + $t.slotCrossing + " antenna=" + $t.antennaHits + " hvToLv=" + [string]$t.hvToLvMm + "(viol " + $t.hvToLvViolations + ") sameLayer=" + [string]$t.sameLayerMm + " drc=" + $t.drcTotal + " tracks=" + $t.trackCount + " vias=" + $t.viaCount)
-      if ($t.verdict -eq 'PASS' -and $t.ratline -eq 0) { $chosen = $i; Log "round $i 达标，停止重布"; break }
+      if ($t.verdict -eq 'PASS' -and $t.ratline -eq 0 -and $t.slotCrossing -eq 0 -and $t.antennaHits -eq 0 -and $t.hvToLvViolations -eq 0 -and $t.drcTotal -eq 0) {
+        $chosen = $i; Log "round $i 达标（含原生 DRC=0），停止重布"; break
+      }
+      Log "round $i 未达标（drc=$($t.drcTotal)），继续下一轮"
     }
     if ($chosen -eq 0) {
-      $chosen = (($routeTries | Sort-Object verdict, ratline, hvToLvViolations | Select-Object -First 1).attempt)
+      $chosen = (($routeTries | Sort-Object drcTotal, ratline, hvToLvViolations | Select-Object -First 1).attempt)
+      Log "多轮均未做到 DRC=0，退化择优：选 round $chosen（drc=$(($routeTries | Where-Object { $_.attempt -eq $chosen }).drcTotal)）"
     }
     $bestAudit = $audits[[int]$chosen]
     $report.routing = [ordered]@{ attempts = $routeTries; chosen = $chosen }

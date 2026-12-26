@@ -7,8 +7,8 @@
   "hvToLvMm": 11.745,
   "hvToLvViolations": 0,
   "hvBlockedBySlot": true,
-  "sameLayerMm": 0.106,
+  "sameLayerMm": 0.117,
   "drcTotal": 0,
-  "trackCount": 273,
-  "viaCount": 25
+  "trackCount": 270,
+  "viaCount": 22
 }

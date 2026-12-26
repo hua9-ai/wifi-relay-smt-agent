@@ -3,8 +3,8 @@
   "ok": true,
   "unit": "mm",
   "docReadyFlag": true,
-  "trackCount": 273,
-  "viaCount": 25,
+  "trackCount": 270,
+  "viaCount": 22,
   "boardBoxMm": {
     "x0": 0,
     "y0": 0,
@@ -18,7 +18,7 @@
       "y0": 24,
       "x1": 22.5,
       "y1": 40.01,
-      "id": "f1d8544a176f9a75"
+      "id": "01fcbc984f6c5414"
     },
     {
       "name": "SLOT1",
@@ -26,7 +26,7 @@
       "y0": 54.18,
       "x1": 41,
       "y1": 55.78,
-      "id": "54730cac165fd4ea"
+      "id": "f8dcda0b45d5d193"
     }
   ],
   "isoSlot": {
@@ -37,7 +37,7 @@
         "y0": 24,
         "x1": 22.5,
         "y1": 40.01,
-        "id": "f1d8544a176f9a75"
+        "id": "01fcbc984f6c5414"
       },
       {
         "name": "SLOT1",
@@ -45,7 +45,7 @@
         "y0": 54.18,
         "x1": 41,
         "y1": 55.78,
-        "id": "54730cac165fd4ea"
+        "id": "f8dcda0b45d5d193"
       }
     ],
     "crossingTracks": 0,
@@ -62,11 +62,11 @@
     "internalTargetMm": 3,
     "pair": {
       "a": {
-        "id": "c01f3aa646cc58fd",
+        "id": "58ed5eb6239d1dbd",
         "net": "LAMP_L"
       },
       "b": {
-        "id": "1e26b52e1d2a57d5",
+        "id": "ee5d2275be4fd1e7",
         "net": "COIL_L"
       }
     },
@@ -76,18 +76,18 @@
     "shortOfInternalTarget": 0
   },
   "sameLayerMin": {
-    "minClearanceMm": 0.106,
+    "minClearanceMm": 0.117,
     "pair": {
-      "d": 0.10646721038105228,
+      "d": 0.1170937027008383,
       "a": {
-        "id": "378a40454c27e6dd",
-        "net": "USB_DN"
+        "id": "3eb77a940aaceae7",
+        "net": "GND_S"
       },
       "b": {
-        "id": "47b304b0f3f937b3",
-        "net": "USB_DP"
+        "id": "c3bacb03de5a2b6d",
+        "net": "V5_ISO"
       },
-      "layer": 2
+      "layer": 1
     }
   },
   "ratline": {
@@ -99,7 +99,7 @@
     "state": "passed",
     "totalCount": 0,
     "failedItems": 0,
-    "checkedAt": 1798282348680,
+    "checkedAt": 1798283771187,
     "staleRefCount": 0,
     "groups": [
       {
