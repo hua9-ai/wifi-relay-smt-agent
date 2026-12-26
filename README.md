@@ -110,7 +110,11 @@ flowchart TD
    https://github.com/hua9-ai/wifi-relay-smt-agent/blob/main/outputs/demo/D3-demo-board-cameo-20261226.mp4
    「整板长什么样」的小窗特写：100×70mm 板框、K1 继电器 / J2·J3 端子 / U5 隔离电源（含两条局部铣槽）/ ESP-12F 天线净空区 / CH340 与 Type-C、红蓝双面走线一次全框（1520×720，4.2 fps 实录）。
 
-三支都由现场驱动、4.2 fps 抓帧后原速合成，非剪辑拼接。第 1 支是**单条实录**：`pwsh -NoProfile -File .\scripts\demo_full_onetake.ps1 -Compose`（全屏连续抓帧，控制台跑完 7 段后把本次工程的 EDA 窗口最大化并按「适应全部」，持 12 秒，1763 帧一条时间线，含片尾板面）；分段版重录命令 `pwsh -NoProfile -File .\scripts\demo_full.ps1`（route B 全链，含真跑布线约 6 分钟）+ `pwsh -NoProfile -File .\scripts\board_cameo.ps1 -Session <sessionId> -CaptureFrames D:\demo-frames-cameo -HoldSec 12`。旧两支 route A 口径视频（`D3-demo-full-20261225.mp4`、`D3-demo-case01-routing-20261225.mp4`）已删除，口径改为「布线后 DRC 总数 0」。
+4. **教程版（教育式教学剪接版，7 分 05 秒，1920×1200 @30fps）** —— `outputs/demo/D3-tutorial-20261226.mp4`
+   https://github.com/hua9-ai/wifi-relay-smt-agent/blob/main/outputs/demo/D3-tutorial-20261226.mp4
+   把第 1 支的同一批原始帧（`D:\demo-frames-full` 1763 帧，同一轮 one-take）重剪成带教学结构的版本：7 张章节卡（每章目标 + 该章要看懂的判据）+ 按段贴的字幕（念白取自 [`docs/录像脚本.md`](docs/录像脚本.md)）+ 片头片尾判据速查卡；正片画面除「第 4 章中段布线日志」按 **2×** 播放并在画面右上角常驻「2× 加速 ｜ 原始日志滚动约 3 分 06 秒」角标外，其余全部原速、逐段连续不剪碎。切分表与合规说明见 [`docs/tutorial-cut.md`](docs/tutorial-cut.md)，可复现命令 `pwsh -NoProfile -File .\scripts\make_tutorial.ps1`。**这支是教学剪接版，评审核验用的「未剪」原件仍是上面第 1 支。**
+
+三支实录都由现场驱动、4.2 fps 抓帧后原速合成，非剪辑拼接。第 1 支是**单条实录**：`pwsh -NoProfile -File .\scripts\demo_full_onetake.ps1 -Compose`（全屏连续抓帧，控制台跑完 7 段后把本次工程的 EDA 窗口最大化并按「适应全部」，持 12 秒，1763 帧一条时间线，含片尾板面）；分段版重录命令 `pwsh -NoProfile -File .\scripts\demo_full.ps1`（route B 全链，含真跑布线约 6 分钟）+ `pwsh -NoProfile -File .\scripts\board_cameo.ps1 -Session <sessionId> -CaptureFrames D:\demo-frames-cameo -HoldSec 12`。旧两支 route A 口径视频（`D3-demo-full-20261225.mp4`、`D3-demo-case01-routing-20261225.mp4`）已删除，口径改为「布线后 DRC 总数 0」。
 ## 五、赛事时间节点
 
 | 节点 | 日期 | 状态 |
