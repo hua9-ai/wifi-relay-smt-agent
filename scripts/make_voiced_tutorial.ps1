@@ -1,28 +1,49 @@
 # make_voiced_tutorial.ps1 — 给教程版配口播音轨（9 段旁白，落在 7 张章节卡各自的起点）
-# 前置：outputs\demo\D3-tutorial-20261226.mp4（7:05 教学版）+ D:\eda-diag\voice\v01..v09.bin（text_to_audio_plus 生成的中文旁白）
-# 输出：outputs\demo\D3-tutorial-voiced-20261227.mp4（视频流直接 copy，加 AAC 128k 音轨）
-# 对齐策略：每段旁白从对应章节起点开始，按该章节槽位长度补静音/裁尾；旁白过长则 atempo 微压缩（上限 1.35）保证不跨段叠音
+# 用法：pwsh -NoProfile -File .\scripts\make_voiced_tutorial.ps1               # 套在 7:05 主版（第 4 章 2×）
+#       pwsh -NoProfile -File .\scripts\make_voiced_tutorial.ps1 -FullSpeed    # 套在 8:38 全原速版（第 4 章原速，换用 v05fs 旁白）
+# 前置：video 已存在；D:\eda-diag\voice\v01..v09.bin（+ 全原速版额外的 v05fs.bin），均由 text_to_audio_plus 生成
+# 输出：视频流直接 copy，只加 AAC 128k 音轨
+# 对齐策略：每段旁白从对应章节起点开始，槽位内补静音；旁白过长则 atempo 微压缩（上限 1.35）保证不跨段叠音
+
+param([switch]$FullSpeed)
 
 $ErrorActionPreference = 'Stop'
 $ff = 'D:\geshigongchang\FormatFactory\ffmpeg.exe'
 $voiceDir = 'D:\eda-diag\voice'
-$wk = 'D:\eda-diag\voice\pad'
-$video = 'D:\wifi-relay-smt-agent\outputs\demo\D3-tutorial-20261226.mp4'
-$out = 'D:\wifi-relay-smt-agent\outputs\demo\D3-tutorial-voiced-20261227.mp4'
+$wk = if ($FullSpeed) { 'D:\eda-diag\voice\pad-fullspeed' } else { 'D:\eda-diag\voice\pad' }
+$video = Join-Path 'D:\wifi-relay-smt-agent\outputs\demo' $(if ($FullSpeed) { 'D3-tutorial-fullspeed-20261227.mp4' } else { 'D3-tutorial-20261226.mp4' })
+$out = Join-Path 'D:\wifi-relay-smt-agent\outputs\demo' $(if ($FullSpeed) { 'D3-tutorial-fullspeed-voiced-20261227.mp4' } else { 'D3-tutorial-voiced-20261227.mp4' })
 $lead = 0.30   # 每段旁白起播前的留白（秒）
 
-# 槽位 = 7:05 教学版时间轴上各章起点与长度（取自 outputs\demo\D3-tutorial-manifest.json）
-$slots = @(
-  @{ c='v01'; start=0.00;   dur=15.00 },  # 片头卡
-  @{ c='v02'; start=15.00;  dur=27.13 },  # 第 1 章（卡 10 + 片段 17.13）
-  @{ c='v03'; start=42.13;  dur=39.03 },  # 第 2 章（10 + 29.03）
-  @{ c='v04'; start=81.16;  dur=28.56 },  # 第 3 章（10 + 18.56）
-  @{ c='v05'; start=109.72; dur=139.45 }, # 第 4 章（10 + 21.89 + 92.81 + 14.75）
-  @{ c='v06'; start=249.17; dur=54.74 },  # 第 5 章（10 + 44.74）
-  @{ c='v07'; start=303.91; dur=48.08 },  # 第 6 章（10 + 38.08）
-  @{ c='v08'; start=351.99; dur=58.31 },  # 第 7 章（10 + 31.65 + 16.66）
-  @{ c='v09'; start=410.30; dur=15.00 }   # 片尾卡
-)
+# 槽位 = 各章在时间轴上的起点与长度（教学版取自 D3-tutorial-manifest.json；
+# 全原速版仅第 4 章变长：10 + 21.89 + 185.63 + 14.75 = 232.27）
+if ($FullSpeed) {
+  $slots = @(
+    @{ c='v01';   start=0.00;   dur=15.00 },
+    @{ c='v02';   start=15.00;  dur=27.13 },
+    @{ c='v03';   start=42.13;  dur=39.03 },
+    @{ c='v04';   start=81.16;  dur=28.56 },
+    @{ c='v05fs'; start=109.72; dur=130.28 },
+    @{ c='v05m';  start=240.00; dur=101.99 },
+    @{ c='v06';   start=341.99; dur=54.74 },
+    @{ c='v07';   start=396.73; dur=48.08 },
+    @{ c='v08';   start=444.81; dur=58.31 },
+    @{ c='v09';   start=503.12; dur=15.00 }
+  )
+} else {
+  $slots = @(
+    @{ c='v01'; start=0.00;   dur=15.00 },  # 片头卡
+    @{ c='v02'; start=15.00;  dur=27.13 },  # 第 1 章（卡 10 + 片段 17.13）
+    @{ c='v03'; start=42.13;  dur=39.03 },  # 第 2 章（10 + 29.03）
+    @{ c='v04'; start=81.16;  dur=28.56 },  # 第 3 章（10 + 18.56）
+    @{ c='v05'; start=109.72; dur=65.28 },  # 第 4 章前半（卡 10 + 起跑 21.89 + 上段 33.39）
+    @{ c='v05m'; start=175.00; dur=74.17 }, # 第 4 章中途提示（补上长时间静默）
+    @{ c='v06'; start=249.17; dur=54.74 },  # 第 5 章（10 + 44.74）
+    @{ c='v07'; start=303.91; dur=48.08 },  # 第 6 章（10 + 38.08）
+    @{ c='v08'; start=351.99; dur=58.31 },  # 第 7 章（10 + 31.65 + 16.66）
+    @{ c='v09'; start=410.30; dur=15.00 }   # 片尾卡
+  )
+}
 
 New-Item -ItemType Directory -Force -Path $wk | Out-Null
 $durOf = {
@@ -45,7 +66,7 @@ foreach ($s in $slots) {
   $af = "aresample=44100,atempo=$tempo,adelay=$([int]($lead * 1000))|$([int]($lead * 1000)),apad,atrim=0:$($s.dur),asetpts=N/SR/TB"
   & $ff -y -i $src -af $af -ar 44100 -ac 2 $outWav 2>&1 | Out-Null
   $pads += "file '$outWav'"
-  "slot {0}: src {1:N2}s -> tempo {2:N2} / 槽位 {3:N2}s" -f $s.c, $d, $tempo, $s.dur
+  "slot {0}: src {1:N2}s -> tempo {2:N2} / 槽位 {3:N2}s @ {4:N2}s" -f $s.c, $d, $tempo, $s.dur, $s.start
 }
 
 $listPath = Join-Path $wk 'audio_list.txt'
@@ -53,6 +74,6 @@ $listPath = Join-Path $wk 'audio_list.txt'
 $fullWav = Join-Path $wk 'narration_full.wav'
 & $ff -y -f concat -safe 0 -i $listPath -c copy $fullWav 2>&1 | Out-Null
 
-& $ff -y -i $video -i $fullWav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 128k -ar 44100 -shortest -movflags +faststart $out 2>&1 | Select-Object -Last 3 | Out-String
+& $ff -y -i $video -i $fullWav -map 0:v -map 1:a -c:v copy -c:a aac -b:a 128k -ar 44100 -shortest -movflags +faststart $out 2>&1 | Select-Object -Last 2 | Out-String
 "OUT: $out"
 & $ff -i $out 2>&1 | Select-String -Pattern 'Duration|Stream' | Out-String

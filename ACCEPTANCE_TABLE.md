@@ -83,7 +83,8 @@
 
 | 2026-12-26 | **D3 教程版（教学剪接）落地**：新增 `scripts/make_tutorial.ps1`，把同一批 1763 帧原帧重剪为 `outputs/demo/D3-tutorial-20261226.mp4`（7:05 / 1920×1200 / 30 fps / 35,227,136 B）：7 张章节卡 + 按段字幕（念白取自 `docs/录像脚本.md`）+ 片头片尾判据卡；18 个片段里仅第 4 章中段布线日志按 2× 播放且画面常驻「2× 加速 ｜ 原始日志滚动约 3 分 06 秒」角标，其余 1× 连续不剪碎；切分表与合规对照见 `docs/tutorial-cut.md`，机读清单 `outputs/demo/D3-tutorial-manifest.json`。评审核验用的未剪原件仍是 6:58 单条实录，未改动 |
 
-| 2026-12-27 | **教程版两个变体落地**：`make_tutorial.ps1 -FullSpeed` 出 `D3-tutorial-fullspeed-20261227.mp4`（**8:38.17** / 1920×1200 / 30 fps / 41,232,558 B，全片零加速、第 4 章日志按 3:06 原样、无「2×」角标）；`make_voiced_tutorial.ps1` 出 `D3-tutorial-voiced-20261227.mp4`（**7:05.30** / 视频流 copy + AAC 128k，9 段 `text_to_audio_plus` 中文旁白按章节起播、槽位内补静音，v01 因超槽 0.72s 做 atempo 1.08，其余原速）。两者画面帧、章节卡、字幕与 7:05 主版完全一致，仅差速度与音轨 |
+| 2026-12-27 | **教程版两个变体落地**：`make_tutorial.ps1 -FullSpeed` 出 `D3-tutorial-fullspeed-20261227.mp4`（**8:38.17** / 1920×1200 / 30 fps / 41,232,558 B，全片零加速、第 4 章日志按 3:06 原样、无「2×」角标）；`make_voiced_tutorial.ps1` 出 `D3-tutorial-voiced-20261227.mp4`（**7:05.30** / 视频流 copy + AAC 128k，9 段 `text_to_audio_plus` 中文旁白按章节起播、槽位内补静音，v01 因超槽 0.72s 做 atempo 1.08，其余原速） |
+| 2026-12-27 | **全原速口播版落地**：`make_voiced_tutorial.ps1 -FullSpeed` 出 `D3-tutorial-fullspeed-voiced-20261227.mp4`（**8:38.12** / 视频流 copy + AAC 128k / 42.4 MB）；第 4 章槽位 109.72→341.99s 拆成 `v05fs`（130.28s，文案改为「这里不加速，按原速播放」）+ `v05m`（240.00s 起，101.99s）补中途静默；同轮把 7:05 口播版也重出一遍（同样加 `v05m`，槽位 175.00s）。逐段起播/槽位/atempo 见 `docs/tutorial-cut.md` 第五节对齐表 |
 
 ## 六、三案例对照（2026-12-24 实测）
 

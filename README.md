@@ -98,7 +98,7 @@ flowchart TD
 
 视频文件名建议 `docs/demo-2027xxxx.mp4`，发布到 B 站/YouTube 后把链接补到本节末尾的“演示视频链接”处。
 
-**教程版的两个变体（2026-12-27）**：`outputs/demo/D3-tutorial-fullspeed-20261227.mp4`（**8:38 全原速**，零加速、无 2× 角标，`pwsh -NoProfile -File .\scripts\make_tutorial.ps1 -FullSpeed`）与 `outputs/demo/D3-tutorial-voiced-20261227.mp4`（**7:05 + 中文口播音轨**，9 段旁白按章节起点贴，`pwsh -NoProfile -File .\scripts\make_voiced_tutorial.ps1`）。三者画面帧与字幕完全一致，只差速度与音轨，说明见 `docs/tutorial-cut.md` 第五节。
+**教程版的四个变体（2026-12-27）**：`D3-tutorial-fullspeed-20261227.mp4`（**8:38 全原速**，零加速、无 2× 角标，`make_tutorial.ps1 -FullSpeed`）、`D3-tutorial-voiced-20261227.mp4`（**7:05 + 中文口播**，`make_voiced_tutorial.ps1`）、`D3-tutorial-fullspeed-voiced-20261227.mp4`（**8:38 + 中文口播**，`make_voiced_tutorial.ps1 -FullSpeed`，第 4 章旁白文案换成"原速播放"并加中途提示）。全部在 `outputs/demo/` 下；四者画面帧与字幕完全一致，只差速度与音轨，说明与旁白对齐表见 `docs/tutorial-cut.md` 第五节。
 
 **演示视频链接**（2026-12-26 重录，route B 口径，三支）：
 
