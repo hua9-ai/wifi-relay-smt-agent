@@ -50,7 +50,7 @@ PCB 从原理图导入时只落了封装，**118 个焊盘全部 net 为空**。
 
 实测（R1 挪位 + COMPLETION 重布后）：`ratline=0`、`slotCrossing=0`、`antennaHits=0`，`DRC` 只剩 1 条 Netlist Error。
 
-> **2026-12-26 补充：那条 Netlist Error 是 route A 的结构性产物，已可消除。** 根因是 route A 的「游离原理图 + 游离 PCB」不在同一个 Board，`pcb_Document.importChanges` 拿不到源原理图，PCB 器件只能由 API 直落，EDA 便一直报 `Import Changes`。新路线 `cases/case01-wifi-relay-smt/run-linked.ps1`（`dmt_Board.createBoard()` 建成对文档 → `importChanges(schUuid, true)`）实测 `drc.structuralErrors=0`。代价是 route B 跑出来是未布线的板，要拿到同等完成度需在本节流程上重跑布线；v3 成品板暂保留 route A 与那 1 条结构性差异。
+> **2026-12-26 补充：那条 Netlist Error 是 route A 的结构性产物，已消除。** 根因是 route A 的「游离原理图 + 游离 PCB」不在同一个 Board，`pcb_Document.importChanges` 拿不到源原理图，PCB 器件只能由 API 直落，EDA 便一直报 `Import Changes`。新路线（`cases/case01-wifi-relay-smt/run-linked.ps1 -Route`）用 `dmt_Board.createBoard()` 建成对文档 → `importChanges(schUuid, true)` 导入真实网表 → 走本节同样的 A6 开槽 + COMPLETION 布线 + 独立审计，一次到位：`ratline=0`、`slotCrossing=0`、`antennaHits=0`、`hvToLv=11.745mm`（LAMP_L↔COIL_L 由 SLOT1 隔断）、`sameLayerMin=0.106mm`（USB_DP↔USB_DN）、`tracks=273`/`vias=25`，**布线后 DRC 总数 0**（八类分组计数全 0）。证据 `outputs/case01-wifi-relay-smt-linked-routed/routing/audit-route-b.json`。
 
 ## 5. 挂网后才暴露的两个真问题
 

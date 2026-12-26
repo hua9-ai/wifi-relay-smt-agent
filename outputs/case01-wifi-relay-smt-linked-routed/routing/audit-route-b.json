@@ -1,0 +1,141 @@
+{
+  "stage": "route-audit",
+  "ok": true,
+  "unit": "mm",
+  "docReadyFlag": true,
+  "trackCount": 273,
+  "viaCount": 25,
+  "boardBoxMm": {
+    "x0": 0,
+    "y0": 0,
+    "x1": 100,
+    "y1": 70
+  },
+  "slotsMm": [
+    {
+      "name": "SLOT0",
+      "x0": 19.51,
+      "y0": 24,
+      "x1": 22.5,
+      "y1": 40.01,
+      "id": "f1d8544a176f9a75"
+    },
+    {
+      "name": "SLOT1",
+      "x0": 23.01,
+      "y0": 54.18,
+      "x1": 41,
+      "y1": 55.78,
+      "id": "54730cac165fd4ea"
+    }
+  ],
+  "isoSlot": {
+    "slots": [
+      {
+        "name": "SLOT0",
+        "x0": 19.51,
+        "y0": 24,
+        "x1": 22.5,
+        "y1": 40.01,
+        "id": "f1d8544a176f9a75"
+      },
+      {
+        "name": "SLOT1",
+        "x0": 23.01,
+        "y0": 54.18,
+        "x1": 41,
+        "y1": 55.78,
+        "id": "54730cac165fd4ea"
+      }
+    ],
+    "crossingTracks": 0,
+    "crossing": []
+  },
+  "antennaKeepout": {
+    "xFrom": 94,
+    "hits": 0,
+    "sample": []
+  },
+  "hvToLv": {
+    "minClearanceMm": 11.745,
+    "requiredMm": 2.5,
+    "internalTargetMm": 3,
+    "pair": {
+      "a": {
+        "id": "c01f3aa646cc58fd",
+        "net": "LAMP_L"
+      },
+      "b": {
+        "id": "1e26b52e1d2a57d5",
+        "net": "COIL_L"
+      }
+    },
+    "separatedBySlot": "SLOT1",
+    "blocked": true,
+    "violations": 0,
+    "shortOfInternalTarget": 0
+  },
+  "sameLayerMin": {
+    "minClearanceMm": 0.106,
+    "pair": {
+      "d": 0.10646721038105228,
+      "a": {
+        "id": "378a40454c27e6dd",
+        "net": "USB_DN"
+      },
+      "b": {
+        "id": "47b304b0f3f937b3",
+        "net": "USB_DP"
+      },
+      "layer": 2
+    }
+  },
+  "ratline": {
+    "total": 0,
+    "byNet": {},
+    "sample": []
+  },
+  "drc": {
+    "state": "passed",
+    "totalCount": 0,
+    "failedItems": 0,
+    "checkedAt": 1798282348680,
+    "staleRefCount": 0,
+    "groups": [
+      {
+        "name": "Clearance Error",
+        "count": 0
+      },
+      {
+        "name": "Clearance Error in the same footprint",
+        "count": 0
+      },
+      {
+        "name": "Physical Error",
+        "count": 0
+      },
+      {
+        "name": "Differential Pair Error",
+        "count": 0
+      },
+      {
+        "name": "Connection Error",
+        "count": 0
+      },
+      {
+        "name": "Netlist Error",
+        "count": 0
+      },
+      {
+        "name": "Panel Interference",
+        "count": 0
+      },
+      {
+        "name": "Creepage Error",
+        "count": 0
+      }
+    ],
+    "sample": []
+  },
+  "verdict": "PASS"
+}

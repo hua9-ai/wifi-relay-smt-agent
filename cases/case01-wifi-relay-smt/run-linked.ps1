@@ -6,13 +6,18 @@
     · 06b_pcb_import.js 用 pcb_Document.importChanges(原理图UUID, force) 让 EDA 自己把 30 颗器件与 27 条网络导入 PCB
     · 07b_pcb_place_imported.js 只 modify 坐标（不重建器件），保留与原理图的关联
   预期收益：PCB 侧不再出现 “Import Changes / Netlist Error” 结构性差异，网表来自原理图而不是手工写焊盘。
-  用法：pwsh -File .\cases\case01-wifi-relay-smt\run-linked.ps1 [-Headless]
+  用法：pwsh -File .\cases\case01-wifi-relay-smt\run-linked.ps1 [-Route] [-Attempts 3] [-Headless]
+        -Route 追加布线段（39 A6 隔离模型 → 35 清布线 → 34 COMPLETION 自动布线 → 36 独立几何自检，最多 -Attempts 轮择优），
+        并把产物落到 outputs\case01-wifi-relay-smt-linked-routed\，与未布线的 route B 证据分开存放。
 #>
 param(
   [string]$RepoRoot = (Split-Path -Parent (Split-Path -Parent $PSScriptRoot)),
-  [string]$CaseId   = 'case01-wifi-relay-smt-linked',
+  [string]$CaseId   = '',
+  [switch]$Route,
+  [int]$Attempts = 3,
   [switch]$Headless
 )
+if (-not $CaseId) { $CaseId = if ($Route) { 'case01-wifi-relay-smt-linked-routed' } else { 'case01-wifi-relay-smt-linked' } }
 
 $ErrorActionPreference = 'Stop'
 $stamp  = Get-Date -Format 'yyyyMMdd_HHmmss'
@@ -69,7 +74,7 @@ try {
                  project_label = 'wifi-relay-smt-case01-linked'; strict = $true } | ConvertTo-Json -Depth 5 -Compress
   $stages = @('00b_bootstrap_board.js','01_place.js','03_place_passives.js','02_pinmap.js','04_netlist.js','05_connect.js',
               '13_lock_check.js','06b_pcb_import.js','07b_pcb_place_imported.js','38_nudge_component.js',
-              '08_pcb_outline.js','09_drc.js','10_geom_check.js','11_export.js','12_sch_png.js')
+              '08_pcb_outline.js','09_drc.js','10_geom_check.js')
   $pinmap = $null; $netlist = $null; $connect = $null; $drc = $null; $geom = $null
   foreach ($s in $stages) {
     $codeFile = Join-Path $RepoRoot ('skill\agent\' + $s)
@@ -122,6 +127,77 @@ try {
       }
     }
   }
+
+  function Invoke-Stage([string]$name, [string]$stageArgs, [int]$timeoutMs = 180000) {
+    $codeFile = Join-Path $RepoRoot ('skill\agent\' + $name)
+    if (-not (Test-Path -LiteralPath $codeFile)) { throw "缺少脚本: $codeFile" }
+    $r = Run-Lceda @('invoke', '--session', "$sid", '--code-file', $codeFile, '--timeout', "$timeoutMs", '--args', $stageArgs)
+    if ($r.ok -ne $true) { throw "stage $name 失败: $($r.json.error.message)" }
+    return $r.json.value
+  }
+
+  # 可选：布线段（route B 的板是未布线的，要拿到与 v3 同等完成度必须走这一段）
+  if ($Route) {
+    # A6 隔离模型：删全局隔离带 → U5 一次侧/二次侧槽 + K1 线圈/触点槽，并把 K1 焊盘缩到 80mil
+    $iso = Invoke-Stage '39_fix_isolation_model.js' '{"padShrinkMil":80}'
+    $report.steps += [ordered]@{ stage = '39_fix_isolation_model.js'; ok = $true; value = $iso }
+    Log ("isolation-model: polylineCount={0} slots={1} deleted={2}" -f $iso.polylineCount, @($iso.steps[2].createdSlots).Count, @($iso.steps[1].deletedGlobalSlot).Count)
+
+    $routeTries = @()
+    $audits = @{}
+    $chosen = 0
+    for ($i = 1; $i -le $Attempts; $i++) {
+      Log "round $i 开始：清布线"
+      $clear = Invoke-Stage '35_pcb_keepout.js' '{"clearRouting":true}'
+      Log ("round " + $i + " clear: " + ($clear.afterClear | ConvertTo-Json -Compress))
+      $routeRes = Invoke-Stage '34_auto_route.js' '{"pollSec":5,"maxWaitSec":600,"save":true,"optimization":"COMPLETION"}'
+      Log ("round " + $i + " route: state=" + [string]$routeRes.status.state + " waited=" + [string]$routeRes.waitedSec + "s nets=" + [string]$routeRes.netsWithLength + "/" + [string]$routeRes.netsTotal)
+      $auditRes = Invoke-Stage '36_route_audit.js' '{}'
+      $audits[$i] = $auditRes
+      $t = [ordered]@{}
+      $t.attempt = $i
+      $t.verdict = [string]$auditRes.verdict
+      $t.ratline = [int]$auditRes.ratline.total
+      $t.slotCrossing = [int]$auditRes.isoSlot.crossingTracks
+      $t.antennaHits = [int]$auditRes.antennaKeepout.hits
+      $t.hvToLvMm = $auditRes.hvToLv.minClearanceMm
+      $t.hvToLvViolations = [int]$auditRes.hvToLv.violations
+      $t.hvBlockedBySlot = [bool]$auditRes.hvToLv.blocked
+      $t.sameLayerMm = $auditRes.sameLayerMin.minClearanceMm
+      $t.drcTotal = [int]$auditRes.drc.totalCount
+      $t.trackCount = [int]$auditRes.trackCount
+      $t.viaCount = [int]$auditRes.viaCount
+      $routeTries += $t
+      Log ("round " + $i + " audit: verdict=" + $t.verdict + " ratline=" + $t.ratline + " slotCross=" + $t.slotCrossing + " antenna=" + $t.antennaHits + " hvToLv=" + [string]$t.hvToLvMm + "(viol " + $t.hvToLvViolations + ") sameLayer=" + [string]$t.sameLayerMm + " drc=" + $t.drcTotal + " tracks=" + $t.trackCount + " vias=" + $t.viaCount)
+      if ($t.verdict -eq 'PASS' -and $t.ratline -eq 0) { $chosen = $i; Log "round $i 达标，停止重布"; break }
+    }
+    if ($chosen -eq 0) {
+      $chosen = (($routeTries | Sort-Object verdict, ratline, hvToLvViolations | Select-Object -First 1).attempt)
+    }
+    $bestAudit = $audits[[int]$chosen]
+    $report.routing = [ordered]@{ attempts = $routeTries; chosen = $chosen }
+    New-Item -ItemType Directory -Force -Path (Join-Path $OutDir 'routing') | Out-Null
+    $bestAudit | ConvertTo-Json -Depth 12 | Set-Content -LiteralPath (Join-Path $OutDir 'routing\audit-route-b.json') -Encoding utf8
+    $routeTries | ConvertTo-Json -Depth 6 | Set-Content -LiteralPath (Join-Path $OutDir 'routing\best-of-attempts-route-b.json') -Encoding utf8
+    $chosenTry = $routeTries | Where-Object { $_.attempt -eq $chosen } | Select-Object -First 1
+    $report.steps += [ordered]@{ stage = '36_route_audit.js'; ok = ($chosenTry.verdict -eq 'PASS'); value = $chosenTry }
+
+    # 布线后再复核一次原生 DRC（此时不该再有未连通）
+    $drcPost = Invoke-Stage '09_drc.js' '{}'
+    $report.steps += [ordered]@{ stage = '09_drc-post-route'; ok = $true; value = $drcPost }
+    Log ("drc-post: 电气违规=" + [string]$drcPost.physicalViolationCount + " 未连通=" + [string]$drcPost.unconnectedCount + " 结构性=" + [string]@($drcPost.structuralErrors).Count + " 总数=" + [string]$drcPost.totalCount)
+  }
+
+  # 制造文件 + 原理图 PNG（放在最后，确保导的是最终板况）
+  $mOutDir = Join-Path $OutDir 'manufacture'
+  New-Item -ItemType Directory -Force -Path $mOutDir | Out-Null
+  $expArgs = (@{ out_dir = $mOutDir } | ConvertTo-Json -Compress)
+  $export = Invoke-Stage '11_export.js' $expArgs
+  $report.steps += [ordered]@{ stage = '11_export.js'; ok = $true; value = $export }
+  Log ("export: {0}" -f (($export.savedFiles) -join ','))
+  $png = Invoke-Stage '12_sch_png.js' $expArgs
+  $report.steps += [ordered]@{ stage = '12_sch_png.js'; ok = $true; value = $png }
+  Log ("sch-png: {0} pages={1}" -f $png.saved, $png.pageCount)
 
   # 一级：format validate
   $boot = ($report.steps | Where-Object { $_.stage -eq '00b_bootstrap_board.js' }).value
@@ -203,6 +279,30 @@ try {
     if (-not $ok) { throw "断言失败: $k" }
   }
   $report.steps += [ordered]@{ stage = 'assert-geom'; ok = $true; items = $gAssert }
+  # 布线段断言（仅 -Route）
+  if ($Route) {
+    $auditStep = ($report.steps | Where-Object { $_.stage -eq '36_route_audit.js' }).value
+    $drcPost = ($report.steps | Where-Object { $_.stage -eq '09_drc-post-route' }).value
+    $rAssert = @()
+    $checks = @(
+      @{ m = 'auditVerdict'; want = 'PASS'; got = $auditStep.verdict; cmp = 'eq' },
+      @{ m = 'ratlineTotal'; want = 0; got = $auditStep.ratline; cmp = 'eq' },
+      @{ m = 'slotCrossing'; want = 0; got = $auditStep.slotCrossing; cmp = 'eq' },
+      @{ m = 'antennaHits'; want = 0; got = $auditStep.antennaHits; cmp = 'eq' },
+      @{ m = 'hvToLvViolations'; want = 0; got = $auditStep.hvToLvViolations; cmp = 'eq' },
+      @{ m = 'hvToLvMmAtLeast'; want = 2.5; got = $auditStep.hvToLvMm; cmp = 'ge' },
+      @{ m = 'drcPostPhysical'; want = 0; got = $drcPost.physicalViolationCount; cmp = 'eq' },
+      @{ m = 'drcPostStructural'; want = 0; got = @($drcPost.structuralErrors).Count; cmp = 'eq' },
+      @{ m = 'drcPostUnconnected'; want = 0; got = $drcPost.unconnectedCount; cmp = 'eq' }
+    )
+    foreach ($c in $checks) {
+      $okR = if ($c.cmp -eq 'ge') { $c.got -ge $c.want } else { $c.got -eq $c.want }
+      $rAssert += [ordered]@{ metric = $c.m; expected = $c.want; actual = $c.got; pass = $okR }
+      Log ("assert {0}: expected={1} actual={2} => {3}" -f $c.m, $c.want, $c.got, $(if ($okR) { 'PASS' } else { 'FAIL' }))
+      if (-not $okR) { throw "断言失败: $($c.m)" }
+    }
+    $report.steps += [ordered]@{ stage = 'assert-route'; ok = $true; items = $rAssert }
+  }
   # 制造文件
   $export = ($report.steps | Where-Object { $_.stage -eq '11_export.js' }).value
   if ($export) {
@@ -224,8 +324,12 @@ try {
   $exit = 0
 }
 catch {
-  Log ('FAIL> ' + $_.Exception.Message)
-  $report.error = $_.Exception.Message
+  $where = ''
+  try { $where = ' @line ' + $_.InvocationInfo.ScriptLineNumber + ' in: ' + ($_.InvocationInfo.MyCommand -replace "`n", ' ') } catch {}
+  $detail = ''
+  try { $detail = ' | type=' + $_.Exception.GetType().FullName + ' | cat=' + $_.CategoryInfo + ' | target=' + ($_.TargetObject -as [string]) + ' | stack=' + ($_.ScriptStackTrace -replace "`n", ' <- ') } catch {}
+  Log ('FAIL> ' + $_.Exception.Message + $where + $detail)
+  $report.error = ($_.Exception.Message + $where + $detail)
   $exit = 1
 }
 finally {

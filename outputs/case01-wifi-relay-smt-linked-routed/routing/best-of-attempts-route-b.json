@@ -1,0 +1,14 @@
+{
+  "attempt": 1,
+  "verdict": "PASS",
+  "ratline": 0,
+  "slotCrossing": 0,
+  "antennaHits": 0,
+  "hvToLvMm": 11.745,
+  "hvToLvViolations": 0,
+  "hvBlockedBySlot": true,
+  "sameLayerMm": 0.106,
+  "drcTotal": 0,
+  "trackCount": 273,
+  "viaCount": 25
+}

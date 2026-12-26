@@ -91,7 +91,10 @@ lceda-pro format validate --file <工程目录>\xxx.esch2 --fail-on-problem
    - `06b_pcb_import.js` 用 `pcb_Document.importChanges(<原理图UUID>, true)` 让 EDA 自己算网表导入 → 实测 `comps=30 / pads=118 / padsWithNet=88 / nets=27`；
    - `07b_pcb_place_imported.js` 只 `modify` 坐标（不重建器件），保留器件与原理图的关联；随后 `38_nudge_component.js` R1 +0.7mm 修焊盘间距，`08_pcb_outline.js` 落板框。
    - 实测结果（`outputs\case01-wifi-relay-smt-linked\report.json`，verdict=PASS / 21 步 / 14 条断言）：`drc.structuralErrors=0`（Import Changes 消失）、`drc.physicalViolationCount=0`、`drc.unconnectedCount=87`（**布线前的正常状态**，单列上报不计违规）、`geom.minClearanceMm=0.391`、`isolationClearanceMm=12.44`、四件制造文件非空。
-   - 注意：route B 跑出来的是**未布线的板**；要拿到与 v3 成品同等完成度的干净板，必须接着跑 `route_*` / A6 开槽 / `36_route_audit` 重新布线（见 `docs\pcb-routing.md`）。v3 成品板仍属 route A，其 DRC 保留那 1 条结构性差异，`09_drc.js` 已把它单列为 `structuralErrors` 而不混入电气违规。
+   - 注意：不加 `-Route` 跑出来的是**未布线的板**（87 条 `No Connection`，属布线前正常态）。加 `-Route` 会继续走布线段：`39_fix_isolation_model.js`（A6 隔离模型，删全局槽 + 两条局部铣槽 + K1 焊盘缩 80mil）→ `35_pcb_keepout.js` 清布线 → `34_auto_route.js` COMPLETION 自动布线 → `36_route_audit.js` 独立几何自检（最多 `-Attempts` 轮择优）→ 布线后重跑 `09_drc.js`。
+     实测一条命令全绿（`outputs\case01-wifi-relay-smt-linked-routed\report.json`，verdict=PASS / 25 步 / 23 条断言）：`ratline=0`、`slotCrossing=0`、`antennaHits=0`、`hvToLv=11.745mm`（LAMP_L↔COIL_L，由 SLOT1 物理隔断）、`sameLayerMin=0.106mm`、`tracks=273`/`vias=25`，**布线后 DRC 总数 = 0**（八类分组全 0：Clearance/Physical/Differential/Connection/Netlist/Panel/Creepage）。
+     命令：`pwsh -File .\cases\case01-wifi-relay-smt\run-linked.ps1 -Route -Attempts 3`
+   - v3 成品板仍是 route A，其 DRC 保留那 1 条结构性差异，`09_drc.js` 已把它单列为 `structuralErrors` 而不混入电气违规；route B 的布线版（`...-linked-routed`）是 DRC 归零的那一版。
 0c. **PDF 导出很慢**：`getPdfFile` 单次超过 180s 被 CLI 超时，故不放进 `run.ps1` 主链；需要装配 PDF 时单独跑 `--timeout 600000` 长超时调用（或编辑器里手动导出），属可选产物。
 0d. **制造文件写入方式**：CLI 会话里不能用弹窗式的 `sys_FileSystem.saveFile`（它会弹保存框），改用 `sys_FileSystem.saveFileToFileSystem(<绝对路径>, <File>)`；该接口不创建目录，所以 `run.ps1` 会先建 `outputs\...\manufacture`。
 0e. **`pcb_Drc.stopRealTimeDrc()` 是同步接口**，`await`/`.catch` 会报 "not a function"；`07_pcb_place.js` 用 try/catch 包住。
