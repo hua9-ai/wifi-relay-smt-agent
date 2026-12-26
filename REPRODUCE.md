@@ -41,6 +41,16 @@ pwsh -NoProfile -File .\scripts\run_all_cases.ps1 -IncludeNegative -IncludeIncre
 ```
 
 每个案例退出码 0 表示 `report.json` 的 `verdict=PASS`（全部断言命中 expected.json）；负面测试退出码 0 表示两个破坏场景都被拦住（`negative-report.json` 的 `verdict=PASS`）。
+
+录像复现（可选，需要 GUI 会话；route B 定义见 `docs/pcb-routing.md` 8 节）：
+
+```powershell
+# 全流程 7 段 + 布线审计特写（真跑 run-linked.ps1 -Route，约 6 分钟）
+pwsh -NoProfile -File .\scripts\demo_full.ps1
+
+# 板面成品特写（激活 PCB → 窗口 1520×720 置前 → 视图「适应全部」K → 4.202fps 抓帧 12s）
+pwsh -NoProfile -File .\scripts\board_cameo.ps1 -Session <sid> -CaptureFrames D:\demo-frames-cameo -HoldSec 12 -WinWidth 1520 -WinHeight 720
+```
 ## 三、逐步复现（想看清楚每一步时用）
 
 ```powershell
@@ -82,6 +92,7 @@ lceda-pro format validate --file <工程目录>\xxx.esch2 --fail-on-problem
 | `v2-98x68\change-report.md` | 同上 | 变更对照表：变动网络 0 条 / 未变动网络 27 条 / 锁定项违规 0 |
 | `v2-98x68\lock-check.json` | 同上 | 改版后约束锁逐条复验结果 |
 | `v2-98x68\manufacture\` | 同上 | 改版后重新导出的 Gerber / 坐标 / BOM / 网表 |
+| `demo\D3-demo-full-20261226.mp4` / `D3-demo-routeB-audit-20261226.mp4` / `D3-demo-board-cameo-20261226.mp4` | `outputs\demo\` | 三支录像：全流程 6:06、布线审计 0:33、板面成品 0:11（4.2 fps 抓帧原速合成） |
 
 ## 五、已知限制（当前 stage-3 全绿：摆件 + 板框 + 三段校验 + 制造文件）
 

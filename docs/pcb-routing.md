@@ -125,3 +125,37 @@ PCB 从原理图导入时只落了封装，**118 个焊盘全部 net 为空**。
 # 6. 多轮择优（布线有随机性，择优停手）
 pwsh -File scripts\route_best_of.ps1 -Attempts 3
 ```
+
+## 8. 板面取景：为什么录制时画布是黑的
+
+布线跑完，工程里确实有 255 条走线 / 23 个过孔，但录屏切到 EDA 时经常是一片黑底网格——因为**画布视口不会跟随文档走**，脚本建/导的板子默认停在板框外的空坐标区。要拍「整板长什么样」，必须显式做一次取景。
+
+排查结论（都实测过，别再重踩）：
+
+| 手段 | 结果 | 能不能用 |
+|---|---|---|
+| `PCB_Document.zoomToBoardOutline()`（doc api 里叫「缩放到板框」） | 必须先 `openDocument(pcbUuid)` + `waitForDocumentReady(tabId)` 否则返回 `false`；激活后返回 `true`，但**比例偏大**：1520×950 窗口下只框进板子左半（100mm 的板只显示到 50.8mm / x 轴标尺 2000mil 就到窗口边），像按半幅宽度算的比例 | 只当「激活文档」用，不作取景 |
+| `navigateToRegion(left,right,top,bottom)` | 文档明写「本接口不进行缩放操作」，只定位 + 画个矩形框提示 | 不能替代 fit |
+| `convertDataOriginToCanvasOrigin` / `getCanvasOrigin` 反推缩放 | 恒等 1:1（`pxPerMil` 前后都 =1、offset=0），量不出真实缩放 | 不能用来校验 fit |
+| 视图菜单「适应全部」，快捷键 **K** | 焦点在画布上按 K，一次就把整块板（含板框外铣槽）框满窗口 | **用这个** |
+| 视图菜单「适应板框」 | 存在独立菜单项，等价于上面那个 API 的取景口径 | 同 API，比例同样偏大 |
+
+两条硬前提：
+
+1. **先把窗口尺寸摆好，再按 K**。缩放比例不会随窗口尺寸重算；先 K 再改窗口大小，取景立刻失效（这也是最初「板子右半出窗」的直接原因）。
+2. **窗口必须真在前台，焦点必须在画布上**。`SetForegroundWindow` 单用会被前台应用压住，要 `AttachThreadInput` 借前台线程的输入权限；`PrintWindow(hwnd, hdc, 2)` 对 Chromium 窗口返回 true 但画面全白，只能真前台 + `CopyFromScreen`。
+
+固化脚本：
+
+```powershell
+# 激活 PCB 文档（40_board_zoom.js 里 openDocument + waitForDocumentReady + zoomToBoardOutline）
+# → 拉前窗口并摆成 1520×720（板子 100×70，窗口比例贴近板形才不留大片空网格）
+# → 点一下画布拿焦点 → 发 K
+# → 按 4.202 fps 抓窗口区域帧（与全长视频同帧率，便于拼接）
+pwsh -NoProfile -File scripts\board_cameo.ps1 -Session <sid> -PcbUuid <pcbUuid> -CaptureFrames D:\demo-frames-cameo -HoldSec 12 -WinWidth 1520 -WinHeight 720
+
+# 合成（1520×720，11.4 秒）
+& D:\geshigongchang\FormatFactory\ffmpeg.exe -y -framerate 4.202 -start_number 0 -i 'D:\demo-frames-cameo\b_%05d.jpg' -vf "scale=1520:-2" -c:v libx264 -pix_fmt yuv420p -crf 24 -preset medium outputs\demo\D3-demo-board-cameo-20261226.mp4
+```
+
+`board_cameo.ps1` 的返回值里 `fitBy=hotkey-K-适应全部`、`zoomApi=true`、`bringFront=true` 三项同时成立，才算取景成功；产物见 `outputs/demo/D3-demo-board-cameo-20261226.mp4`（整板 + 走线 + 两条铣槽同框）。

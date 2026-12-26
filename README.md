@@ -34,6 +34,8 @@ wifi-relay-smt-agent/
 │   ├─ case02-stm32f103-20x30/ STM32F103C8T6 最小系统（20×30mm），已跑通
 │   └─ case03-555-breath-led/  555 呼吸灯（40×40mm，上限 50×50），已跑通
 ├─ scripts/run_all_cases.ps1  批量回归
+├─ scripts/demo_full.ps1      录像：7 段全流程 + 布线审计特写（4.2 fps 抓帧原速合成）
+├─ scripts/board_cameo.ps1    录像：板面成品特写（激活 PCB → 窗口置前 → 视图「适应全部」K → 抓帧）
 ├─ logs/                      每次运行的带时间戳终端日志
 └─ outputs/                   eprj3、Gerber、BOM、坐标、PDF、report.json / report.md
 ```
@@ -96,7 +98,7 @@ flowchart TD
 
 视频文件名建议 `docs/demo-2027xxxx.mp4`，发布到 B 站/YouTube 后把链接补到本节末尾的“演示视频链接”处。
 
-**演示视频链接**（2026-12-26 重录，route B 口径，两支）：
+**演示视频链接**（2026-12-26 重录，route B 口径，三支）：
 
 1. **全流程走查（7 段齐全，6 分 06 秒）** —— `outputs/demo/D3-demo-full-20261226.mp4`
    https://github.com/hua9-ai/wifi-relay-smt-agent/blob/main/outputs/demo/D3-demo-full-20261226.mp4
@@ -104,8 +106,11 @@ flowchart TD
 2. **布线审计特写（33 秒）** —— `outputs/demo/D3-demo-routeB-audit-20261226.mp4`
    https://github.com/hua9-ai/wifi-relay-smt-agent/blob/main/outputs/demo/D3-demo-routeB-audit-20261226.mp4
    实录断言逐条落盘：`ratline=0`、`slotCrossing=0`、`antennaHits=0`、`hvToLv=8.231mm`、`drcPostPhysical=0`、四件制造文件非空，结尾 `verdict=PASS steps=25 asserts=23 failed=0`。
+3. **板面成品特写（11 秒）** —— `outputs/demo/D3-demo-board-cameo-20261226.mp4`
+   https://github.com/hua9-ai/wifi-relay-smt-agent/blob/main/outputs/demo/D3-demo-board-cameo-20261226.mp4
+   补上前两支缺的「整板长什么样」：100×70mm 板框、K1 继电器 / J2·J3 端子 / U5 隔离电源（含两条局部铣槽）/ ESP-12F 天线净空区 / CH340 与 Type-C、红蓝双面走线一次全框进窗口（1520×720，4.2 fps 实录）。
 
-两支都由 `scripts/demo_full.ps1` 现场驱动、4.2 fps 抓帧后原速合成，非剪辑拼接；重录命令：`pwsh -NoProfile -File .\scripts\demo_full.ps1`（route B 全链，含真跑布线约 6 分钟）。旧两支 route A 口径视频（`D3-demo-full-20261225.mp4`、`D3-demo-case01-routing-20261225.mp4`）已删除，口径改为「布线后 DRC 总数 0」。
+三支都由现场驱动、4.2 fps 抓帧后原速合成，非剪辑拼接；前两支重录命令 `pwsh -NoProfile -File .\scripts\demo_full.ps1`（route B 全链，含真跑布线约 6 分钟），第三支 `pwsh -NoProfile -File .\scripts\board_cameo.ps1 -Session <sessionId> -CaptureFrames D:\demo-frames-cameo -HoldSec 12`（激活 PCB → 拉前窗口 1520×720 → 视图「适应全部」→ 抓帧）。旧两支 route A 口径视频（`D3-demo-full-20261225.mp4`、`D3-demo-case01-routing-20261225.mp4`）已删除，口径改为「布线后 DRC 总数 0」。
 ## 五、赛事时间节点
 
 | 节点 | 日期 | 状态 |
@@ -129,7 +134,7 @@ flowchart TD
 - [x] 增量改版（A5）：`cases/case01-wifi-relay-smt/run-incremental.ps1` —— `open --path` 加载旧 eprj3 → 板框图元原地 `modify` 从 100×70 收到 98×68（非锁定项 CL-23）→ 3 条锁定项逐条复验违规 0 → 三段校验重跑全过 → 变更对照表（变动网络 0 / 未变动 27，12 断言 0 失败）
 - [x] 通用脚本与三案例批量回归：`scripts/run_all_cases.ps1 -IncludeNegative -IncludeIncremental`（7 个产物目录 + 负面测试 + 增量改版一次跑完）；2026-12-25 实测 **5/5 PASS**（case01 18 断言 / case02 11 / case03 11 / 负测 2 场景拦截 / 增量改版 12），日志 `logs/run-all-20261225_190608.log`、汇总 `logs/run-all-summary-20261225_190608.json`
 - [x] 全量推送到公开仓库：2026-12-25 通过 SSH（无口令 ed25519）推送，远端 `origin/main` = `0fa9dad` 与本地 HEAD 完全一致，62 条提交 / 224 个跟踪文件（含 12 个二进制：eprj3、Gerber、BOM、坐标、schematic.png）全部落盘，仓库已 public
-- [x] 录像（route B 口径）：全流程 7 段（6:06）+ 布线审计特写（33s） `outputs/demo/D3-demo-full-20261226.mp4` / `outputs/demo/D3-demo-routeB-audit-20261226.mp4`，录制脚本 `scripts/demo_full.ps1`（4.2 fps 抓帧原速合成）
+- [x] 录像（route B 口径）：全流程 7 段（6:06）+ 布线审计特写（33s）+ 板面成品特写（11s） `outputs/demo/D3-demo-full-20261226.mp4` / `outputs/demo/D3-demo-routeB-audit-20261226.mp4` / `outputs/demo/D3-demo-board-cameo-20261226.mp4`，录制脚本 `scripts/demo_full.ps1`、`scripts/board_cameo.ps1`（4.2 fps 抓帧原速合成）；板面镜头靠 `skill/agent/40_board_zoom.js` 激活 PCB 文档 + 视图「适应全部」取景（API `zoomToBoardOutline` 实测比例偏大，仅作激活用，见 `docs/pcb-routing.md` 第 8 节）
 
 
 
