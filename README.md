@@ -100,6 +100,8 @@ flowchart TD
 
 **教程版的四个变体（2026-12-27）**：`D3-tutorial-fullspeed-20261227.mp4`（**8:38 全原速**，零加速、无 2× 角标，`make_tutorial.ps1 -FullSpeed`）、`D3-tutorial-voiced-20261227.mp4`（**7:05 + 中文口播**，`make_voiced_tutorial.ps1`）、`D3-tutorial-fullspeed-voiced-20261227.mp4`（**8:38 + 中文口播**，`make_voiced_tutorial.ps1 -FullSpeed`，第 4 章旁白文案换成"原速播放"并加中途提示）。全部在 `outputs/demo/` 下；四者画面帧与字幕完全一致，只差速度与音轨，说明与旁白对齐表见 `docs/tutorial-cut.md` 第五节。
 
+**速览版（2026-12-27，5 分钟以内）**：`D3-tutorial-short-20261227.mp4`（**4:10**，7 张章节卡 + 9 段关键画面，第 4 章 3 分钟日志整段跳过）与 `D3-tutorial-short-voiced-20261227.mp4`（**4:10 + 口语讲师腔旁白**，`make_voiced_tutorial.ps1 -Short`）。两者都在 `outputs/demo/`，取舍与源帧表见 `docs/tutorial-cut.md` 第七节。
+
 **演示视频链接**（2026-12-26 重录，route B 口径，三支）：
 
 1. **全流程走查（7 段 + 板面收尾，一整条实录 6 分 58 秒）** —— `outputs/demo/D3-demo-full-20261226.mp4`

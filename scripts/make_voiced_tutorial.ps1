@@ -5,19 +5,38 @@
 # 输出：视频流直接 copy，只加 AAC 128k 音轨
 # 对齐策略：每段旁白从对应章节起点开始，槽位内补静音；旁白过长则 atempo 微压缩（上限 1.35）保证不跨段叠音
 
-param([switch]$FullSpeed)
+param([switch]$FullSpeed, [switch]$Short)
 
 $ErrorActionPreference = 'Stop'
 $ff = 'D:\geshigongchang\FormatFactory\ffmpeg.exe'
 $voiceDir = 'D:\eda-diag\voice'
-$wk = if ($FullSpeed) { 'D:\eda-diag\voice\pad-fullspeed' } else { 'D:\eda-diag\voice\pad' }
-$video = Join-Path 'D:\wifi-relay-smt-agent\outputs\demo' $(if ($FullSpeed) { 'D3-tutorial-fullspeed-20261227.mp4' } else { 'D3-tutorial-20261226.mp4' })
-$out = Join-Path 'D:\wifi-relay-smt-agent\outputs\demo' $(if ($FullSpeed) { 'D3-tutorial-fullspeed-voiced-20261227.mp4' } else { 'D3-tutorial-voiced-20261227.mp4' })
+$wk = if ($FullSpeed) { 'D:\eda-diag\voice\pad-fullspeed' } elseif ($Short) { 'D:\eda-diag\voice\pad-short' } else { 'D:\eda-diag\voice\pad' }
+$video = Join-Path 'D:\wifi-relay-smt-agent\outputs\demo' $(
+  if ($FullSpeed) { 'D3-tutorial-fullspeed-20261227.mp4' }
+  elseif ($Short) { 'D3-tutorial-short-20261227.mp4' }
+  else { 'D3-tutorial-20261226.mp4' })
+$out = Join-Path 'D:\wifi-relay-smt-agent\outputs\demo' $(
+  if ($FullSpeed) { 'D3-tutorial-fullspeed-voiced-20261227.mp4' }
+  elseif ($Short) { 'D3-tutorial-short-voiced-20261227.mp4' }
+  else { 'D3-tutorial-voiced-20261227.mp4' })
 $lead = 0.30   # 每段旁白起播前的留白（秒）
 
 # 槽位 = 各章在时间轴上的起点与长度（教学版取自 D3-tutorial-manifest.json；
 # 全原速版仅第 4 章变长：10 + 21.89 + 185.63 + 14.75 = 232.27）
-if ($FullSpeed) {
+if ($Short) {
+  # 4:10 速览版：9 段口语旁白，槽位 = 每章「卡 + 该章片段」长度
+  $slots = @(
+    @{ c='s1'; start=0.00;   dur=10.00 },
+    @{ c='s2'; start=10.00;  dur=25.13 },
+    @{ c='s3'; start=35.13;  dur=37.03 },
+    @{ c='s4'; start=72.16;  dur=26.56 },
+    @{ c='s5'; start=98.72;  dur=44.64 },
+    @{ c='s6'; start=143.36; dur=26.56 },
+    @{ c='s7'; start=169.92; dur=24.66 },
+    @{ c='s8'; start=194.58; dur=46.08 },
+    @{ c='s9'; start=240.66; dur=10.00 }
+  )
+} elseif ($FullSpeed) {
   $slots = @(
     @{ c='v01';   start=0.00;   dur=15.00 },
     @{ c='v02';   start=15.00;  dur=27.13 },
