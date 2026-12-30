@@ -152,4 +152,6 @@ Write-Host ' 复现：pwsh -File .\cases\case01-wifi-relay-smt\run-linked.ps1 -R
 Write-Host ' 验收：ACCEPTANCE_TABLE.md 每条都挂可核验文件与日志' -ForegroundColor Green
 Write-Host ('=' * 78) -ForegroundColor Green
 if (-not (Test-Path 'D:\demo-frames-full')) { New-Item -ItemType Directory -Force -Path 'D:\demo-frames-full' | Out-Null }
-Set-Content -LiteralPath 'D:\demo-frames-full\done_full.txt' -Value ('done ' + (Get-Date -Format 'HH:mm:ss')) -Encoding utf8
+$doneDir = if ($env:DEMO_DONE_DIR) { $env:DEMO_DONE_DIR } else { 'D:\demo-frames-full' }
+New-Item -ItemType Directory -Force -Path $doneDir | Out-Null
+Set-Content -LiteralPath (Join-Path $doneDir 'done_full.txt') -Value ('done ' + (Get-Date -Format 'HH:mm:ss')) -Encoding utf8

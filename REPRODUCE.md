@@ -48,7 +48,7 @@ pwsh -NoProfile -File .\scripts\run_all_cases.ps1 -IncludeNegative -IncludeIncre
 # 全流程 7 段 + 布线审计特写（真跑 run-linked.ps1 -Route，约 6 分钟）
 pwsh -NoProfile -File .\scripts\demo_full.ps1
 
-# 板面成品特写（激活 PCB → 窗口 1520×720 置前 → 视图「适应全部」K → 4.202fps 抓帧 12s）
+# 板面成品特写（激活 PCB → 窗口置前 → 视图「适应全部」K → 抓帧 12s，成片 30fps 输出）
 pwsh -NoProfile -File .\scripts\board_cameo.ps1 -Session <sid> -CaptureFrames D:\demo-frames-cameo -HoldSec 12 -WinWidth 1520 -WinHeight 720
 
 # 图纸实拍（原理图整页 → 局部放大 → PCB 整板 → 走线放大 → 回整板；181 帧一条流）
@@ -100,21 +100,21 @@ lceda-pro format validate --file <工程目录>\xxx.esch2 --fail-on-problem
 | `v2-98x68\change-report.md` | 同上 | 变更对照表：变动网络 0 条 / 未变动网络 27 条 / 锁定项违规 0 |
 | `v2-98x68\lock-check.json` | 同上 | 改版后约束锁逐条复验结果 |
 | `v2-98x68\manufacture\` | 同上 | 改版后重新导出的 Gerber / 坐标 / BOM / 网表 |
-| `demo\D3-demo-full-20261226.mp4` / `D3-demo-routeB-audit-20261226.mp4` / `D3-demo-board-cameo-20261226.mp4` | `outputs\demo\` | 三支实录：**单条实录 6:58（7 段 + 片尾 12 秒板面，1763 帧一条时间线）**、布线审计 0:33、板面成品 0:11（4.2 fps 抓帧原速合成） |
+| `demo\D3-demo-full-20261230-30fps.mp4` / `D3-demo-routeB-audit-20261230-30fps.mp4` / `D3-demo-board-cameo-20261230-30fps.mp4` | `outputs\demo\` | 三支实录：**单条实录 10:00（7 段 + 片尾板面，连续抓帧一条时间线）**、布线审计 0:33、板面成品 0:11（实抓约 14.5fps、成片 30fps 输出）；旧 4.2fps 三支留档 |
 | `demo\D3-tutorial-20261226.mp4` / `D3-tutorial-fullspeed-20261227.mp4` / `D3-tutorial-voiced-20261227.mp4` / `D3-tutorial-fullspeed-voiced-20261227.mp4` | 同上 | 教程版四变体：7:05 教学剪接 / 8:38 全原速 / 7:05 中文口播 / 8:38 口播；画面帧与字幕一致，只差速度与音轨，清单 `outputs\demo\D3-tutorial*-manifest.json`，说明 `docs/tutorial-cut.md` |
 | `demo\D3-tutorial-short-20261227.mp4` / `D3-tutorial-short-voiced-20261227.mp4` | 同上 | 4:10 速览两版（无声 / 口语讲师腔旁白），第 4 章 3 分钟布线日志整段跳过并在卡上明示 |
 | `demo\D3-board-tour-20261228.mp4` | 同上 | 43 秒图纸实拍：原理图整页 → 原理图局部放大 → PCB 整板 → 走线放大 → 回整板；181 帧一条连续抓帧流，说明 `docs/board-tour.md` |
 
 ## 五、已知限制（route B 布线版：摆件 + 板框 + 三段校验 + 布线 + 制造文件全绿）
 
-0. **两条口径要分清（2026-12-28 更正）**：主链 `run.ps1` 是 route A（游离原理图 + 游离 PCB，PCB 器件由 API 直落），未布线版的 `No Connection` 属布线前正常态；**评审口径以 route B 布线版为准**——`run-linked.ps1 -Route` 完成 `importChanges` → 摆件 → A6 隔离模型 → COMPLETION 布线 → 独立几何自检 → 布线后 DRC 总数 0（见 0b 条与 `outputs/case01-wifi-relay-smt-linked-routed/report.json`：`ratline=0`、`tracks=266`、`vias=22`、`hvToLv=11.745mm`）。
+0. **两条口径要分清（2026-12-28 更正）**：主链 `run.ps1` 是 route A（游离原理图 + 游离 PCB，PCB 器件由 API 直落），未布线版的 `No Connection` 属布线前正常态；**评审口径以 route B 布线版为准**——`run-linked.ps1 -Route` 完成 `importChanges` → 摆件 → A6 隔离模型 → COMPLETION 布线 → 独立几何自检 → 布线后 DRC 总数 0（见 0b 条与 `outputs/case01-wifi-relay-smt-linked-routed/report.json`：`ratline=0`、`tracks=276`、`vias=27`、`hvToLv=8.231mm`）。
 0b. **DRC 那条 `Import Changes` 已经被 route B 打通（2026-12-26）**：主链 `run.ps1` 用的是 route A —— PCB 器件由 `PCB_PrimitiveComponent.create` 直接按料号落下，`pcb_Document.importChanges` 恒 `false`，EDA 因此始终挂着一条 `Import Changes`（`36_route_audit` 分组视图叫 `Netlist Error`）。根因已定位并验证：`00_bootstrap.js` 建的是「游离原理图 + 游离 PCB」，两者不属于同一个 Board，游离 PCB 没有关联原理图，所以 importChanges 拿不到源。改用 **route B**（`cases\case01-wifi-relay-smt\run-linked.ps1`）即可彻底消除：
    - `00b_bootstrap_board.js` 用 `dmt_Board.createBoard()` 建出**成对**的原理图/PCB（同属 Board1）；
    - `06b_pcb_import.js` 用 `pcb_Document.importChanges(<原理图UUID>, true)` 让 EDA 自己算网表导入 → 实测 `comps=30 / pads=118 / padsWithNet=88 / nets=27`；
    - `07b_pcb_place_imported.js` 只 `modify` 坐标（不重建器件），保留器件与原理图的关联；随后 `38_nudge_component.js` R1 +0.7mm 修焊盘间距，`08_pcb_outline.js` 落板框。
    - 实测结果（`outputs\case01-wifi-relay-smt-linked\report.json`，verdict=PASS / 21 步 / 14 条断言）：`drc.structuralErrors=0`（Import Changes 消失）、`drc.physicalViolationCount=0`、`drc.unconnectedCount=87`（**布线前的正常状态**，单列上报不计违规）、`geom.minClearanceMm=0.391`、`isolationClearanceMm=12.44`、四件制造文件非空。
    - 注意：不加 `-Route` 跑出来的是**未布线的板**（87 条 `No Connection`，属布线前正常态）。加 `-Route` 会继续走布线段：`39_fix_isolation_model.js`（A6 隔离模型，删全局槽 + 两条局部铣槽 + K1 焊盘缩 80mil）→ `35_pcb_keepout.js` 清布线 → `34_auto_route.js` COMPLETION 自动布线 → `36_route_audit.js` 独立几何自检（最多 `-Attempts` 轮择优）→ 布线后重跑 `09_drc.js`。
-     实测一条命令全绿（`outputs\case01-wifi-relay-smt-linked-routed\report.json`，verdict=PASS / 25 步 / 23 条断言）：`ratline=0`、`slotCrossing=0`、`antennaHits=0`、`hvToLv=11.745mm`（LAMP_L↔COIL_L，由 SLOT1 物理隔断）、`sameLayerMin=0.106mm`、`tracks=266`/`vias=22`，**布线后 DRC 总数 = 0**（八类分组全 0：Clearance/Physical/Differential/Connection/Netlist/Panel/Creepage）。停轮判据已收紧为「审计 PASS + 原生 DRC=0」，布线结果随机（上一轮实测 8.231mm / 255 条 / 23 个过孔），多轮未达标会退化择优并打日志告警。
+     实测一条命令全绿（`outputs\case01-wifi-relay-smt-linked-routed\report.json`，verdict=PASS / 25 步 / 23 条断言）：`ratline=0`、`slotCrossing=0`、`antennaHits=0`、`hvToLv=8.231mm`（LAMP_SW↔V5_ISO，由 SLOT1 物理隔断）、`sameLayerMin=0.106mm`（ESP_TX↔VBUS）、`tracks=276`/`vias=27`，**布线后 DRC 总数 = 0**（八类分组全 0：Clearance/Physical/Differential/Connection/Netlist/Panel/Creepage）。停轮判据已收紧为「审计 PASS + 原生 DRC=0」，布线结果随机，多轮未达标会退化择优并打日志告警。
      命令：`pwsh -File .\cases\case01-wifi-relay-smt\run-linked.ps1 -Route -Attempts 3`
    - v3 成品板仍是 route A，其 DRC 保留那 1 条结构性差异，`09_drc.js` 已把它单列为 `structuralErrors` 而不混入电气违规；route B 的布线版（`...-linked-routed`）是 DRC 归零的那一版。
 0c. **PDF 导出很慢**：`getPdfFile` 单次超过 180s 被 CLI 超时，故不放进 `run.ps1` 主链；需要装配 PDF 时单独跑 `--timeout 600000` 长超时调用（或编辑器里手动导出），属可选产物。

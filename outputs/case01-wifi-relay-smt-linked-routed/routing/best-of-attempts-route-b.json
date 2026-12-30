@@ -4,11 +4,11 @@
   "ratline": 0,
   "slotCrossing": 0,
   "antennaHits": 0,
-  "hvToLvMm": 11.745,
+  "hvToLvMm": 8.231,
   "hvToLvViolations": 0,
   "hvBlockedBySlot": true,
   "sameLayerMm": 0.106,
   "drcTotal": 0,
-  "trackCount": 266,
-  "viaCount": 22
+  "trackCount": 276,
+  "viaCount": 27
 }

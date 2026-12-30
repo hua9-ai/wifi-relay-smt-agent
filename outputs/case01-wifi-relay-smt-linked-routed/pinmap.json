@@ -5,7 +5,7 @@
   "componentsWithPins": 30,
   "anomalies": [
     {
-      "primitiveId": "1c615fe4d5e779bf",
+      "primitiveId": "7a6008cf831d9109",
       "designator": "",
       "name": "",
       "reason": "pinCount=0"
@@ -15,7 +15,7 @@
     {
       "designator": "U1",
       "name": "={Value}",
-      "primitiveId": "612c9cda1d5d84a7",
+      "primitiveId": "283c64397b1beb0b",
       "pinCount": 22,
       "pins": [
         {
@@ -133,7 +133,7 @@
     {
       "designator": "U2",
       "name": "={Manufacturer Part}",
-      "primitiveId": "1349e2e9496e7cf4",
+      "primitiveId": "4323c05341c632f5",
       "pinCount": 16,
       "pins": [
         {
@@ -221,7 +221,7 @@
     {
       "designator": "U3",
       "name": "={Manufacturer Part}",
-      "primitiveId": "326071eb01d8885b",
+      "primitiveId": "a9e12745aaf11ee0",
       "pinCount": 4,
       "pins": [
         {
@@ -249,7 +249,7 @@
     {
       "designator": "U4",
       "name": "={Manufacturer Part}",
-      "primitiveId": "ed170a4351766de9",
+      "primitiveId": "6743aede1298d079",
       "pinCount": 4,
       "pins": [
         {
@@ -277,7 +277,7 @@
     {
       "designator": "U5",
       "name": "={Manufacturer Part}",
-      "primitiveId": "4d3a49f9683121a3",
+      "primitiveId": "7175ad135c91e28a",
       "pinCount": 4,
       "pins": [
         {
@@ -305,7 +305,7 @@
     {
       "designator": "K1",
       "name": "={Manufacturer Part}",
-      "primitiveId": "e2e5ad8e73b43ddc",
+      "primitiveId": "fd74784a3b0479f9",
       "pinCount": 5,
       "pins": [
         {
@@ -338,7 +338,7 @@
     {
       "designator": "Q1",
       "name": "={Manufacturer Part}",
-      "primitiveId": "e1aaa27f952efaee",
+      "primitiveId": "4575b50cbae30889",
       "pinCount": 3,
       "pins": [
         {
@@ -361,7 +361,7 @@
     {
       "designator": "J1",
       "name": "={Manufacturer Part}",
-      "primitiveId": "329ef5bca9059750",
+      "primitiveId": "f25021c1aa7f1f05",
       "pinCount": 16,
       "pins": [
         {
@@ -449,7 +449,7 @@
     {
       "designator": "J2",
       "name": "={Manufacturer Part}",
-      "primitiveId": "bd9ddd599777f520",
+      "primitiveId": "a4706a693fefa988",
       "pinCount": 2,
       "pins": [
         {
@@ -467,7 +467,7 @@
     {
       "designator": "J3",
       "name": "={Manufacturer Part}",
-      "primitiveId": "a3e1d7519b327023",
+      "primitiveId": "93215e930ced680f",
       "pinCount": 2,
       "pins": [
         {
@@ -485,7 +485,7 @@
     {
       "designator": "D1",
       "name": "={Manufacturer Part}",
-      "primitiveId": "32368e16f6a94456",
+      "primitiveId": "3f0000ad82e62666",
       "pinCount": 2,
       "pins": [
         {
@@ -503,7 +503,7 @@
     {
       "designator": "F1",
       "name": "={Manufacturer Part}",
-      "primitiveId": "6e43cbf4a9b43d04",
+      "primitiveId": "6e28726536e18a2e",
       "pinCount": 2,
       "pins": [
         {
@@ -521,7 +521,7 @@
     {
       "designator": "RV1",
       "name": "={Value}",
-      "primitiveId": "235e3c9eb28d8c25",
+      "primitiveId": "8a22873a2af1b115",
       "pinCount": 2,
       "pins": [
         {
@@ -539,7 +539,7 @@
     {
       "designator": "C1",
       "name": "={Value}",
-      "primitiveId": "78a7f59ac37fae46",
+      "primitiveId": "78671157c396352d",
       "pinCount": 2,
       "pins": [
         {
@@ -557,7 +557,7 @@
     {
       "designator": "C2",
       "name": "={Value}",
-      "primitiveId": "41682e9776206122",
+      "primitiveId": "ae015f681b695d87",
       "pinCount": 2,
       "pins": [
         {
@@ -575,7 +575,7 @@
     {
       "designator": "C3",
       "name": "={Value}",
-      "primitiveId": "f832a1a7f1a9bd8e",
+      "primitiveId": "b87f318eed85de69",
       "pinCount": 2,
       "pins": [
         {
@@ -593,7 +593,7 @@
     {
       "designator": "C4",
       "name": "={Value}",
-      "primitiveId": "7613ad5e5d580345",
+      "primitiveId": "7b31f50d647c4a57",
       "pinCount": 2,
       "pins": [
         {
@@ -611,7 +611,7 @@
     {
       "designator": "C5",
       "name": "={Value}",
-      "primitiveId": "41f6888551e8f7f2",
+      "primitiveId": "677b4f38c5130749",
       "pinCount": 2,
       "pins": [
         {
@@ -629,7 +629,7 @@
     {
       "designator": "C6",
       "name": "={Value}",
-      "primitiveId": "fdafc2729fb0bd35",
+      "primitiveId": "960776ab27c508cb",
       "pinCount": 2,
       "pins": [
         {
@@ -647,7 +647,7 @@
     {
       "designator": "R1",
       "name": "={Value}",
-      "primitiveId": "0caf2fea60108f16",
+      "primitiveId": "252a9fb6f16e15b7",
       "pinCount": 2,
       "pins": [
         {
@@ -665,7 +665,7 @@
     {
       "designator": "R2",
       "name": "={Value}",
-      "primitiveId": "641e765a6fda9758",
+      "primitiveId": "1e39d6672b3515e2",
       "pinCount": 2,
       "pins": [
         {
@@ -683,7 +683,7 @@
     {
       "designator": "R3",
       "name": "={Value}",
-      "primitiveId": "ff3b2361ab72e3ee",
+      "primitiveId": "1754475aa8845274",
       "pinCount": 2,
       "pins": [
         {
@@ -701,7 +701,7 @@
     {
       "designator": "R4",
       "name": "={Value}",
-      "primitiveId": "3d42841d194e5eb9",
+      "primitiveId": "e8fa475d1cf9870c",
       "pinCount": 2,
       "pins": [
         {
@@ -719,7 +719,7 @@
     {
       "designator": "R5",
       "name": "={Value}",
-      "primitiveId": "ea79df23c42e773e",
+      "primitiveId": "628fa7366f6bc45f",
       "pinCount": 2,
       "pins": [
         {
@@ -737,7 +737,7 @@
     {
       "designator": "R6",
       "name": "={Value}",
-      "primitiveId": "1427452829e36a9d",
+      "primitiveId": "dcc3802875524f00",
       "pinCount": 2,
       "pins": [
         {
@@ -755,7 +755,7 @@
     {
       "designator": "R7",
       "name": "={Value}",
-      "primitiveId": "ec6af26512fc877f",
+      "primitiveId": "edbd6465ed733c33",
       "pinCount": 2,
       "pins": [
         {
@@ -773,7 +773,7 @@
     {
       "designator": "R8",
       "name": "={Value}",
-      "primitiveId": "1d885811d50bb481",
+      "primitiveId": "018de9facd201a95",
       "pinCount": 2,
       "pins": [
         {
@@ -791,7 +791,7 @@
     {
       "designator": "R9",
       "name": "={Value}",
-      "primitiveId": "1fe9e0ec462b2827",
+      "primitiveId": "98cd443cf4b1ddca",
       "pinCount": 2,
       "pins": [
         {
@@ -809,7 +809,7 @@
     {
       "designator": "LED1",
       "name": "={Manufacturer Part}",
-      "primitiveId": "d22c997c026abf24",
+      "primitiveId": "afe079891fb0607f",
       "pinCount": 2,
       "pins": [
         {
@@ -827,7 +827,7 @@
     {
       "designator": "LED2",
       "name": "={Manufacturer Part}",
-      "primitiveId": "e4d02bc8df5d3415",
+      "primitiveId": "04a478eac03c22fd",
       "pinCount": 2,
       "pins": [
         {
