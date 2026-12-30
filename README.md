@@ -13,6 +13,17 @@
 - 输出：5V 继电器 SRD-05VDC-SL-C 控灯，触点经 5.08mm 端子引出
 - 工艺：SMT 25 件 + 后焊白名单 5 件（U5 / K1 / J2 / J3 / RV1）
 
+### 使用场景与解决的问题
+
+**使用场景**：面向需要把一句硬件需求尽快变成可打样板卡的个人开发者和小团队。典型场景是 WiFi 灯控、MCU 最小系统、小尺寸控制板这类 SMT 样板——方案要反复改版，料号、地网、隔离间距和下载口等约束容易在迭代中被悄悄换掉。
+
+**解决的问题**：
+
+1. 需求 → 可执行产物：自然语言需求直接落成约束锁、带立创料号 BOM 和 CLI 脚本，不靠手工在 EDA 里逐点画；
+2. 改版不走样：主控料号、地网命名、隔离间距、下载口等锁定项，每次改版回读画布真实料号逐条复验，被换即拦截、不出生产文件；
+3. 补原生 DRC 盲区：结构校验 → ERC/DRC → 独立几何自检三级把关，覆盖 220V 与弱电间距、焊盘粘连、天线净空等原生 DRC 不查的项；
+4. 结果可追溯、可复现：每一步都回读画布真实数据做机器断言，留日志、报告和提交记录，评审按 `REPRODUCE.md` 一键复现，不靠脚本自述。
+
 ## 二、目录结构
 
 ```
@@ -92,7 +103,7 @@ flowchart TD
 2. **豆包 Agent 需求交互**：展示需求原文 → 立项稿要点 → constraint-lock → 料号 BOM → 脚本指令的固定输出顺序
 3. **约束锁与脚本输出**：打开 `spec.json`（locked 条目与修订记录）与 `13_lock_check.js`（LOCK_VIOLATION 抛错处）
 4. **正常流程执行**：`pwsh -File .\cases\case01-wifi-relay-smt\run.ps1`，14 个阶段全绿，`verdict=PASS`
-5. **锁破坏异常拦截**：`pwsh -File .\cases\case01-wifi-relay-smt\run-negative.ps1` 的 NEG-1：`neg/01_lock_break.js` 把 U1 换成 C8734 → `13_lock_check.js` 抛 `LOCK_VIOLATION`，流程终止、不出制造文件，报告落 `negatives/lock-broken-report.md`
+5. **锁破坏异常拦截**：`pwsh -File .\cases\case01-wifi-relay-smt\run-negative.ps1` 的 NEG-1：`neg/01_lock_break.js` 把 U1 换成 C8734 → `13_lock_check.js` 外层抛 `LOCK_VIOLATION`（违反明细 `PART_CODE_MISMATCH`：C82891→C8734），流程终止、不出制造文件，报告落 `negatives/lock-broken-report.md`
 6. **三段校验 + 几何短路拦截 + 断言比对**：同一条命令的 NEG-2：PCB 上把 R1、R2 同封装摆到同一点 → `10_geom_check.js` 命中 **G4 焊盘重叠/粘连**（minClearance = −0.864 mm），报告落 `negatives/geom-short-report.md`；再对照 `report.json` 的三级校验与断言表
 7. **产物 + 三案例回归 + Git 提交推送**：打开 `outputs/.../manufacture` 与 `schematic.png`，跑 `pwsh -File .\scripts\run_all_cases.ps1 -IncludeNegative`（case01/02/03 + 负面测试 四项全 PASS），`git log` 后 `git push`
 
@@ -108,7 +119,7 @@ flowchart TD
 
 1. **全流程走查（7 段 + 板面收尾，一整条实录 6 分 58 秒）** —— `outputs/demo/D3-demo-full-20261226.mp4`
    https://github.com/hua9-ai/wifi-relay-smt-agent/blob/main/outputs/demo/D3-demo-full-20261226.mp4
-   段 1 仓库结构与提交历史 → 段 2 需求/立项稿/33 条约束锁/带料号 BOM/脚本序号 → 段 3 `13_lock_check.js` 抛错点 → 段 4 **真跑** `run-linked.ps1 -Route`（25 步，建对文档 → `importChanges` comps=30 / padsWithNet=88 / nets=27 → 摆件 → 板框 → A6 隔离模型 → COMPLETION 布线 → 审计 PASS → 布线后 DRC=0，结尾 `verdict=PASS steps=25 asserts=23 failed=0`）→ 段 5 **真跑** `run-negative.ps1`（U1 C82891→C8734 `PART_CODE_MISMATCH`）→ 段 6 几何短路 + route B 布线审计逐项 + `report.json` 断言清单 → 段 7 制造文件、5/5 全量回归汇总、`git log`/`git status` → **板面收尾 12 秒**（同一条抓帧流里接着录：本次工程的 EDA 窗口置前 + 最大化 + 视图「适应全部」，整板 100×70mm、红蓝走线与两条铣槽一次全框）。
+   段 1 仓库结构与提交历史 → 段 2 需求/立项稿/33 条约束锁/带料号 BOM/脚本序号 → 段 3 `13_lock_check.js` 抛错点 → 段 4 **真跑** `run-linked.ps1 -Route`（25 步，建对文档 → `importChanges` comps=30 / padsWithNet=88 / nets=27 → 摆件 → 板框 → A6 隔离模型 → COMPLETION 布线 → 审计 PASS → 布线后 DRC=0，结尾 `verdict=PASS steps=25 asserts=23 failed=0`）→ 段 5 **真跑** `run-negative.ps1`（外层 `LOCK_VIOLATION`，明细单项 `PART_CODE_MISMATCH`：U1 C82891→C8734）→ 段 6 几何短路 + route B 布线审计逐项 + `report.json` 断言清单 → 段 7 制造文件、5/5 全量回归汇总、`git log`/`git status` → **板面收尾 12 秒**（同一条抓帧流里接着录：本次工程的 EDA 窗口置前 + 最大化 + 视图「适应全部」，整板 100×70mm、红蓝走线与两条铣槽一次全框）。
 2. **布线审计特写（33 秒）** —— `outputs/demo/D3-demo-routeB-audit-20261226.mp4`
    https://github.com/hua9-ai/wifi-relay-smt-agent/blob/main/outputs/demo/D3-demo-routeB-audit-20261226.mp4
    实录断言逐条落盘：`ratline=0`、`slotCrossing=0`、`antennaHits=0`、`hvToLv≥2.5mm`、`drcPostPhysical=0`、四件制造文件非空，结尾 `verdict=PASS steps=25 asserts=23 failed=0`。
@@ -142,13 +153,14 @@ flowchart TD
 - [x] 三段校验第 2/3 级：原生 DRC（非结构性违规 0）+ 独立几何自检（0 问题、焊盘间距 0.244mm、强弱电 12.44mm）
 - [x] 制造文件导出：Gerber / 坐标 / BOM / 网表四件落盘（PDF 因单次 >180s 列为可选）
 - [x] PCB 布线：焊盘网络经 `pad modify` 注入（88/27 稳定落盘）→ COMPLETION 档自动布线 `getRatlines()=0`、266 条走线 / 22 个过孔 → 隔离模型 A6（U5 一二次侧、K1 线圈/触点各一条局部铣槽，删掉错位的 43~47mm 全局竖槽）→ 强弱电最小间距 11.745mm（要求 2.5mm）、穿槽 0、天线净空 0
-- [x] 负面测试双场景：锁破坏（U1 换 C8734）→ `13_lock_check.js` 抛 LOCK_VIOLATION 且不产出制造文件；几何短路（R1、R2 同封装重合）→ `10_geom_check.js` 命中 G4（−0.864 mm）
+- [x] 负面测试双场景：锁破坏（U1 换 C8734）→ `13_lock_check.js` 外层抛 `LOCK_VIOLATION`（明细 `PART_CODE_MISMATCH`：C82891→C8734）且不产出制造文件；几何短路（R1、R2 同封装重合）→ `10_geom_check.js` 命中 G4（−0.864 mm）
 - [x] case02 STM32F103C8T6 最小系统（20×30mm）：8 器件 / 62 焊盘 / 6 网络 / 11 断言全 PASS
 - [x] case03 555 呼吸灯（40×40mm，上限 50×50）：8 器件 / 22 焊盘 / 7 网络 / 11 断言全 PASS
 - [x] 增量改版（A5）：`cases/case01-wifi-relay-smt/run-incremental.ps1` —— `open --path` 加载旧 eprj3 → 板框图元原地 `modify` 从 100×70 收到 98×68（非锁定项 CL-23）→ 3 条锁定项逐条复验违规 0 → 三段校验重跑全过 → 变更对照表（变动网络 0 / 未变动 27，12 断言 0 失败）
 - [x] 通用脚本与三案例批量回归：`scripts/run_all_cases.ps1 -IncludeNegative -IncludeIncremental`（7 个产物目录 + 负面测试 + 增量改版一次跑完）；2026-12-25 实测 **5/5 PASS**（case01 18 断言 / case02 11 / case03 11 / 负测 2 场景拦截 / 增量改版 12），日志 `logs/run-all-20261225_190608.log`、汇总 `logs/run-all-summary-20261225_190608.json`
 - [x] 全量推送到公开仓库：2026-12-25 通过 SSH（无口令 ed25519）推送，远端 `origin/main` = `0fa9dad` 与本地 HEAD 完全一致，62 条提交 / 224 个跟踪文件（含 12 个二进制：eprj3、Gerber、BOM、坐标、schematic.png）全部落盘，仓库已 public
 - [x] 录像（route B 口径，单条实录）：7 段 + 板面收尾（6:58）+ 布线审计特写（33s）+ 板面成品特写（11s） `outputs/demo/D3-demo-full-20261226.mp4` / `outputs/demo/D3-demo-routeB-audit-20261226.mp4` / `outputs/demo/D3-demo-board-cameo-20261226.mp4`，录制脚本 `scripts/demo_full_onetake.ps1`（1763 帧一条时间线）、`scripts/demo_full.ps1` + `scripts/board_cameo.ps1`（分段版，4.2 fps 抓帧原速合成）；板面镜头靠 `skill/agent/40_board_zoom.js` 激活 PCB 文档 + 视图「适应全部」取景（API `zoomToBoardOutline` 实测比例偏大，仅作激活用，见 `docs/pcb-routing.md` 第 8 节）
+- [x] 教程剪接与图纸实拍：教程版 4 变体（7:05 教学剪接 / 8:38 全原速 / 两版中文口播）+ 4:10 速览两版（无声 / 口语旁白）+ 43 秒图纸实拍 `outputs/demo/D3-tutorial-*`、`outputs/demo/D3-board-tour-20261228.mp4`；剪接与配旁白脚本 `scripts/make_tutorial.ps1` / `make_tutorial_short.ps1` / `make_voiced_tutorial.ps1`，图纸实拍脚本 `scripts/board_tour.ps1`（清单与取舍见 `docs/tutorial-cut.md`、`docs/board-tour.md`）
 
 
 

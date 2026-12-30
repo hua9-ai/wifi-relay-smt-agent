@@ -50,6 +50,14 @@ pwsh -NoProfile -File .\scripts\demo_full.ps1
 
 # 板面成品特写（激活 PCB → 窗口 1520×720 置前 → 视图「适应全部」K → 4.202fps 抓帧 12s）
 pwsh -NoProfile -File .\scripts\board_cameo.ps1 -Session <sid> -CaptureFrames D:\demo-frames-cameo -HoldSec 12 -WinWidth 1520 -WinHeight 720
+
+# 图纸实拍（原理图整页 → 局部放大 → PCB 整板 → 走线放大 → 回整板；181 帧一条流）
+pwsh -NoProfile -File .\scripts\board_tour.ps1 -Session <sid> -SchUuid <原理图页uuid> -PcbUuid <pcbuuid> -Frames D:\boardshot -OutMp4 outputs\demo\D3-board-tour-20261228.mp4
+
+# 教程版 / 速览版剪接与配旁白（不重录屏幕，复用上面实录帧；机读清单与槽位见 docs/tutorial-cut.md）
+pwsh -NoProfile -File .\scripts\make_tutorial.ps1
+pwsh -NoProfile -File .\scripts\make_tutorial_short.ps1
+pwsh -NoProfile -File .\scripts\make_voiced_tutorial.ps1
 ```
 ## 三、逐步复现（想看清楚每一步时用）
 
@@ -92,11 +100,14 @@ lceda-pro format validate --file <工程目录>\xxx.esch2 --fail-on-problem
 | `v2-98x68\change-report.md` | 同上 | 变更对照表：变动网络 0 条 / 未变动网络 27 条 / 锁定项违规 0 |
 | `v2-98x68\lock-check.json` | 同上 | 改版后约束锁逐条复验结果 |
 | `v2-98x68\manufacture\` | 同上 | 改版后重新导出的 Gerber / 坐标 / BOM / 网表 |
-| `demo\D3-demo-full-20261226.mp4` / `D3-demo-routeB-audit-20261226.mp4` / `D3-demo-board-cameo-20261226.mp4` | `outputs\demo\` | 三支录像：**单条实录 6:58（7 段 + 片尾 12 秒板面，1763 帧一条时间线）**、布线审计 0:33、板面成品 0:11（4.2 fps 抓帧原速合成） |
+| `demo\D3-demo-full-20261226.mp4` / `D3-demo-routeB-audit-20261226.mp4` / `D3-demo-board-cameo-20261226.mp4` | `outputs\demo\` | 三支实录：**单条实录 6:58（7 段 + 片尾 12 秒板面，1763 帧一条时间线）**、布线审计 0:33、板面成品 0:11（4.2 fps 抓帧原速合成） |
+| `demo\D3-tutorial-20261226.mp4` / `D3-tutorial-fullspeed-20261227.mp4` / `D3-tutorial-voiced-20261227.mp4` / `D3-tutorial-fullspeed-voiced-20261227.mp4` | 同上 | 教程版四变体：7:05 教学剪接 / 8:38 全原速 / 7:05 中文口播 / 8:38 口播；画面帧与字幕一致，只差速度与音轨，清单 `outputs\demo\D3-tutorial*-manifest.json`，说明 `docs/tutorial-cut.md` |
+| `demo\D3-tutorial-short-20261227.mp4` / `D3-tutorial-short-voiced-20261227.mp4` | 同上 | 4:10 速览两版（无声 / 口语讲师腔旁白），第 4 章 3 分钟布线日志整段跳过并在卡上明示 |
+| `demo\D3-board-tour-20261228.mp4` | 同上 | 43 秒图纸实拍：原理图整页 → 原理图局部放大 → PCB 整板 → 走线放大 → 回整板；181 帧一条连续抓帧流，说明 `docs/board-tour.md` |
 
-## 五、已知限制（当前 stage-3 全绿：摆件 + 板框 + 三段校验 + 制造文件）
+## 五、已知限制（route B 布线版：摆件 + 板框 + 三段校验 + 布线 + 制造文件全绿）
 
-0. **本版 PCB 尚未布线**（无铜走线、无铺铜），因此 `飞线数=0` 这一项以「网表连通性 + 几何间距」替代度量，C4 在验收表里仍是 WIP；DRC 只覆盖已落下的焊盘与板框/开槽几何。
+0. **两条口径要分清（2026-12-28 更正）**：主链 `run.ps1` 是 route A（游离原理图 + 游离 PCB，PCB 器件由 API 直落），未布线版的 `No Connection` 属布线前正常态；**评审口径以 route B 布线版为准**——`run-linked.ps1 -Route` 完成 `importChanges` → 摆件 → A6 隔离模型 → COMPLETION 布线 → 独立几何自检 → 布线后 DRC 总数 0（见 0b 条与 `outputs/case01-wifi-relay-smt-linked-routed/report.json`：`ratline=0`、`tracks=266`、`vias=22`、`hvToLv=11.745mm`）。
 0b. **DRC 那条 `Import Changes` 已经被 route B 打通（2026-12-26）**：主链 `run.ps1` 用的是 route A —— PCB 器件由 `PCB_PrimitiveComponent.create` 直接按料号落下，`pcb_Document.importChanges` 恒 `false`，EDA 因此始终挂着一条 `Import Changes`（`36_route_audit` 分组视图叫 `Netlist Error`）。根因已定位并验证：`00_bootstrap.js` 建的是「游离原理图 + 游离 PCB」，两者不属于同一个 Board，游离 PCB 没有关联原理图，所以 importChanges 拿不到源。改用 **route B**（`cases\case01-wifi-relay-smt\run-linked.ps1`）即可彻底消除：
    - `00b_bootstrap_board.js` 用 `dmt_Board.createBoard()` 建出**成对**的原理图/PCB（同属 Board1）；
    - `06b_pcb_import.js` 用 `pcb_Document.importChanges(<原理图UUID>, true)` 让 EDA 自己算网表导入 → 实测 `comps=30 / pads=118 / padsWithNet=88 / nets=27`；

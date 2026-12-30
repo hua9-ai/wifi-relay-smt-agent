@@ -14,5 +14,8 @@ desktop.ini
 **/__pycache__/
 **/node_modules/
 
+# 本地画布编辑器元数据（不入库）
+*.miora
+
 # 注意：logs/ 与 outputs/ 是评审证据，必须提交，不要写进忽略
 logs/push-*.log
